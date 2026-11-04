@@ -6,7 +6,7 @@ import torch
 from model import GPT
 from generate import generate
 from tokenizer import encode, build_vocab
-from experiments import MODEL_KEYS
+from experiments import MODEL_KEYS, moe_model_kwargs
 ROOT = Path(__file__).resolve().parent
 
 def main():
@@ -29,7 +29,13 @@ def main():
     c = dict(use_rope=True, activation='relu', **{k:v for k,v in checkpoint['config'].items() if k not in ('use_rope','activation')})
     c.update({k:checkpoint['config'][k] for k in ('use_rope','activation') if k in checkpoint['config']})
     if eos + 1 != c['vocab_size']: raise ValueError('Tokenizer/checkpoint vocabulary mismatch')
-    model = GPT(**{k:c[k] for k in MODEL_KEYS}, ffn_bias=c.get('ffn_bias')).to(a.device)
+    model = GPT(**{k:c[k] for k in MODEL_KEYS}, **moe_model_kwargs(c), ffn_bias=c.get('ffn_bias'),
+                tied_embedding=c.get('tied_embedding', False),
+                qk_norm=c.get('qk_norm', False),
+                use_ffn_norm=c.get('use_ffn_norm', True),
+                sliding_window=c.get('sliding_window'),
+                n_kv_heads=c.get('n_kv_heads'),
+                **{k:c[k] for k in ('attention_bias','head_bias','learnable_rope','norm_type','norm_bias','rope_shared_log') if k in c}).to(a.device)
     model.load_state_dict(checkpoint['model'])
     prompt = torch.tensor([encode(a.prompt, merges)], dtype=torch.long, device=a.device)
     # Model construction consumes random numbers; seed sampling after loading weights.

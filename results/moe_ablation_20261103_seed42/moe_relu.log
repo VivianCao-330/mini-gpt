@@ -1,0 +1,7 @@
+moe_relu 1 val 6.4137 aux 1.1256
+moe_relu 50 val 5.6712 aux 1.27
+moe_relu 100 val 5.4065 aux 1.2239
+moe_relu 150 val 5.2882 aux 1.1146
+moe_relu 200 val 5.1814 aux 1.0599
+moe_relu 250 val 5.0107 aux 1.0432
+moe_relu 300 val 4.7999 aux 1.0534

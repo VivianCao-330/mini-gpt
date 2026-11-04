@@ -1,0 +1,74 @@
+{
+  "checkpoints": "hashes, strict loads, final validation losses verified",
+  "attention_windows": "verified after checkpoint reload",
+  "identical_common_initial_parameters": true,
+  "matching_configs_except_window": true,
+  "matching_final_training_sampler_states": true,
+  "runs": [
+    {
+      "condition": "full",
+      "sliding_window": null,
+      "steps": 3000,
+      "parameters": 14571648,
+      "final_train_minibatch": 2.294326066970825,
+      "final_train_eval": 2.0706928789615633,
+      "final_val": 2.083382922410965,
+      "best_recorded_val": 2.083382922410965,
+      "best_step": 3000,
+      "val_perplexity": 8.031593265494216,
+      "elapsed_seconds": 241.99609041700023,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": 0.0
+    },
+    {
+      "condition": "window_32",
+      "sliding_window": 32,
+      "steps": 3000,
+      "parameters": 14571648,
+      "final_train_minibatch": 2.2548956871032715,
+      "final_train_eval": 2.0613756000995638,
+      "final_val": 2.067751497030258,
+      "best_recorded_val": 2.067751497030258,
+      "best_step": 3000,
+      "val_perplexity": 7.907024147552062,
+      "elapsed_seconds": 222.46272212499753,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": -0.01563142538070661
+    },
+    {
+      "condition": "window_64",
+      "sliding_window": 64,
+      "steps": 3000,
+      "parameters": 14571648,
+      "final_train_minibatch": 2.318037509918213,
+      "final_train_eval": 2.0599981963634493,
+      "final_val": 2.0677296936511995,
+      "best_recorded_val": 2.0677296936511995,
+      "best_step": 3000,
+      "val_perplexity": 7.9068517495867825,
+      "elapsed_seconds": 220.45087704199977,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": -0.01565322875976527
+    },
+    {
+      "condition": "window_128",
+      "sliding_window": 128,
+      "steps": 3000,
+      "parameters": 14571648,
+      "final_train_minibatch": 2.294326066970825,
+      "final_train_eval": 2.0706928789615633,
+      "final_val": 2.083382922410965,
+      "best_recorded_val": 2.083382922410965,
+      "best_step": 3000,
+      "val_perplexity": 8.031593265494216,
+      "elapsed_seconds": 219.2928199579983,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": 0.0
+    }
+  ],
+  "full_vs_window_128": {
+    "max_absolute_logged_loss_difference": 0.0,
+    "final_checkpoint_tensors_bitwise_equal": true,
+    "fixed_prompt_samples_identical": true
+  }
+}

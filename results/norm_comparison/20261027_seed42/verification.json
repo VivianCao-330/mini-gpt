@@ -1,0 +1,73 @@
+{
+  "checkpoints": "hashes, strict loads, final validation losses verified",
+  "normalization_switches": "verified after checkpoint reload",
+  "identical_common_initial_parameters": true,
+  "matching_configs_except_norm_switches": true,
+  "matching_final_training_sampler_states": true,
+  "runs": [
+    {
+      "condition": "both",
+      "qk_norm": true,
+      "use_ffn_norm": true,
+      "steps": 3000,
+      "parameters": 14572672,
+      "final_train_minibatch": 2.2773354053497314,
+      "final_train_eval": 2.018108469247818,
+      "final_val": 2.0331085085868836,
+      "best_recorded_val": 2.0331085085868836,
+      "best_step": 3000,
+      "val_perplexity": 7.637791636548938,
+      "elapsed_seconds": 395.2405136669986,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": -0.050274413824081154
+    },
+    {
+      "condition": "qk_only",
+      "qk_norm": true,
+      "use_ffn_norm": false,
+      "steps": 3000,
+      "parameters": 14569600,
+      "final_train_minibatch": 2.225681781768799,
+      "final_train_eval": 2.030603456497192,
+      "final_val": 2.0384280681610107,
+      "best_recorded_val": 2.0384280681610107,
+      "best_step": 3000,
+      "val_perplexity": 7.67852958207255,
+      "elapsed_seconds": 416.3821517500037,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": -0.044954854249954046
+    },
+    {
+      "condition": "ffn_only",
+      "qk_norm": false,
+      "use_ffn_norm": true,
+      "steps": 3000,
+      "parameters": 14571648,
+      "final_train_minibatch": 2.294326066970825,
+      "final_train_eval": 2.0706928789615633,
+      "final_val": 2.083382922410965,
+      "best_recorded_val": 2.083382922410965,
+      "best_step": 3000,
+      "val_perplexity": 8.031593265494216,
+      "elapsed_seconds": 367.82931695799925,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": 0.0
+    },
+    {
+      "condition": "neither",
+      "qk_norm": false,
+      "use_ffn_norm": false,
+      "steps": 3000,
+      "parameters": 14568576,
+      "final_train_minibatch": 2.326239824295044,
+      "final_train_eval": 2.1767137825489042,
+      "final_val": 2.1838056445121765,
+      "best_recorded_val": 2.1838056445121765,
+      "best_step": 3000,
+      "val_perplexity": 8.880036297146091,
+      "elapsed_seconds": 355.2334167500012,
+      "checkpoint_verified": true,
+      "delta_val_vs_baseline": 0.10042272210121173
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "method_labels": {
+    "fixed": "Fixed RoPE",
+    "lerope_style": "Shared-log RoPE",
+    "original_random_layer_direct": "Random-layer RoPE"
+  },
+  "nll_unit": "nats/token",
+  "error_bars": "Sample SD across3 training seeds, not confidence intervals",
+  "length_documents": 39,
+  "loss_smoothing": false,
+  "dev_plot_ylim": [
+    0.98,
+    1.55
+  ],
+  "frequency_entries": 256,
+  "figures": [
+    "integrated_analysis/evaluation",
+    "frequency/trajectory",
+    "development_report/figures/loss"
+  ]
+}

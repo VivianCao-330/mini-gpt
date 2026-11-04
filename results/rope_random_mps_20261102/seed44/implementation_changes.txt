@@ -1,0 +1,1 @@
+Only change: per-layer unsorted log-uniform frequency initialization over standard range, independent CPU RNG seed+100000. Frequency learning, weight decay and other settings match previous standard-initialized learnable run.

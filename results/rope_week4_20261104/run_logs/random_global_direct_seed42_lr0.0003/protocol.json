@@ -1,0 +1,49 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "pytorch": "2.14.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "device": "cpu",
+    "dtype": "float32",
+    "determinism": "strict CPU; warn-only MPS"
+  },
+  "model": {
+    "vocab_size": 513,
+    "d_model": 384,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "n_layers": 8,
+    "qk_norm": true,
+    "ffn_bias": false,
+    "mtp_block_num": 0
+  },
+  "factors": {
+    "initialization": "random",
+    "sharing": "global",
+    "parameterization": "direct",
+    "train_frequency": true,
+    "independent_layer_initialization": false
+  },
+  "seed": 42,
+  "total_steps": 5000,
+  "warmup": 1000,
+  "peak_lr": 0.0003,
+  "context": 512,
+  "batch_size": 8,
+  "eval_interval": 250,
+  "development_sampling_seed": 20261102,
+  "corpus_manifest_sha256": "7039547205a7a61832023d3f24a3719026afc3357f7de21a46c2e4b2c968e496",
+  "sources": {
+    "train_study.py": "4283f8a836c0ccf73e6677d82dad20b8b3419e512bf835bd03244d8bbf0ac032",
+    "study_model.py": "5ea5eed48fb3c5d4890694f86ef3e2618c3dc7cfa9228b7841cabd4333dbef1f",
+    "document_model.py": "3b35a9c94dc79947e352601b5049cd264a9139cba677e144d158f2d586e2a26f",
+    "corpus_sampler.py": "e02369d7d735193d20cd1545b6bf675b865301dc214efdddde40f25edbcee7fd"
+  },
+  "optimizer": "AdamW beta=(0.9,0.95); decay .01 matrices except embeddings; norm/bias/embeddings/frequency no decay; separate ordinary/frequency clip1",
+  "sampler": "shuffled nonoverlapping blocks per epoch; shard tails dropped; document boundaries masked and crossing targets ignored",
+  "train_blocks": 585422,
+  "dropped_training_tokens": 385980,
+  "total_parameters": 14557344,
+  "trainable_parameters": 14557344,
+  "frequency_trainable_parameters": 32
+}

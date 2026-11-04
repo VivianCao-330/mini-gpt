@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-11-02T15:07:36.107291+00:00",
+  "status": "Pre-factorial and pre-confirmation analysis rules; fixed-method pilot results through1250 observed",
+  "training_protocol_sha256": "11f38db9f43d35cfff2af77e08f7530c789ad3821e4b627dce6eb3047f750dd3",
+  "authority": "Frozen prospective_training_protocol.json governs execution; factorial_protocol.json is an earlier design snapshot whose unresolved requirements are historical. This file specifies analysis without changing training or selection.",
+  "factorial_discovery": {
+    "seed": 42,
+    "peak_lr": 0.0003,
+    "steps": 5000,
+    "endpoints": [
+      "Final development NLL at5000",
+      "Mean development NLL over4000,4250,4500,4750,5000"
+    ],
+    "initialization_contrasts": "random minus standard for each of4 matched sharing/parameterization cells; average the4 paired contrasts as the descriptive main effect",
+    "sharing_contrasts": "layer minus global for each of4 matched initialization/parameterization cells",
+    "parameterization_contrasts": "log minus direct for each of4 matched initialization/sharing cells",
+    "interactions": "Report the matched cell contrasts before any average; difference-of-differences for initialization by sharing and initialization by parameterization. Opposing signs forbid an unconditional benefit claim.",
+    "learning_vs_basis": "At global/direct compare trainable versus frozen separately within standard and random initialization. Do not infer this effect from random-learnable versus standard-frozen.",
+    "original_reference": "Independent per-layer random initialization is an extra reference outside the matched-initial-vector factorial; comparing it with matched-vector random_layer_direct changes initialization diversity, not sharing.",
+    "limitations": [
+      "One discovery seed; descriptive mechanism evidence only, no seed-level significance",
+      "Common numeric LR can favor one parameterization; separate tuned primary comparison addresses recipe performance, not isolated factor causality",
+      "Selection by best single validation point is not the primary endpoint"
+    ]
+  },
+  "primary_confirmation": {
+    "seeds": [
+      43,
+      44,
+      45
+    ],
+    "choices": [
+      "final72000",
+      "development-best selected before test scoring"
+    ],
+    "paired_deltas": [
+      "lerope_style minus fixed",
+      "original_random_layer_direct minus fixed",
+      "original_random_layer_direct minus lerope_style"
+    ],
+    "statistics": "List each seed, arithmetic mean and sample SD(ddof1) for NLL and paired deltas. Three seeds cannot establish broad statistical reliability.",
+    "causal_boundary": "Tuned original versus tuned LeRoPE-style compares complete recipes; it simultaneously changes initialization, sharing and parameterization, so cannot attribute any gain to randomness alone.",
+    "test_unit_boundary": "Documents are test observations, not independent training seeds. Never pool documents to manufacture a larger number of model replications.",
+    "secondary_endpoints": [
+      "Matched-target length NLL at128/256/512/1024",
+      "Balanced retrieval with near controls",
+      "All predeclared raw text samples and qualitative assessment",
+      "Logged and invocation wall time; total/trainable parameters; processed/supervised tokens; theoretical complexity"
+    ]
+  },
+  "reporting": [
+    "Report failures and all LR trials, including unsuccessful settings",
+    "Clearly separate historical finite-data experiments from expanded-corpus results",
+    "Do not equate frequency movement with useful frequency contribution",
+    "Do not equate better NLL or repetition rate with better human text quality",
+    "No claim of paper-level superiority from local LeRoPE-style baseline"
+  ],
+  "learning_rate_horizon_limitation": {
+    "recorded_utc": "2026-11-03T02:35:35.687593+00:00",
+    "scope": "Interpretation only; frozen training and LR selection rules unchanged",
+    "pilot_steps": 5000,
+    "confirmation_steps": 72000,
+    "warmup_steps": 1000,
+    "statement": "Each primary recipe gets the same three-LR pilot budget and its prescribed late-development selection rule. A peak LR selected with a5000-step cosine horizon is not proven optimal for72000 steps; warmup occupies a different fraction of the schedule. Confirmation compares these specific preselected recipes, not globally optimized implementations or the full LeRoPE paper.",
+    "no_adaptation": "Do not change selected LRs, horizons or stopping rules after observing confirmation or sealed outcomes; report this limitation in the final report."
+  }
+}

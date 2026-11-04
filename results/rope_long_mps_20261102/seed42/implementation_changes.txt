@@ -1,0 +1,1 @@
+Only variable: fixed versus trainable per-layer RoPE inv_freq. Common initialization identical. Frequency optimizer group excludes weight decay. Main model unchanged otherwise. 3000/10000/20000/30000 stage checkpoints. Metadata reconstructed after training, not contemporaneous.

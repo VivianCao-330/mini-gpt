@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "condition": "rope_fixed_seed43",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": -6.556510934174753e-08
+    },
+    {
+      "condition": "rope_learnable_seed43",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": -5.364418020903372e-08
+    }
+  ],
+  "tolerance": 0.0001
+}

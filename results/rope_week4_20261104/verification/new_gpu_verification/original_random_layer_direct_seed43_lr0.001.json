@@ -1,0 +1,48 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-11-04T00:14:38.235537+00:00",
+  "source_run": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001",
+  "verifier_sha256": "b68a0149681b4add393a17b7c2d58e676545f020d1c98571092f07b460284304",
+  "protocol_sha256": "578a335f67f7961f4d9e7306fc45b399794a05e48ed1d2b5091c3a8458ac9c6e",
+  "artifact_sha256": {
+    "checkpoint_best.pt": "5f344271aaa7d9d10e1e4199b1c1d2a0acc2d35b6e58ad32091eba942dca4782",
+    "checkpoint_latest.pt": "3c82c9d3d2ad5337d7e7c67eab7710e2624612dc9c5a5548124c305627624962",
+    "checkpoint_step10000.pt": "1fb609858ac6f544fd6f6600a8faf0d70e62927e862e6ce4a56b189414918340",
+    "checkpoint_step20000.pt": "74ba135e8f84a1e7a18bd2229280fbbe202b26863b6deb6bf943945574ca7972",
+    "checkpoint_step3000.pt": "864383386097ca024ebfd143dbe72a8724332fa50858e81a568811e0ca611c24",
+    "checkpoint_step30000.pt": "2ba427214359692b5ff5009009575af87ad6bbd2c18403566956df51a4dd82ec",
+    "checkpoint_step36000.pt": "98a45509360f63b716a6271aaf4b5ab0a1239666a6abf9d3a04515ac73ae7735"
+  },
+  "checkpoints": [
+    {
+      "choice": "final",
+      "step": 36000,
+      "checkpoint_sha256": "3c82c9d3d2ad5337d7e7c67eab7710e2624612dc9c5a5548124c305627624962",
+      "logged_mps_nll": 1.0056822778947923,
+      "cpu_nll": 1.0056821527291233,
+      "cpu_minus_mps": -1.2516566894049674e-07,
+      "scored_tokens": 81706
+    },
+    {
+      "choice": "dev_best",
+      "step": 36000,
+      "checkpoint_sha256": "5f344271aaa7d9d10e1e4199b1c1d2a0acc2d35b6e58ad32091eba942dca4782",
+      "logged_mps_nll": 1.0056822778947923,
+      "cpu_nll": 1.0056821527291233,
+      "cpu_minus_mps": -1.2516566894049674e-07,
+      "scored_tokens": 81706
+    }
+  ],
+  "absolute_nll_tolerance": 0.0001,
+  "initial_common_parameter_sha256": "18e2458e46b37400f99cc592ffa6f12e8ec16eb2a251f3b13950b2dc1734d972",
+  "pilot_selection_mean": null,
+  "recorded_wall_seconds": 3042.234745360911,
+  "invocation_timing": {
+    "wall_seconds": 3042.868557654321,
+    "excludes": "construction/corpus verification",
+    "includes": "training, dev, log and all checkpoint writes during invocation"
+  },
+  "verification_wall_seconds": 11.531458332989132,
+  "sealed_test_accessed": false,
+  "scope": "Final and dev-best strict CPU reconstruction and fixed20batch development recomputation; SHA256 of all saved checkpoints. Stage checkpoints hashed, not independently scored."
+}

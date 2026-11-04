@@ -1,0 +1,5 @@
+Retrospectively recorded launch command (not an original shell transcript):
+python component_ablation.py --output results/components_mps_20261102_seed42 --steps 3000 --device mps
+
+Rebuild report without retraining:
+python summarize_recent.py results/components_mps_20261102_seed42

@@ -1,0 +1,11 @@
+{
+  "status": "exploratory_extension",
+  "original_training_proposal_unchanged": true,
+  "behavioral_hypothesis": "The complete learned random-frequency recipe retains single-fact answer accuracy better as distance grows.",
+  "mechanistic_hypothesis": "Reduced harmful rotation preserves relevant key rankings; currently unestablished.",
+  "controls": "All nine models pass16/16 nearby; erased-source control25%.",
+  "primary_endpoint": "Mean accuracy over gaps512/1024/2048, locked before new distance measurements. Does not replace original test-NLL endpoint.",
+  "falsification": "Failed nearby controls preclude attributing distant failure to position. No paired distance advantage would fail to support task-specific benefit; near-chance2048 bounds current evidence.",
+  "limitations": "Exploratory task selected after prior diagnostics; correlated synthetic cases; three training seeds; recipe factors confounded.",
+  "budget": "Inference only; no additional training."
+}

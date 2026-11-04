@@ -1,0 +1,255 @@
+{
+  "purpose": "Separate active-FFN budget, total capacity, activation, and load-balancing effects.",
+  "stage_order": [
+    "pilot: fresh 200-step runs; excluded from quality conclusions",
+    "train: 12000 fresh steps per condition and seed",
+    "final: report split once per completed checkpoint"
+  ],
+  "conditions": {
+    "dense_active_relu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "relu",
+        "use_moe": false,
+        "d_ff": 864,
+        "moe_aux_weight": 0
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 221184,
+        "active_ffn_parameters_per_token_layer": 221184,
+        "router_parameters_per_layer": 0,
+        "approximate_ffn_forward_flops_per_token_layer": 442368
+      }
+    },
+    "dense_total_relu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "relu",
+        "use_moe": false,
+        "d_ff": 1440,
+        "moe_aux_weight": 0
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 368640,
+        "active_ffn_parameters_per_token_layer": 368640,
+        "router_parameters_per_layer": 0,
+        "approximate_ffn_forward_flops_per_token_layer": 737280
+      }
+    },
+    "moe_aux0_relu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "relu",
+        "use_moe": true,
+        "d_ff": 288,
+        "moe_aux_weight": 0
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 368640,
+        "active_ffn_parameters_per_token_layer": 221184,
+        "router_parameters_per_layer": 512,
+        "approximate_ffn_forward_flops_per_token_layer": 443392
+      }
+    },
+    "moe_aux01_relu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "relu",
+        "use_moe": true,
+        "d_ff": 288,
+        "moe_aux_weight": 0.01
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 368640,
+        "active_ffn_parameters_per_token_layer": 221184,
+        "router_parameters_per_layer": 512,
+        "approximate_ffn_forward_flops_per_token_layer": 443392
+      }
+    },
+    "dense_active_swiglu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "swiglu",
+        "use_moe": false,
+        "d_ff": 864,
+        "moe_aux_weight": 0
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 221184,
+        "active_ffn_parameters_per_token_layer": 221184,
+        "router_parameters_per_layer": 0,
+        "approximate_ffn_forward_flops_per_token_layer": 442368
+      }
+    },
+    "dense_total_swiglu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "swiglu",
+        "use_moe": false,
+        "d_ff": 1440,
+        "moe_aux_weight": 0
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 368640,
+        "active_ffn_parameters_per_token_layer": 368640,
+        "router_parameters_per_layer": 0,
+        "approximate_ffn_forward_flops_per_token_layer": 737280
+      }
+    },
+    "moe_aux0_swiglu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "swiglu",
+        "use_moe": true,
+        "d_ff": 288,
+        "moe_aux_weight": 0
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 368640,
+        "active_ffn_parameters_per_token_layer": 221184,
+        "router_parameters_per_layer": 512,
+        "approximate_ffn_forward_flops_per_token_layer": 443392
+      }
+    },
+    "moe_aux01_swiglu": {
+      "config": {
+        "vocab_size": 513,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "use_rope": true,
+        "ffn_bias": false,
+        "mtp_block_num": 0,
+        "use_checkpoint": false,
+        "num_selectable_experts": 4,
+        "num_shared_experts": 1,
+        "top_k": 2,
+        "activation": "swiglu",
+        "use_moe": true,
+        "d_ff": 288,
+        "moe_aux_weight": 0.01
+      },
+      "budget": {
+        "ffn_parameters_per_layer": 368640,
+        "active_ffn_parameters_per_token_layer": 221184,
+        "router_parameters_per_layer": 512,
+        "approximate_ffn_forward_flops_per_token_layer": 443392
+      }
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "steps": 12000,
+  "batch_size": 8,
+  "context_length": 128,
+  "tokens_per_run": 12288000,
+  "optimizer": "AdamW; betas=(0.9,0.999); weight_decay=0.01",
+  "schedule": {
+    "peak_lr": 0.0003,
+    "end_lr": 3e-05,
+    "warmup_steps": 500,
+    "decay": "cosine"
+  },
+  "gradient_clip": 1.0,
+  "development_interval": 500,
+  "splits": {
+    "train": "Existing train_tokens.pt; paired random starts within each seed.",
+    "development": "First half of existing validation corpus; fixed, evenly spaced 129-token segments; 16384 next-token targets.",
+    "report": "Second half of existing validation corpus; nonoverlapping 129-token segments, supplying 128 targets each; only final training checkpoints.",
+    "limitation": "Contiguous portions are disjoint token ranges, not verified document-disjoint or independent test data. Existing validation corpus has been used before."
+  },
+  "primary_comparisons": [
+    "moe_aux01 vs moe_aux0 within activation: balancing coefficient effect",
+    "moe_aux01 vs dense_active within activation: more capacity at matched active FFN matrix budget",
+    "moe_aux01 vs dense_total within activation: sparse vs dense at matched total FFN matrix budget",
+    "SwiGLU vs ReLU within architecture: equal FFN matrix parameter counts"
+  ],
+  "endpoints": [
+    "Final-step report cross-entropy: mean and sample SD across three seeds.",
+    "Per-seed paired loss differences; no significance claim based on three seeds.",
+    "Development and fixed training-probe curves by tokens, estimated FLOPs and measured training time.",
+    "Per-layer routing per 500-step interval: counts, load CV, entropy, near-idle experts, selected gate mass.",
+    "Training throughput, total parameters, process peak RSS; RSS is not tensor-only or GPU memory."
+  ],
+  "routing_definition": "All-expert softmax then top-k without renormalization; shared expert unweighted. Monitor selected probability mass as a scaling confound.",
+  "interpretation_limits": [
+    "FFN budgets match exactly; routing, attention, optimizer, dispatch and communication are not all equal.",
+    "Single common learning rate is a controlled setting, not separately optimized for each architecture.",
+    "No MTP, expert-count sweep, top-k sweep or shared-expert removal in the primary study.",
+    "No early stopping; do not select winners from pilot or report-split results."
+  ],
+  "extension_rule": "If development loss is still improving materially over the final 2000 steps, report undertraining and preregister a separate equal-budget longer run for all conditions; do not extend only favorable runs."
+}

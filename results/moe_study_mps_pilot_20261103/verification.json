@@ -1,0 +1,141 @@
+{
+  "checkpoints": [
+    {
+      "condition": "dense_active_relu",
+      "seed": 42,
+      "abs_val_delta": 1.1920928955078125e-07
+    },
+    {
+      "condition": "dense_total_relu",
+      "seed": 42,
+      "abs_val_delta": 5.960464477539063e-08
+    },
+    {
+      "condition": "moe_aux0_relu",
+      "seed": 42,
+      "abs_val_delta": 8.940696716308594e-08
+    },
+    {
+      "condition": "moe_aux01_relu",
+      "seed": 42,
+      "abs_val_delta": 5.960464477539063e-08
+    },
+    {
+      "condition": "dense_active_swiglu",
+      "seed": 42,
+      "abs_val_delta": 2.9802322387695312e-08
+    },
+    {
+      "condition": "dense_total_swiglu",
+      "seed": 42,
+      "abs_val_delta": 2.9802322387695312e-08
+    },
+    {
+      "condition": "moe_aux0_swiglu",
+      "seed": 42,
+      "abs_val_delta": 8.940696716308594e-08
+    },
+    {
+      "condition": "moe_aux01_swiglu",
+      "seed": 42,
+      "abs_val_delta": 5.960464477539063e-08
+    }
+  ],
+  "groups": [
+    {
+      "condition": "dense_active_relu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 4.63770067691803,
+      "sd": null
+    },
+    {
+      "condition": "dense_total_relu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 4.4826600551605225,
+      "sd": null
+    },
+    {
+      "condition": "moe_aux0_relu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 4.666718125343323,
+      "sd": null
+    },
+    {
+      "condition": "moe_aux01_relu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 4.656887978315353,
+      "sd": null
+    },
+    {
+      "condition": "dense_active_swiglu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 4.971015483140945,
+      "sd": null
+    },
+    {
+      "condition": "dense_total_swiglu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 4.818657040596008,
+      "sd": null
+    },
+    {
+      "condition": "moe_aux0_swiglu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 5.078352928161621,
+      "sd": null
+    },
+    {
+      "condition": "moe_aux01_swiglu",
+      "n": 1,
+      "metric": "pilot_dev",
+      "mean": 5.085266083478928,
+      "sd": null
+    }
+  ],
+  "paired_differences": [
+    {
+      "activation": "relu",
+      "baseline": "moe_aux0",
+      "seed": 42,
+      "moe_minus_baseline": -0.00983014702796936
+    },
+    {
+      "activation": "relu",
+      "baseline": "dense_active",
+      "seed": 42,
+      "moe_minus_baseline": 0.01918730139732361
+    },
+    {
+      "activation": "relu",
+      "baseline": "dense_total",
+      "seed": 42,
+      "moe_minus_baseline": 0.17422792315483093
+    },
+    {
+      "activation": "swiglu",
+      "baseline": "moe_aux0",
+      "seed": 42,
+      "moe_minus_baseline": 0.0069131553173065186
+    },
+    {
+      "activation": "swiglu",
+      "baseline": "dense_active",
+      "seed": 42,
+      "moe_minus_baseline": 0.11425060033798218
+    },
+    {
+      "activation": "swiglu",
+      "baseline": "dense_total",
+      "seed": 42,
+      "moe_minus_baseline": 0.2666090428829193
+    }
+  ],
+  "note": "CPU checkpoint verification tolerance 0.0003; MPS operations may be nondeterministic. No statistical significance claim."
+}

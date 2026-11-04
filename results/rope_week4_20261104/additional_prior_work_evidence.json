@@ -1,0 +1,71 @@
+{
+  "checked_utc": "2026-11-02T15:34:08.682912+00:00",
+  "scope": "Bounded primary-source checks, not an exhaustive novelty review",
+  "entries": [
+    {
+      "title": "Learnable Fourier Features for Multi-Dimensional Spatial Positional Encoding",
+      "year": 2021,
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2021/file/84c2d4860a0fc27bcf854c444fb8b400-Paper.pdf",
+      "evidence_level": "full text, Algorithm 1 and introduction verified",
+      "observations": [
+        "Algorithm 1 initializes trainable Fourier projection weights from a zero-mean Gaussian with variance gamma^-2.",
+        "Cosine/sine Fourier features are processed by an MLP for spatial position encoding."
+      ],
+      "relation": "Prior art for random-initialized learnable Fourier position features. This differs from rotating language-model Q/K vectors with log-uniform scalar RoPE frequencies.",
+      "claim_boundary": "Random initialization plus trainable Fourier frequencies is not a new general idea; this source alone does not establish equivalence to our specific RoPE condition."
+    },
+    {
+      "title": "CRoPE: Efficient Parametrization of Rotary Positional Embedding",
+      "source": "https://arxiv.org/abs/2601.02728v2",
+      "authors": [
+        "Beicheng Lou",
+        "Zifei Xu",
+        "Vivian W. H. Wong"
+      ],
+      "evidence_level": "v2 abstract verified, full method not reviewed",
+      "observations": [
+        "The abstract proposes complex-linear attention projections to reduce attention parameters."
+      ],
+      "relation": "Different meaning of parametrization: projection structure rather than direct versus logarithmic frequency optimization.",
+      "claim_boundary": "Do not classify it as an equivalent random-frequency initialization baseline from title alone."
+    },
+    {
+      "title": "How Data Shapes RoPE Frequency Usage: From Positional Scale Matching to Length Generalization",
+      "source": "https://arxiv.org/html/2607.07678v1",
+      "evidence_level": "Full-text sections2,5.2,D.1,D.2 checked; not every proof reproduced",
+      "observations": [
+        "The described controlled experiments use a fixed standard RoPE frequency grid. Learned frequency usage is measured through Q/K score-level energy, rather than optimized scalar frequencies.",
+        "For each rotary pair the score energy is E[a^2+b^2], where a=q1*k1+q2*k2 and b=q1*k2-q2*k1.",
+        "The arithmetic evaluation exhibits lower aggregate perplexity with position interpolation without reliable exact answers."
+      ],
+      "relation": "Data-dependent frequency usage motivates separating positional mechanisms from scalar parameter trajectories; does not establish equivalence to our random-initialized trainable frequencies.",
+      "claim_boundary": "Changes in inv_freq alone do not measure how strongly a trained model uses each frequency. Low aggregate NLL alone does not establish retrieval or long-context competence.",
+      "impact_on_current_protocol": "No training or selection changes. Existing prediction/text/length/retrieval measures remain separate; any later energy diagnostic must be labeled exploratory."
+    },
+    {
+      "title": "AdaRoPE: Not All Attention Heads Should Rotate and Scale Equally",
+      "source": "https://arxiv.org/html/2607.19363v1",
+      "publication_source": "https://proceedings.mlr.press/v306/wang26lk.html",
+      "evidence_level": "Method sections3.3/3.4 and parameterization/sharing ablation in4.2 verified; no reproduction",
+      "observations": [
+        "AdaFreq uses positive exp(log-frequency) parameters per head and rotary pair. AdaScale jointly learns head-specific length-dependent attention temperature.",
+        "For GQA, frequencies are shared within each KV group; temperatures remain per head.",
+        "Ablations include shared frequency schedules, removing learned scaling, and learning a single geometric base."
+      ],
+      "relation": "Our layer frequencies are shared across all heads and do not learn attention temperature; current study does not implement AdaRoPE.",
+      "claim_boundary": "Learning log-frequencies, head specialization, shared-frequency ablations and learnable-base comparisons already have prior art. Current runs support neither AdaRoPE reproduction nor superiority claims.",
+      "impact_on_current_protocol": "No additional long runs or protocol changes. Compare current local recipes on their own scope; acknowledge missing AdaRoPE baseline when discussing generality."
+    },
+    {
+      "title": "LeRoPE: Learnable RoPE Frequencies Improve Language Modeling",
+      "source": "https://arxiv.org/html/2607.10134v1",
+      "evidence_level": "Sections3.1, AppendixC and matched-seed discussion checked; no paper-scale reproduction",
+      "observations": [
+        "Standard RoPE initialization; multiplicative log-frequency scalars shared across all layers and heads. Frequency parameters have no weight decay and independent gradient clipping.",
+        "AppendixC already compares direct, linear and log parameterizations, and finer layer/head granularity. Final-loss differences among parameterizations are within reported seed variation; direct trajectories are described as unstable."
+      ],
+      "relation": "The current lerope_style condition matches the core frequency recipe, but uses a smaller architecture and a different corpus/context.",
+      "claim_boundary": "Learning RoPE frequencies, direct/log comparison, or finer sharing alone is not a new contribution. A win in this local study would not establish superiority over the paper."
+    }
+  ]
+}

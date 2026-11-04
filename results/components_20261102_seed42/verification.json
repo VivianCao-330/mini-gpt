@@ -1,0 +1,61 @@
+{
+  "runs": [
+    {
+      "condition": "bias_all_linear_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "bias_attention_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "bias_ffn_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "bias_head_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "control_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "layernorm_scale_only_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "layernorm_with_bias_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    },
+    {
+      "condition": "rope_learnable_seed42",
+      "checkpoint_sha256": true,
+      "strict_load": true,
+      "validation_data_sha256": true,
+      "cpu_validation_difference": 0.0
+    }
+  ],
+  "tolerance": 0.0001
+}

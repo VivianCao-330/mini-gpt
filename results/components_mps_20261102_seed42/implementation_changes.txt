@@ -1,0 +1,6 @@
+See archived source/ for actual training source.
+MTP: fixed token projection registration; optional auxiliary loss.
+Components: attention/head bias, learnable per-layer inv_freq, all-RMSNorm to LayerNorm switches.
+Common initialization uses named-module seeds; Linear biases get default random initialization.
+Tests subsequently moved to tests/; archived training sources retained.
+CPU interrupted suite is partial and excluded from MPS comparisons.

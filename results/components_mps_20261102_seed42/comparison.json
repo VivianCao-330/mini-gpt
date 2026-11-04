@@ -1,0 +1,178 @@
+[
+  {
+    "variant": "control",
+    "main_initial_sha256": "6bdcdf8fa48ee25ba8013eccbdd71012bdee56d54b8d606231c81ac17fabde06",
+    "final_val_main_loss": 2.025868844985962,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there was a very kind and that she love it to go up. The sight still jumped around the park, and fill taking prouds together. \n\nOn this animals opered the box with the warm a big smile. She and her best friend was adventurous. Dad suggested that e"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found again and very excited. Max looked at Max and saw sort still to cry. \n\nThe pattern felt bad. He was so excited, he could help like this anymore. He knew the cat was waiting an smiling and messing loud because he had not worry and he should never swim"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit, she saw a very kind and Max looked at Max. The sight still jumped around the park, and Max got proud of them. They were playing thrumpet and opened the box. They waited a big smile and smiled and waved goodbye to buy theirir house. They went to swim"
+      }
+    ]
+  },
+  {
+    "variant": "bias_ffn",
+    "main_initial_sha256": "23a8acfe60a9e37552cbe34ac7a6bf53a9304ac3de46c71760e022b17b60ae50",
+    "final_val_main_loss": 2.025040328502655,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there were going to test. They looked at Miicy and slides, but he was also so soft! The test proud of them clean up together and waiting over to their bor."
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found the way to go back and all she put it in its smally in her still to cheered when soon the fence. Her mom was so excited, he saw something like this anymore. He poked the catfect neignfourimp and waved such adventures that it's a large now."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big gray tree. He picked up it up and saw some when it was too little. \n\nThe patched over taking prouds to the cars. Tim saw two towns to papr with the warm hep.\n\nHe sittle and waved successed by, but it was a large now. The p"
+      }
+    ]
+  },
+  {
+    "variant": "bias_attention",
+    "main_initial_sha256": "8a716e77b9ca10ea3f160b665a67392b1a9d701e3fc15e25f4b9b47f99a06c09",
+    "final_val_main_loss": 2.0462459206581114,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there were going on a grea painting!"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found a kind go of kind and that she put it in its help. She went back to the girl and it was so excited to seen taking. \nAs she waved herself, she's mom told opened her the windfore she needed to dry some and wonder who was happola's hirr go! From that day on,"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big gray tree. He picked up it up and saw sortt, jumping around in the sost. He was taking proud of the suggarant things. The troup said: \"We will laugh.\"\n\nThe sun and his best friend back. The bunny hirp and slcks, swim"
+      }
+    ]
+  },
+  {
+    "variant": "bias_head",
+    "main_initial_sha256": "765e9ac7de516a5046f7380947a7b16f80369fcec9a3aaff9e43571803163783",
+    "final_val_main_loss": 2.0216793060302733,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there was a very excited. Max looked at Max and saw some when it was too little to go inside. She felt bad. Max smiled to see something like this anymore. This worries holding near his tail and create suppos happolax. Dad says, \"Can we"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found the way it very many. She put it in its small, and when she jumped up into the sun. \n\n\"Do you like to play, cles?\" asked Mittens to talk to the wallrayface.\n\n\"Don't worry,\" Tom says if you go, glir a large noise."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big gray tree. He picked up it up and saw some wheel to chewbiting.\n\nThe end. He got proud of them. He put on this anymore. He poked the catfi�ed a big smile. He and his friends were very busy happened, They saw the bird. They went to swim"
+      }
+    ]
+  },
+  {
+    "variant": "bias_all_linear",
+    "main_initial_sha256": "7b03179683b4f385e8ab64b6703162c385efe61319a70d5bad1b2f6cea79b3e5",
+    "final_val_main_loss": 2.04139449596405,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there was a very kind. Max was so smalliced and nodded. Tom was very happy when soon that he was taking. He was so excited to clean play with his friends anymore. This worries had the warm a big smile on her and Tom learned that it's on, that it's not going. From that day on"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found a kitched and wanted to be grapes. Then she saw some writch cter on her great day. They was taking proud of the suggestelpitter, but it opened!"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big gray test. It looked at each other and when it was too little it was a present! The truck was so so excited, he could help it see anything. He poked the catfect rainnfour sound and watched the quolag. Peopckite open"
+      }
+    ]
+  },
+  {
+    "variant": "rope_learnable",
+    "main_initial_sha256": "6bdcdf8fa48ee25ba8013eccbdd71012bdee56d54b8d606231c81ac17fabde06",
+    "final_val_main_loss": 2.0314493775367737,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there were going on a grea peacemount. The rabbit jumped around the park, all day, two princes told him they were playing all day anymore."
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found the way her very kind and was so pokedmized. She went back to the girlter and said goodbye to the tail. \nAnna cames to see anything or poaking her. Her laugn lived happily ever after."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big group of birds. The bird saw some when it was coming from presting! The train proud.\nJane had something like this anymore. He poked the catfire near his tiny sound and watched the river solax. Peter shone on her face"
+      }
+    ]
+  },
+  {
+    "variant": "layernorm_scale_only",
+    "main_initial_sha256": "51ce6f3dc8d94e3e0aceeeb16ee9a4fa5c5333caade2f42ff281c89d25548428",
+    "final_val_main_loss": 2.0290272712707518,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there were going on an gress possm. They also went to the door and took their postes to have seen a little boy.\nOne day, they saw a sea trouble on the poaprinf. It was a big smile. She and her best friend, it was hopping around. Dad seckshed over."
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found the wayflaider. She put it in its smiles when it was too little and they all around itstalken taking princes together."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big gray tree. He picked up it up and saw some writch on it. He saw so soft fen tefled. He smiled to see something like this anymore. He poaried withfirepttier, sirent lucky. He put on the tird and slid on her swim"
+      }
+    ]
+  },
+  {
+    "variant": "layernorm_with_bias",
+    "main_initial_sha256": "935467141c379b2549868e98dcf6e3196722709f49339b31b3be30eadffedf9a",
+    "final_val_main_loss": 2.0140563786029815,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there was a very kind and loved to wearing it. It was no when it was too little and he saw a little girl. They was taking proud of the sughts like this anymore. They had a warip with their laugh, and they sittle and watched the quolas. Dad suggested that M"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found the wayalk and tried to paint up it up. The sign still jumped around into the sky taking. The little boy smiled to sughts like this anymore. The poaip was sad and never told her about and wonder back."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit saw a big gray tree. The pear named was very excited. He went to the dog. He wanted to take it to the fence. His mom was so excited, he saw something like this anymore. He poked the catfet and ran to swim sittle and watched the quolas. Timmy laughed and went back."
+      }
+    ]
+  }
+]

@@ -81,3 +81,65 @@ if __name__ == "__main__":
     assert torch.equal(generated[:, :3], prompt)
 
     print("Generation test passed!")
+@torch.inference_mode()
+def generate_cached(
+        model,
+        prompt_ids,
+        max_new_tokens,
+        eos_id=None
+):
+    if prompt_ids.ndim != 2 or prompt_ids.shape[0]!=1:
+        raise ValueError("Expected prompt_ids shape(1,T)")
+    if prompt_ids.shape[1] == 0:
+        raise ValueError("Prompt must contain at least one token")
+    if max_new_tokens<0:
+        raise ValueError("max_new_tokens must be nonnegative")
+    model.eval()
+    generated=prompt_ids.clone()
+    if max_new_tokens == 0:
+        return generated
+    #prefill:process the prompt once.
+    logits, cache=model(
+        prompt_ids,
+        use_cache=True
+    )
+    for step in range(max_new_tokens):
+        next_token=torch.argmax(
+            logits[:,-1,:],
+            dim=-1,
+            keepdim=True
+        )
+        generated=torch.cat([generated, next_token],dim=1)
+        if eos_id is not None and next_token.item() == eos_id:
+            break
+        #No need to process the final token if
+        #no additional prediction will be requested.
+        if step==max_new_tokens-1:
+            break
+        logits,cache=model(
+            next_token,
+            past_key_values=cache,
+            use_cache=True
+        )
+    return generated
+def evict_kv(cache, window_size):
+    """
+    Keep the most recent W-1 K/V positions.
+    Intended for one-token-at-a-time decoding. 
+    """
+    if window_size<1:
+        raise ValueError("window_size must be positive")
+    keep=window_size-1
+    if keep==0:
+        k=cache["k"][:,:,:0,:]
+        v=cache["v"][:,:,:0,:]
+    else:
+        k=cache["k"][:,:,-keep:,:]
+        v=cache["v"][:,:,-keep:,:]
+    next_position=cache["next_position"]
+    return{
+        "k":k,
+        "v":v,
+        "start_position":next_position - k.shape[2],
+        "next_position":next_position
+    }

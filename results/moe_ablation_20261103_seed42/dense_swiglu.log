@@ -1,0 +1,7 @@
+dense_swiglu 1 val 6.4172 aux 0.0
+dense_swiglu 50 val 5.7509 aux 0.0
+dense_swiglu 100 val 5.4462 aux 0.0
+dense_swiglu 150 val 5.33 aux 0.0
+dense_swiglu 200 val 5.2766 aux 0.0
+dense_swiglu 250 val 5.2205 aux 0.0
+dense_swiglu 300 val 5.1593 aux 0.0

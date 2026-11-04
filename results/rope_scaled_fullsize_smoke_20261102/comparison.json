@@ -1,0 +1,46 @@
+[
+  {
+    "variant": "rope_fixed",
+    "main_initial_sha256": "1be55766cbbddc02207f2c484a9a954835e74ac88818e26edcdbbc5b61fb052e",
+    "final_val_main_loss": 5.886823534965515,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very kt\\ M they p�� smiledsticed.�'t wt,� girlQ��The� sostOncehingen t� H p�� so.\n toWre\u001cs li��ittY Heat� o thereӴarir.f\u000b�Kget9� d�imittle andI�edo�oL\u0005o�, Theylir around go sutcke�\u0004,."
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found�� you go very kt\\ M they p�� smiledisiced.�'t wt,� girlQ��The� sostOncehingen t� H pr� so.\n toWre\u001cs li��ittY Heatam o thereӴarir.f\u000b�Kget9� d�imittle andy�edo�oL\u0005o�, Theylir around go sutcke�\u0004,."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit�� you go very kt\\ M� p�� smiledisiced.�'t wt,� girlQ��The� sostOncehingen t� H pr� so.\n toWre\u001cs li��ittY Heat� o thereӴarir.f\u000b�Kget9� d�imittle andI� so�oL\u0005o�, Theylir around go sutcke�\u0004,."
+      }
+    ]
+  },
+  {
+    "variant": "rope_random_learnable",
+    "main_initial_sha256": "082e1aa3a0d4ea4490926ce68b6e436c0a84276bddcf3bbb710da87e52f64b79",
+    "final_val_main_loss": 5.888168573379517,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very kt\\ M they pone� smiledisiced The�'t wt,� girlter��The� sostOncehingen t� H p�� so.\n toWre\u001cs li��ittY Heat� o thereӴarir.f wa�Kget9� d,imittle andI� so�oL\u0005o�, Theylir around go sutcke�\u0004,."
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found�� you go very kt\\ M� pone� smiledisiced The�'t wt,� girlQ��The� sostOncehingen t� H pr� so.\n toWre\u001cs li��ittY Heat� o thereӴarir.f\u000b�Kget9� d�imittle andI� so�oL\u0005o�, Theylir around go sutcke�\u0004,."
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit�� you go very kt\\ M� p�� smiledisoed The�'t wt,� girlQ��The� sostOncehingen t� H p�� so.\n toWre\u001cs li��ittY Heat� o thereӴarir.f wa�Kget9� d,imittle andI� so�oL\u0005o�, Theylir around go sutcke�\u0004,."
+      }
+    ]
+  }
+]

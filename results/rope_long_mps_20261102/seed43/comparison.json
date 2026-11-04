@@ -1,0 +1,46 @@
+[
+  {
+    "variant": "rope_fixed",
+    "main_initial_sha256": "d5395c0205a96745ead70f5b90d50b3538e3220334c243c07f3742102a27fa64",
+    "final_val_main_loss": 1.5582376897335053,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there were two friends, Max and Jane,. The sister was not jealous anymore. They wanted two friends, Sara told easily to store them together. Bob wanted to do the same about her adventure. Now it was lots of fun.\n\nIt set out on the other"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found Mary and started pouring at it together. Then she wrote happily on her way.\n\nThe little girl was so happy she started pouring joy in the things she had taken the way she had to wait. She was so disappointed that everything was so excited that she couldn't see it.\n\nBut so"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit came up to him and wanted to buy something special. The rabbit tried again, so soon the rabbit tried to help.\nJack called for the rabbit to talk to him, but she was sad that she couldn't do it. She explained that it was hockey and that it was scary. She sl"
+      }
+    ]
+  },
+  {
+    "variant": "rope_learnable",
+    "main_initial_sha256": "d5395c0205a96745ead70f5b90d50b3538e3220334c243c07f3742102a27fa64",
+    "final_val_main_loss": 1.5388935804367065,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there were two friends, Max and John. The sea had a door. They wanted to win so they all felt safe. So, the sea contain stayed in town and left unfamiliar to the drains and win for a while.\n\n\nSuddenly, the sea came down."
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found a way to stand up and down. \n\nThe little girl was scared, but the little girl said, \"No, you have to be proud of your creation. That's too much!\"\n\nThe little girl was happy that she helped the dad and created such a wonderful time. She loved swimming in the p"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit came and got a tiny image of the small screen. The children were so excited and tried proud.\n \nThe children's of the tiny prage with their laugn, and started exploring the igloo on a special trees. As they sle"
+      }
+    ]
+  }
+]

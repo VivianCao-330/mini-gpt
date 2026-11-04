@@ -1,0 +1,18 @@
+{
+  "scope": "Evaluation-only extension of previous six frequency interventions to the current nine locked final checkpoints",
+  "created_epoch": 1793755453.573728,
+  "data": "same fixed 20 development batches as training; no test-based tuning",
+  "interventions": [
+    "trained",
+    "initialization_reset",
+    "standard_reset",
+    "within_layer_permutation",
+    "slowest_half_zero",
+    "fastest_half_zero"
+  ],
+  "permutation_seed": 123456,
+  "initialization": "actual stored initialization.json vectors, not newly sampled",
+  "log_zero_handling": "override effective frequency in memory; never compute log(0) or alter stored parameters",
+  "limitation": "Mechanism/coadaptation diagnostic, not proof of causal superiority or generalization",
+  "training_added": false
+}

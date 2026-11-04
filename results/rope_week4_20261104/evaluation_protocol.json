@@ -1,0 +1,93 @@
+{
+  "status": "prospective evaluation specification; no model outcomes observed on sealed test",
+  "primary_prediction": {
+    "dataset": "corpus_v1 frozen5000-story test",
+    "metric": "token-weighted next-token NLL including EOS and excluding first token per document",
+    "context": 512,
+    "packing": "document attention masks; reset context at nonoverlapping block boundaries, include short final block",
+    "checkpoints": "Final72000 and development-best chosen before test scoring",
+    "seeds": [
+      43,
+      44,
+      45
+    ],
+    "statistics": "Every seed and paired deltas, mean and sample SD; 3seed differences are descriptive, not significance proof"
+  },
+  "text": {
+    "prompts": [
+      "Once upon a time",
+      "The little girl found",
+      "One day, a rabbit",
+      "Tom wanted to help his friend because",
+      "Lily opened the box and saw",
+      "The little dog was afraid, but",
+      "It started to rain, so",
+      "At the end of the day,"
+    ],
+    "sampling_seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "new_token_budget": 128,
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": null,
+    "stop_at_eos": true,
+    "presentation": "All raw continuations, blind label export and condition mapping; no handpicked examples",
+    "diagnostics": [
+      "Repeated token3grams and word3grams",
+      "Premature EOS and truncation counts",
+      "UTF8 replacement characters at truncated byte boundaries"
+    ],
+    "human_quality": "Qualitative comparisons explicitly separated from NLL/repetition metrics; no unobserved human preference claims",
+    "status": "Generator/blind export implemented; synthetic EOS and repetition checks passed; no confirmation-model samples generated",
+    "sampling_backend": "CPU torch.multinomial with independent per-sample generator from model logits; ordinary cached inference",
+    "expected_raw_samples": 432,
+    "blind_export": "Randomized labels; mapping separate; no blinded preference judgments yet",
+    "source_sha256": "efeb8e9922fb80cda2fe09a1f4b933b5d8cff699331fe74136502ee964010527"
+  },
+  "length": {
+    "contexts": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "matched_targets": "Same final64 tokens per document; all test stories with>=1025tokens, selected by length only",
+    "interpretation": "1024 is out of training distribution; report eligible sample count and length bias",
+    "status": "Implemented with confirmation gate; synthetic matched-target and short-document exclusion tests passed; no confirmation model length scores calculated",
+    "source_sha256": "b3b2455f45fa8c5c061fd01537c4e85cf4219ddb30c75902dc2e8d1c6a84f19f"
+  },
+  "retrieval": {
+    "probe": "Counterbalanced4-way continuation scoring, not assumed to be a task the language model was trained to solve",
+    "answers": [
+      "apple",
+      "lemon",
+      "peach",
+      "plum"
+    ],
+    "answer_token_count": 3,
+    "position": "Rotate gold answer and needle location; compare matched near-answer positive control with filler distance",
+    "score": "Candidate continuation log likelihood with identical three-token length",
+    "negative_result_rule": "If near-control fails, do not interpret distant failure as position encoding limitation",
+    "status": "Generator/scorer implemented; 48 balanced cases and tokenizer prefix/equal answer lengths verified using uniform dummy model; no trained confirmation model evaluated",
+    "distractors": "Other named characters with other fruit values; each gold answer appears in equal number of prompts",
+    "positive_controls": "Four unique no-distractor prompts; descriptive pass criterion>=75%, not significance test",
+    "actual_distance": "Record token count after needle in addition to nominal distractor record count",
+    "source_sha256": "bc45c04b5b5233228f9e7034ef76a4bb37676398885e15b0fdb3cb92022ef66b"
+  },
+  "compute": {
+    "measured": [
+      "Per-run invocation wall-clock and logged timing boundary",
+      "Total/trainable/frequency parameters",
+      "Processed vs supervised tokens and approximate epoch coverage",
+      "Optimizer/group settings and clipped gradient norms"
+    ],
+    "complexity": "Separate theoretical asymptotic complexity from measured runtime; no claim that6ND is measured FLOPs"
+  },
+  "source_verification": {
+    "sealed_evaluator_sha256": "512e46434535cbb4e6b1827851d347eeaacc8bb622a6d1dea4e9b9b1a11c7cf4",
+    "tests": "Test sealing gate and exact coverage including tails pass on synthetic arrays; no sealed likelihood calculated"
+  }
+}

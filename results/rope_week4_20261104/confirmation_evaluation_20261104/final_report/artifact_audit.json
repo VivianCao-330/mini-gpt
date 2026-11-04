@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "generated_utc": "2026-11-04T05:21:29.460457+00:00",
+  "checks": {
+    "unique_training_runs": 26,
+    "short_unique_runs": 17,
+    "confirmation_runs": 9,
+    "final_devbest_test": 18,
+    "text_samples": 432,
+    "unique_texts_reviewed": 217,
+    "text_mapping_complete": true,
+    "length_conditions": 36,
+    "retrieval_models": 9,
+    "frequency_interventions": 54,
+    "local_links_resolve": true,
+    "readme_index_added": true,
+    "standalone_proposal": true,
+    "summary_rows": 26,
+    "report_prose_reviewed": true,
+    "figure_table_consistency_reviewed": true,
+    "retrieval_followup_integrated": true
+  },
+  "source_sha256": {
+    "sealed_test/test_results.json": "254ab35882b2b3174091bb41828ef5444407018e83a8edc4b9f9e9babd8e3af9",
+    "generation/raw_samples.json": "afa006525ea375666b338f8eace5e8630a23cc91e84daf1bc8cc1039eb7548e3",
+    "length/length_results.json": "079f52afc1675a3b098a22d1c167712b5ae1bc3d708f4ba705cf18278ccd7be9",
+    "retrieval/retrieval_results.json": "03a7475cb349f94d0b51ea009c81ec7643e258c2ed5be992a9d0becadb9de9aa",
+    "frequency/interventions.json": "6fd7d84c3f21f4c9f19a6c8c2ac68a73706c1d82f097841398434b3833c5b962",
+    "frequency/descriptive.json": "2335bbc7aa91d708436fa9731e291e88c6080de6915afb93f806b658e59e6f93",
+    "integrated_analysis/cost_audit.json": "1940fd6dd551501311baf1a66b22c92b52dc8847d19f81c60d80f7582e1a732c",
+    "pretest_selection_lock.json": "e34a5418d701ec0b3b185860b98eb772749d4592a0bc252e0d41ef34f0c22d8c"
+  },
+  "deliverable_sha256": {
+    "summary.csv": "00581d40f071d7becd65702678fc1c50a42da9fdb8059711e75ebd129add3194",
+    "proposal.html": "0b44c48ce96b0ce3a36569c6a5da5e20c97668707d38979b2feda9fd17fe2970",
+    "text_review.html": "dc6c5ee6abbb91a3e24a06e57f0e85772bc5a9579468236a1a11a2396297ed06",
+    "text_review_432.csv": "c344a01a80143a0143cd053c874f84c798cf9309bd2271bfed5d6c241e4d06e4",
+    "mechanism.csv": "4416b6980a7ca8c2f3c911823a23b3f3b8e7a33b64ffcca50211bc8c6d5b93d7",
+    "results.json": "fa8d06473602c380eaa34c46b4cf02cfd01f90ab0a67a920f03039cd1f3bddc9",
+    "text_review_notes.tsv": "f62b6c6a9b65faf8ac08f75546ed95b78767e54ef05a43d618aa6a32c92bffb9",
+    "commands.txt": "dcea1276fe2710320fc9cc486f5b5aa39f432ce63476e81cfa0add0bae7d7916",
+    "text_review.json": "3d259810b150f66a4a0c096ae04eeceedc8846fdf4c9cef61b9f336ec9dc11e7",
+    "report.html": "a1f358ec25c6d6553511f18d9682534b172cee333722aaae2533c0e4234b9ed3"
+  },
+  "limitations": [
+    "No human preference study performed",
+    "Billing amount and full old-GPU occupancy unknown and explicitly disclosed",
+    "Only3 confirmation seeds; no claim of statistical significance",
+    "Existing prior-work scouting bounded, not exhaustive novelty search"
+  ]
+}

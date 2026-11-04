@@ -1,0 +1,8 @@
+{
+  "protected_model": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/model.py",
+  "protected_model_sha256": "5c985391568c3f561a7fc9e77ddbb7683432d17b41f42391c0a671c481a40384",
+  "research_model_source": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/work/model.research_before_restore_20261102.py",
+  "research_model_sha256": "d624fe66919405ac6ffae5f571a19f5f8928b016cc9f81b4cde2ea43a96fa12b",
+  "data_access": "shared existing data via link; experiments do not write data",
+  "long_training_status": "stopped; not restarted"
+}

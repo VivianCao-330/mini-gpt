@@ -1,0 +1,9 @@
+<meta charset="utf-8"><title>Experiment report</title><style>body{font:16px system-ui;max-width:1200px;margin:40px auto}img{width:100%}td,th{padding:8px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>seed42</h1><p>由原始CSV、manifest和checkpoint回溯整理。训练曲线为更新前的采样minibatch loss；验证是更新后的固定窗口main loss。没有补造历史train-eval数据。MTP total loss不可跨目标直接排名。</p><img src="figures/loss.png"><table><tr><th>条件</th><th>最终验证</th><th>最低验证</th><th>步数</th><th>参数</th></tr><tr><td>rope_random_learnable_seed42</td><td>1.529723</td><td>1.513741</td><td>30000</td><td>14557568</td></tr></table><p>核验：checkpoint SHA256、严格加载、验证数据SHA256、CPU重新计算验证loss均通过。Bias实验线性bias使用默认随机初始化；RoPE旧短实验频率参与weight decay，长实验排除频率weight decay，需区分。</p><h2>rope_random_learnable_seed42</h2><pre>Once upon a time, there were two friends, Max and John. The sky was not juicy and they were so big.
+
+One day, Max was walking to the car and lif through the ocean. He wanted to keep it, so his owner came over and asked the &#x27;yo&#x27;, John. John was scar</pre><pre>The little girl found Mary and asked, &quot;I love to wear candy as my mommy,&quot;. 
+
+Mary said, &quot;Once upon a time, two closa closely tip to talk to the word.&quot; 
+
+Gradie was so disabeed. She thanked Mary and turned around and set her on her own</pre><pre>One day, a rabbit saw a young banant. The bunny was small, and it started to chase so softly and tap. The bunny was chasing all the animals over to help him climb. 
+
+The other ducks and bananc bananas on, They&#x27;d a lot of choseful.</pre>

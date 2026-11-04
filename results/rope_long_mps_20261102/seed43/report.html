@@ -1,0 +1,17 @@
+<meta charset="utf-8"><title>Experiment report</title><style>body{font:16px system-ui;max-width:1200px;margin:40px auto}img{width:100%}td,th{padding:8px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>seed43</h1><p>由原始CSV、manifest和checkpoint回溯整理。训练曲线为更新前的采样minibatch loss；验证是更新后的固定窗口main loss。没有补造历史train-eval数据。MTP total loss不可跨目标直接排名。</p><img src="figures/loss.png"><table><tr><th>条件</th><th>最终验证</th><th>最低验证</th><th>步数</th><th>参数</th></tr><tr><td>rope_fixed_seed43</td><td>1.558238</td><td>1.554287</td><td>30000</td><td>14557312</td></tr><tr><td>rope_learnable_seed43</td><td>1.538894</td><td>1.538894</td><td>30000</td><td>14557568</td></tr></table><p>核验：checkpoint SHA256、严格加载、验证数据SHA256、CPU重新计算验证loss均通过。Bias实验线性bias使用默认随机初始化；RoPE旧短实验频率参与weight decay，长实验排除频率weight decay，需区分。</p><h2>rope_fixed_seed43</h2><pre>Once upon a time, there were two friends, Max and Jane,. The sister was not jealous anymore. They wanted two friends, Sara told easily to store them together. Bob wanted to do the same about her adventure. Now it was lots of fun.
+
+It set out on the other</pre><pre>The little girl found Mary and started pouring at it together. Then she wrote happily on her way.
+
+The little girl was so happy she started pouring joy in the things she had taken the way she had to wait. She was so disappointed that everything was so excited that she couldn&#x27;t see it.
+
+But so</pre><pre>One day, a rabbit came up to him and wanted to buy something special. The rabbit tried again, so soon the rabbit tried to help.
+Jack called for the rabbit to talk to him, but she was sad that she couldn&#x27;t do it. She explained that it was hockey and that it was scary. She sl</pre><h2>rope_learnable_seed43</h2><pre>Once upon a time, there were two friends, Max and John. The sea had a door. They wanted to win so they all felt safe. So, the sea contain stayed in town and left unfamiliar to the drains and win for a while.
+
+
+Suddenly, the sea came down.</pre><pre>The little girl found a way to stand up and down. 
+
+The little girl was scared, but the little girl said, &quot;No, you have to be proud of your creation. That&#x27;s too much!&quot;
+
+The little girl was happy that she helped the dad and created such a wonderful time. She loved swimming in the p</pre><pre>One day, a rabbit came and got a tiny image of the small screen. The children were so excited and tried proud.
+ 
+The children&#x27;s of the tiny prage with their laugn, and started exploring the igloo on a special trees. As they sle</pre>

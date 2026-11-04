@@ -1,0 +1,83 @@
+Full causal vs sliding-window attention: setup and reproduction
+
+What was implemented
+The existing test_sliding_window file demonstrated a correct mask but was
+not connected to the model. CausalSelfAttention now accepts
+sliding_window=None or a positive integer. The mask blocks future keys and,
+when W is set, keys whose query-key distance is >= W. W includes the current
+query position, so W=32 permits self plus at most 31 earlier keys per layer.
+TransformerBlock and GPT pass the option to every attention layer. Default
+None retains full causal attention and old checkpoint parameter names.
+Invalid values, including booleans, non-integers, zero, and negatives, raise
+ValueError. This code still computes a dense score matrix before masking.
+
+sample_text.py reads sliding_window from checkpoint configuration, defaulting
+to None for historical checkpoints. This ensures sampled outputs use the
+same attention window as training.
+
+New files
+sliding_experiments.py: fresh four-condition training runner.
+test_sliding_experiments.py: direct causal/local boundary, full vs W=128
+forward/gradient/short-training equality, config routing, invalid values,
+common initialization and default model compatibility.
+summarize_sliding.py: checkpoint verification, summary, plots, HTML report.
+This guide. The existing test_sliding_window file remains unchanged.
+
+Conditions
+full: sliding_window=None
+window_32: sliding_window=32
+window_64: sliding_window=64
+window_128: sliding_window=128
+
+Controls
+Four fresh CPU runs with seed 42, 3000 updates, context 128, batch 4,
+8 layers, width 384, 6 heads, ReLU FFN width 1536 with biases, untied
+embedding, RoPE on, Q/K norm off, pre-FFN norm on. All models have
+14,571,648 trainable parameters. AdamW lr 0.0003 and weight decay 0.01.
+No scheduler/warmup, gradient clipping, dropout or accumulation.
+Common parameter initialization is derived from stable per-module seeds
+and verified identical via fingerprints. Training sampler seed 43;
+fixed validation windows seed 44; fixed train-evaluation windows seed 45.
+Each evaluation averages 20 batches after the update. Single minibatch loss
+is recorded separately before the update. Windows may overlap and are not
+a full-dataset evaluation. Output directories are unique and never reused.
+
+Expected full vs 128 equivalence
+For every sequence length T <= 128, W=128 masks exactly the same elements as
+full causal attention. Both runs have the same initial weights and training
+windows, so any numerical differences will be reported, not invented. This
+is an equivalence check on this context length, not an independent quality
+comparison. For T>128, W=128 may differ from full attention. Across multiple
+layers information may propagate farther than W, so W is a direct per-layer
+attention limit, not an absolute global receptive-field limit.
+
+Commands executed from the mini-gpt root
+.venv/bin/python -B -m unittest test_sliding_experiments test_norm_experiments test_tied_experiments test_ffn_comparison test_experiments
+.venv/bin/python -B test_sliding_window
+.venv/bin/python -B test_model.py
+.venv/bin/python -B test_embedding.py
+.venv/bin/python -B -u sliding_experiments.py --output results/sliding_comparison/20261027_seed42 --seed 42 --steps 3000 --eval-interval 250 --eval-batches 20 --threads 4
+
+The actual launch directs MPLCONFIGDIR to writable workspace scratch and
+redirects console output to a scratch log; these affect storage only. To
+reproduce training, use a NEW output directory. Existing outputs are refused.
+To verify and regenerate the report without retraining:
+.venv/bin/python -B summarize_sliding.py results/sliding_comparison/20261027_seed42
+
+Evidence
+protocol.json: settings, versions, source/data hashes and completion status.
+environment.json: installed packages. commands.txt: executed commands.
+source/: exact training source snapshot, including uncommitted model changes.
+Each condition: loss.csv, manifest.json, checkpoint.pt, samples.json.
+summary.csv, verification.json, report.html, figures/loss.png, loss.svg.
+Only final checkpoints are saved; a minimum logged loss does not imply an
+intermediate checkpoint. Sample prompts/seed 2026/max 100 tokens are fixed.
+Checkpoints and data remain excluded from git.
+
+Limits
+This is one paired seed, so no statistical significance or general superiority
+can be inferred. Existing historical results remain separate. The model still
+forms the full T x T score matrix; this tests attention behavior and loss,
+not the speed or memory benefits of an efficient sliding-attention kernel.
+Elapsed times include evaluation and are not controlled speed benchmarks.
+All earlier results and the original learning implementation are preserved.

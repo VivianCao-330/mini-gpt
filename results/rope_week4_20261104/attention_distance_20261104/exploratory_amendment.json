@@ -1,0 +1,7 @@
+{
+  "timing": "After inspecting primary task-control failures and distance outcomes; exploratory post-hoc analysis, not preregistered",
+  "reason": "All nine models scored 4/16 on zero-gap multi-record binding despite 4/4 single-record controls",
+  "definition": "Use each case/layer/head highest mean key-span logit at equal distance zero as a geometric reference; evaluate same Q/K with learned, initial, standard frequencies at all originally specified distances",
+  "ties": "Exclude reference margins <=1e-6, record excluded count",
+  "limitations": "Reference key is not a semantic gold key; heads, cases, and repeated memories are dependent; no inference of retrieval correctness or significance"
+}

@@ -1,0 +1,4 @@
+dense_active_relu 42 50 5.345
+dense_active_relu 42 100 5.0712
+dense_active_relu 42 150 4.7441
+dense_active_relu 42 200 4.6374

@@ -1,0 +1,433 @@
+sample_index,unique_id,method,training_seed,checkpoint_choice,sampling_seed,note
+0,0,fixed,43,final,2026,“twigs of”搭配残缺；写作场景跳到鞋坐在狐狸身上，因果不连贯。
+1,1,fixed,43,final,2027,“lock on Lily release”句法异常；锁、勺子与拥抱之间缺少解释。
+2,2,fixed,43,final,2028,“four food”语法错误；受伤鸟与寻找鸟的帮助衔接弱。
+3,3,fixed,43,final,2026,鞋转为水边drive，物体指代漂移；“scooped it up onto their house”语义不清。
+4,4,fixed,43,final,2027,found缺宾语；抽屉变形段“which into the house was axes”无法形成清楚命题。
+5,5,fixed,43,final,2028,找到刀后的“freeze herself”缺因果；“happy knife made”句法破裂。
+6,6,fixed,43,final,2026,“put on ... pockets to prevent life”用词失当；疲劳情节尚可辨认。
+7,7,fixed,43,final,2027,兔子发现并接近圆环，局部动作较连贯；末尾被预算截断，结局未知。
+8,8,fixed,43,final,2028,“Ben jogged over to Ben”主体自指混乱；鸟蝶石子之间跳转。
+9,9,fixed,43,final,2026,“poto”无解释；害怕与“screamed happily”情绪转换缺依据。
+10,10,fixed,43,final,2027,恐龙“solve”与坑之间搭配异常；帮助朋友的目标未展开。
+11,11,fixed,43,final,2028,“nice car over”和“by people's homes”不自然；汽车丢失情节勉强可辨。
+12,12,fixed,43,final,2026,面包、旅行、Ben突然出现，人物及物件指代不稳定。
+13,13,fixed,43,final,2027,“how toys”开头不通；“pieces were his Mom”实体关系破裂。
+14,14,fixed,43,final,2028,刀被当作小猫并摇尾巴，缺乏转换说明；不仅是童话拟人。
+15,15,fixed,43,final,2026,“yelled softly”含混；“yield fomers”异常词与搭配。
+16,16,fixed,43,final,2027,教师、农夫、小狗与羊毛切换，问句结构不自然。
+17,17,fixed,43,final,2028,害怕转为玩球的因果弱；“pond was everywhere”空间描述混乱。
+18,18,fixed,43,final,2026,“night ... microphone”“lung”无叙事支撑，语义跳跃明显。
+19,19,fixed,43,final,2027,雨“high”承接错误；metal/hoof/rusty之间缺逻辑。
+20,20,fixed,43,final,2028,街道情节可辨；“switched up”“wind blowing her up”语义不自然。
+21,21,fixed,43,final,2026,“sand ... spring softly”“great vow”搭配失当；沙滩主题仍保留。
+22,22,fixed,43,final,2027,可见mojibake“â€œ”；角色切换及“peek at the end release”不通。
+23,23,fixed,43,final,2028,回家、疲倦和玩耍大体连贯；“switch all her toys”语义含混。
+24,0,fixed,43,dev_best,2026,“twigs of”搭配残缺；写作场景跳到鞋坐在狐狸身上，因果不连贯。
+25,1,fixed,43,dev_best,2027,“lock on Lily release”句法异常；锁、勺子与拥抱之间缺少解释。
+26,2,fixed,43,dev_best,2028,“four food”语法错误；受伤鸟与寻找鸟的帮助衔接弱。
+27,3,fixed,43,dev_best,2026,鞋转为水边drive，物体指代漂移；“scooped it up onto their house”语义不清。
+28,4,fixed,43,dev_best,2027,found缺宾语；抽屉变形段“which into the house was axes”无法形成清楚命题。
+29,5,fixed,43,dev_best,2028,找到刀后的“freeze herself”缺因果；“happy knife made”句法破裂。
+30,6,fixed,43,dev_best,2026,“put on ... pockets to prevent life”用词失当；疲劳情节尚可辨认。
+31,7,fixed,43,dev_best,2027,兔子发现并接近圆环，局部动作较连贯；末尾被预算截断，结局未知。
+32,8,fixed,43,dev_best,2028,“Ben jogged over to Ben”主体自指混乱；鸟蝶石子之间跳转。
+33,9,fixed,43,dev_best,2026,“poto”无解释；害怕与“screamed happily”情绪转换缺依据。
+34,10,fixed,43,dev_best,2027,恐龙“solve”与坑之间搭配异常；帮助朋友的目标未展开。
+35,11,fixed,43,dev_best,2028,“nice car over”和“by people's homes”不自然；汽车丢失情节勉强可辨。
+36,12,fixed,43,dev_best,2026,面包、旅行、Ben突然出现，人物及物件指代不稳定。
+37,13,fixed,43,dev_best,2027,“how toys”开头不通；“pieces were his Mom”实体关系破裂。
+38,14,fixed,43,dev_best,2028,刀被当作小猫并摇尾巴，缺乏转换说明；不仅是童话拟人。
+39,15,fixed,43,dev_best,2026,“yelled softly”含混；“yield fomers”异常词与搭配。
+40,16,fixed,43,dev_best,2027,教师、农夫、小狗与羊毛切换，问句结构不自然。
+41,17,fixed,43,dev_best,2028,害怕转为玩球的因果弱；“pond was everywhere”空间描述混乱。
+42,18,fixed,43,dev_best,2026,“night ... microphone”“lung”无叙事支撑，语义跳跃明显。
+43,19,fixed,43,dev_best,2027,雨“high”承接错误；metal/hoof/rusty之间缺逻辑。
+44,20,fixed,43,dev_best,2028,街道情节可辨；“switched up”“wind blowing her up”语义不自然。
+45,21,fixed,43,dev_best,2026,“sand ... spring softly”“great vow”搭配失当；沙滩主题仍保留。
+46,22,fixed,43,dev_best,2027,可见mojibake“â€œ”；角色切换及“peek at the end release”不通。
+47,23,fixed,43,dev_best,2028,回家、疲倦和玩耍大体连贯；“switch all her toys”语义含混。
+48,24,lerope_style,43,final,2026,“taking part of”残缺；盒子“was focused”与角色行为缺衔接。
+49,25,lerope_style,43,final,2027,女孩遇熊并对话基本连贯；“bear said reply”语法瑕疵，结局截断。
+50,26,lerope_style,43,final,2028,烤蛋糕目标可辨，但“cake washed out the ingredients”施事错位。
+51,27,lerope_style,43,final,2026,“a suit very exciting game”不通；texture被当物体与人物混用。
+52,28,lerope_style,43,final,2027,石头转钻石仍可理解；“pocket of fuel”无依据。
+53,29,lerope_style,43,final,2028,跟蝴蝶情节可辨；“stopped near her”指代含混，突然出现shooting stick。
+54,30,lerope_style,43,final,2026,反复穿戴鼻子；“hittYeat”异常词，board with wings无解释。
+55,31,lerope_style,43,final,2027,树的根叶被赋给兔子；“leaf release”不自然。
+56,32,lerope_style,43,final,2028,“joke with a sword and a motor”实体混乱；Ben突然转Tom。
+57,33,lerope_style,43,final,2026,买沙发变出租车；“cultures”用于垃圾桶，物体连续性差。
+58,34,lerope_style,43,final,2027,乐于帮助突然变自私，无动机交代；多次He said/He did not。
+59,35,lerope_style,43,final,2028,帮助寒冷的John转浴室与云，目标脱节；对话本身基本成句。
+60,36,lerope_style,43,final,2026,"石头变tag；“Most, mine, go!”与对话无关。"
+61,37,lerope_style,43,final,2027,“how signed”不通；男人“was the children”角色数量混乱。
+62,38,lerope_style,43,final,2028,想拿刀、母亲要求等待的冲突可辨；时态混用和等待/拿取转折粗糙。
+63,39,lerope_style,43,final,2026,“spicybit”“lung ... engines”语义崩解，奶酪情节也缺因果。
+64,40,lerope_style,43,final,2027,雨使地面震动、犬被released等因果薄弱；“smiting”用词异常。
+65,41,lerope_style,43,final,2028,"“sweet, juicy ghost”可作奇幻，但搬鬼与男孩出现缺背景，截断。"
+66,42,lerope_style,43,final,2026,天气、管子、写笑容、纸堆混合，语义关系不清。
+67,43,lerope_style,43,final,2027,“land releaseing”“money unlikely”词法句法异常，雨中哭泣仅局部可辨。
+68,44,lerope_style,43,final,2028,Lucy卖风、男孩求助与突然雨衣的指代跳跃。
+69,45,lerope_style,43,final,2026,雕像变可驾驶的“life”；“grash”异常词，人物转Tom。
+70,46,lerope_style,43,final,2027,“higher and higher”缺主语；journey/shoes/talent无连贯解释。
+71,47,lerope_style,43,final,2028,回学校、工具、买东西和“hopped on the door”因果弱；结尾情绪连贯。
+72,24,lerope_style,43,dev_best,2026,“taking part of”残缺；盒子“was focused”与角色行为缺衔接。
+73,25,lerope_style,43,dev_best,2027,女孩遇熊并对话基本连贯；“bear said reply”语法瑕疵，结局截断。
+74,26,lerope_style,43,dev_best,2028,烤蛋糕目标可辨，但“cake washed out the ingredients”施事错位。
+75,27,lerope_style,43,dev_best,2026,“a suit very exciting game”不通；texture被当物体与人物混用。
+76,28,lerope_style,43,dev_best,2027,石头转钻石仍可理解；“pocket of fuel”无依据。
+77,29,lerope_style,43,dev_best,2028,跟蝴蝶情节可辨；“stopped near her”指代含混，突然出现shooting stick。
+78,30,lerope_style,43,dev_best,2026,反复穿戴鼻子；“hittYeat”异常词，board with wings无解释。
+79,31,lerope_style,43,dev_best,2027,树的根叶被赋给兔子；“leaf release”不自然。
+80,32,lerope_style,43,dev_best,2028,“joke with a sword and a motor”实体混乱；Ben突然转Tom。
+81,33,lerope_style,43,dev_best,2026,买沙发变出租车；“cultures”用于垃圾桶，物体连续性差。
+82,34,lerope_style,43,dev_best,2027,乐于帮助突然变自私，无动机交代；多次He said/He did not。
+83,35,lerope_style,43,dev_best,2028,帮助寒冷的John转浴室与云，目标脱节；对话本身基本成句。
+84,36,lerope_style,43,dev_best,2026,"石头变tag；“Most, mine, go!”与对话无关。"
+85,37,lerope_style,43,dev_best,2027,“how signed”不通；男人“was the children”角色数量混乱。
+86,38,lerope_style,43,dev_best,2028,想拿刀、母亲要求等待的冲突可辨；时态混用和等待/拿取转折粗糙。
+87,39,lerope_style,43,dev_best,2026,“spicybit”“lung ... engines”语义崩解，奶酪情节也缺因果。
+88,40,lerope_style,43,dev_best,2027,雨使地面震动、犬被released等因果薄弱；“smiting”用词异常。
+89,41,lerope_style,43,dev_best,2028,"“sweet, juicy ghost”可作奇幻，但搬鬼与男孩出现缺背景，截断。"
+90,42,lerope_style,43,dev_best,2026,天气、管子、写笑容、纸堆混合，语义关系不清。
+91,43,lerope_style,43,dev_best,2027,“land releaseing”“money unlikely”词法句法异常，雨中哭泣仅局部可辨。
+92,44,lerope_style,43,dev_best,2028,Lucy卖风、男孩求助与突然雨衣的指代跳跃。
+93,45,lerope_style,43,dev_best,2026,雕像变可驾驶的“life”；“grash”异常词，人物转Tom。
+94,46,lerope_style,43,dev_best,2027,“higher and higher”缺主语；journey/shoes/talent无连贯解释。
+95,47,lerope_style,43,dev_best,2028,回学校、工具、买东西和“hopped on the door”因果弱；结尾情绪连贯。
+96,48,original_random_layer_direct,43,final,2026,鹅发现银色动物，基本主题可辨；拾起又挥别关系含混、重复高兴。
+97,49,original_random_layer_direct,43,final,2027,rock被直接改称waterfall；“waterfall road”及jell结尾语义/截断问题。
+98,50,original_random_layer_direct,43,final,2028,农夫在农场活动较清楚；shooting stick和派对突入，结尾寓意截断。
+99,51,original_random_layer_direct,43,final,2026,suit/other kids/texture混用；句子“paused with the suit a big smile”残缺。
+100,52,original_random_layer_direct,43,final,2027,教石头数脚趾可属童话，但“situation pass”不通；母女突然“became friends”。
+101,53,original_random_layer_direct,43,final,2028,椅子场景保留；“Can Ihed”异常词，挖洞动作缺目的。
+102,54,original_random_layer_direct,43,final,2026,测试鸟、山门、出租车、藏人连续跳转，动机不稳。
+103,55,original_random_layer_direct,43,final,2027,兔子与Sammy是否同一角色不明；“full of rush than”句法异常。
+104,56,original_random_layer_direct,43,final,2028,鸟自称Ben随后“His name is Daddy”，指代和人称混乱。
+105,57,original_random_layer_direct,43,final,2026,帮助朋友的目标丢失；“clear life truck”“waited a big smile”搭配异常。
+106,58,original_random_layer_direct,43,final,2027,“ancient boy of the ancient chest”不清；母亲评价与情节不匹配。
+107,59,original_random_layer_direct,43,final,2028,Tom为蝴蝶可合理拟人，但May代词、card行为与断句混乱。
+108,60,original_random_layer_direct,43,final,2026,纸与蜡笔转“enormous clients”荡秋千，无过渡。
+109,61,original_random_layer_direct,43,final,2027,发现圆环、掉落受惊、求助母亲的局部情节清楚；开头重复open box。
+110,62,original_random_layer_direct,43,final,2028,洗发水转秤，物体目标漂移；对话句法相对完整。
+111,63,original_random_layer_direct,43,final,2026,探索森林主题可辨；“gold shoe”“cuddled up on his cheeks”语义突变。
+112,64,original_random_layer_direct,43,final,2027,打包入河到白洞穴的转换粗糙；“What were this”语法错误。
+113,65,original_random_layer_direct,43,final,2028,寻找chamber场景可辨；“chamber washed”“pubbly”不通。
+114,66,original_random_layer_direct,43,final,2026,雨中受冷再回温暖屋内，整体较可理解；取水/睡衣/湿毯动作解释不足。
+115,67,original_random_layer_direct,43,final,2027,开头high承接错误；Men性别漂移，并有“shakeâ€™s”乱码。
+116,68,original_random_layer_direct,43,final,2028,摩托放进瓶子且散架仍微笑，物体尺度与情绪因果混乱。
+117,69,original_random_layer_direct,43,final,2026,“wearing their favorite doll”“friend like this area”语义不清，短篇未解释。
+118,70,original_random_layer_direct,43,final,2027,告别、雨停、椅子到进屋连贯度弱；“rainstop”异常词。
+119,71,original_random_layer_direct,43,final,2028,电池被当人及“waright in the clouds”用词异常，重复结尾套话。
+120,48,original_random_layer_direct,43,dev_best,2026,鹅发现银色动物，基本主题可辨；拾起又挥别关系含混、重复高兴。
+121,49,original_random_layer_direct,43,dev_best,2027,rock被直接改称waterfall；“waterfall road”及jell结尾语义/截断问题。
+122,50,original_random_layer_direct,43,dev_best,2028,农夫在农场活动较清楚；shooting stick和派对突入，结尾寓意截断。
+123,51,original_random_layer_direct,43,dev_best,2026,suit/other kids/texture混用；句子“paused with the suit a big smile”残缺。
+124,52,original_random_layer_direct,43,dev_best,2027,教石头数脚趾可属童话，但“situation pass”不通；母女突然“became friends”。
+125,53,original_random_layer_direct,43,dev_best,2028,椅子场景保留；“Can Ihed”异常词，挖洞动作缺目的。
+126,54,original_random_layer_direct,43,dev_best,2026,测试鸟、山门、出租车、藏人连续跳转，动机不稳。
+127,55,original_random_layer_direct,43,dev_best,2027,兔子与Sammy是否同一角色不明；“full of rush than”句法异常。
+128,56,original_random_layer_direct,43,dev_best,2028,鸟自称Ben随后“His name is Daddy”，指代和人称混乱。
+129,57,original_random_layer_direct,43,dev_best,2026,帮助朋友的目标丢失；“clear life truck”“waited a big smile”搭配异常。
+130,58,original_random_layer_direct,43,dev_best,2027,“ancient boy of the ancient chest”不清；母亲评价与情节不匹配。
+131,59,original_random_layer_direct,43,dev_best,2028,Tom为蝴蝶可合理拟人，但May代词、card行为与断句混乱。
+132,60,original_random_layer_direct,43,dev_best,2026,纸与蜡笔转“enormous clients”荡秋千，无过渡。
+133,61,original_random_layer_direct,43,dev_best,2027,发现圆环、掉落受惊、求助母亲的局部情节清楚；开头重复open box。
+134,62,original_random_layer_direct,43,dev_best,2028,洗发水转秤，物体目标漂移；对话句法相对完整。
+135,63,original_random_layer_direct,43,dev_best,2026,探索森林主题可辨；“gold shoe”“cuddled up on his cheeks”语义突变。
+136,64,original_random_layer_direct,43,dev_best,2027,打包入河到白洞穴的转换粗糙；“What were this”语法错误。
+137,65,original_random_layer_direct,43,dev_best,2028,寻找chamber场景可辨；“chamber washed”“pubbly”不通。
+138,66,original_random_layer_direct,43,dev_best,2026,雨中受冷再回温暖屋内，整体较可理解；取水/睡衣/湿毯动作解释不足。
+139,67,original_random_layer_direct,43,dev_best,2027,开头high承接错误；Men性别漂移，并有“shakeâ€™s”乱码。
+140,68,original_random_layer_direct,43,dev_best,2028,摩托放进瓶子且散架仍微笑，物体尺度与情绪因果混乱。
+141,69,original_random_layer_direct,43,dev_best,2026,“wearing their favorite doll”“friend like this area”语义不清，短篇未解释。
+142,70,original_random_layer_direct,43,dev_best,2027,告别、雨停、椅子到进屋连贯度弱；“rainstop”异常词。
+143,71,original_random_layer_direct,43,dev_best,2028,电池被当人及“waright in the clouds”用词异常，重复结尾套话。
+144,72,fixed,44,final,2026,“His count to three”句法破裂；poto未解释，计数目标不清。
+145,73,fixed,44,final,2027,分享玩具部分顺畅；洒糖后找不到及“he”指Lily等轻微混乱。
+146,74,fixed,44,final,2028,“exciting eyes”“no fire ... helping”语义拼接，旅行目的不清。
+147,75,fixed,44,final,2026,鞋的大小与颜色混用；“most perfect color she'd ever done”搭配异常。
+148,76,fixed,44,final,2027,推动山丘、lever、表演者及bus跳转；多处句法残缺。
+149,77,fixed,44,final,2028,气味“bouncing”与种子玻璃杯，感官属性混淆。
+150,78,fixed,44,final,2026,兔子探险、迷路、发现洞穴的因果较连贯；截断前无重大指代问题。
+151,79,fixed,44,final,2027,兔子对话基本可辨；“fake rabbit”背景不足，“hopped in off”不自然。
+152,80,fixed,44,final,2028,“puppet flew out of the puppet”实体自嵌；帮助受伤者情节尚可辨。
+153,81,fixed,44,final,2026,帮助朋友与交流主题存在；Max/Mr.Hippo突入，角色关系交代不足。
+154,82,fixed,44,final,2027,Tom同时狗、农夫与女士，身份关系不清；后半玩球较通顺。
+155,83,fixed,44,final,2028,帮助朋友转母亲、沙发、pipe；不愿善良缺动机，情节松散。
+156,84,fixed,44,final,2026,发现并尝口香糖的动作连贯；颜色形状评价略重复，末尾截断。
+157,85,fixed,44,final,2027,“how diggy”“had marks”错误；Lily以第三人称描述自身，指代不稳。
+158,86,fixed,44,final,2028,knob/necklace混用；“same problem with her knob”语义不明。
+159,87,fixed,44,final,2026,“His fur was.”句子残缺；围栏挡风与水的动作关系不清。
+160,88,fixed,44,final,2027,热空气、leak及母亲交织；mojibake和“unly”异常词。
+161,89,fixed,44,final,2028,dog/John/two dogs关系未交代；“sail on fresh air”缺上下文。
+162,90,fixed,44,final,2026,“got on her bag”“box with ... smiling sun”搭配和空间关系混乱。
+163,91,fixed,44,final,2027,开头接引号不完整；“pack up off”“hopped in of the kitten”错误。
+164,92,fixed,44,final,2028,closet“beat”和“cameetting”异常搭配，情节未建立。
+165,93,fixed,44,final,2026,完整短句表达为冒险兴奋；信息很少，无法评价长程叙事。
+166,94,fixed,44,final,2027,“two friendship”“dreams smelled”语义不清；karks异常词。
+167,95,fixed,44,final,2028,“surprise for John's”残缺；“sang ... smarter”“good about help”不自然。
+168,72,fixed,44,dev_best,2026,“His count to three”句法破裂；poto未解释，计数目标不清。
+169,73,fixed,44,dev_best,2027,分享玩具部分顺畅；洒糖后找不到及“he”指Lily等轻微混乱。
+170,74,fixed,44,dev_best,2028,“exciting eyes”“no fire ... helping”语义拼接，旅行目的不清。
+171,75,fixed,44,dev_best,2026,鞋的大小与颜色混用；“most perfect color she'd ever done”搭配异常。
+172,76,fixed,44,dev_best,2027,推动山丘、lever、表演者及bus跳转；多处句法残缺。
+173,77,fixed,44,dev_best,2028,气味“bouncing”与种子玻璃杯，感官属性混淆。
+174,78,fixed,44,dev_best,2026,兔子探险、迷路、发现洞穴的因果较连贯；截断前无重大指代问题。
+175,79,fixed,44,dev_best,2027,兔子对话基本可辨；“fake rabbit”背景不足，“hopped in off”不自然。
+176,80,fixed,44,dev_best,2028,“puppet flew out of the puppet”实体自嵌；帮助受伤者情节尚可辨。
+177,81,fixed,44,dev_best,2026,帮助朋友与交流主题存在；Max/Mr.Hippo突入，角色关系交代不足。
+178,82,fixed,44,dev_best,2027,Tom同时狗、农夫与女士，身份关系不清；后半玩球较通顺。
+179,83,fixed,44,dev_best,2028,帮助朋友转母亲、沙发、pipe；不愿善良缺动机，情节松散。
+180,84,fixed,44,dev_best,2026,发现并尝口香糖的动作连贯；颜色形状评价略重复，末尾截断。
+181,85,fixed,44,dev_best,2027,“how diggy”“had marks”错误；Lily以第三人称描述自身，指代不稳。
+182,86,fixed,44,dev_best,2028,knob/necklace混用；“same problem with her knob”语义不明。
+183,87,fixed,44,dev_best,2026,“His fur was.”句子残缺；围栏挡风与水的动作关系不清。
+184,88,fixed,44,dev_best,2027,热空气、leak及母亲交织；mojibake和“unly”异常词。
+185,89,fixed,44,dev_best,2028,dog/John/two dogs关系未交代；“sail on fresh air”缺上下文。
+186,90,fixed,44,dev_best,2026,“got on her bag”“box with ... smiling sun”搭配和空间关系混乱。
+187,91,fixed,44,dev_best,2027,开头接引号不完整；“pack up off”“hopped in of the kitten”错误。
+188,92,fixed,44,dev_best,2028,closet“beat”和“cameetting”异常搭配，情节未建立。
+189,93,fixed,44,dev_best,2026,完整短句表达为冒险兴奋；信息很少，无法评价长程叙事。
+190,94,fixed,44,dev_best,2027,“two friendship”“dreams smelled”语义不清；karks异常词。
+191,95,fixed,44,dev_best,2028,“surprise for John's”残缺；“sang ... smarter”“good about help”不自然。
+192,96,lerope_style,44,final,2026,散步主题清楚；“walked an smoothly”语法异常，滑香蕉皮片段缺因果。
+193,97,lerope_style,44,final,2027,水被“took a piece”，吐到椅子后不明物体破裂；指代漂移。
+194,98,lerope_style,44,final,2028,收集星星可属童话；回家后再出发的顺序含混，未展开搬运问题。
+195,99,lerope_style,44,final,2026,“shoe of paint”“some when”不通；突然矿物和“excellent world”脱节。
+196,100,lerope_style,44,final,2027,found缺宾语；用圆环挖人、抽屉进水与jeep无连贯关系。
+197,101,lerope_style,44,final,2028,珠宝拟人可接受，但“bad things”与感谢之间无逻辑。
+198,102,lerope_style,44,final,2026,测试池水转兔子吠叫及另一兔子强壮，施事和目标混乱。
+199,103,lerope_style,44,final,2027,风吹兔子的情节可辨；“gobbling”情绪动作和shelter援助衔接弱。
+200,104,lerope_style,44,final,2028,跑向石头的路径连贯但情节重复；rhythm/sound无来源。
+201,105,lerope_style,44,final,2026,开箱动作重复；帮助朋友目标未实现，“could not open”后无解释即打开。
+202,106,lerope_style,44,final,2027,“teach his youth”“dresses she was big”句法错误；含mojibake。
+203,107,lerope_style,44,final,2028,“he was something easy”承接不通；饼干转鸟与引号mojibake。
+204,108,lerope_style,44,final,2026,气球突然变beef，吞牙生星，物体连续性明显破裂。
+205,109,lerope_style,44,final,2027,“how dirty ... marks”开头不通；盒子、土豆、锅互换。
+206,110,lerope_style,44,final,2028,Lily/Jen/Tom切换；把刀“turned it on”无背景说明。
+207,111,lerope_style,44,final,2026,门同时开着/卡紧/关闭，moon重复与“startom”不通。
+208,112,lerope_style,44,final,2027,树皮、坚果、鸟巢和早餐搭配错乱；“unly”异常词。
+209,113,lerope_style,44,final,2028,狗嘶鸣与装石头表演缺动机；“inabe”异常词。
+210,114,lerope_style,44,final,2026,房间突然有树可属奇幻但无交代；“didn't must”语法错误。
+211,115,lerope_style,44,final,2027,“rain refrigerators”被当雨具；屋、箱、椅子间空间连续性差。
+212,116,lerope_style,44,final,2028,对话和道歉结构完整；“pan is ruining my pan”问题原因不清。
+213,117,lerope_style,44,final,2026,父母开始讲故事但嵌套引号失衡；乘船活动大致可辨。
+214,118,lerope_style,44,final,2027,天空农夫与“cow passed by his lost smile”语义跳跃，草率The end。
+215,119,lerope_style,44,final,2028,户外玩耍主题可辨；motor/forest视角转换及重复suddenly较粗糙。
+216,96,lerope_style,44,dev_best,2026,散步主题清楚；“walked an smoothly”语法异常，滑香蕉皮片段缺因果。
+217,97,lerope_style,44,dev_best,2027,水被“took a piece”，吐到椅子后不明物体破裂；指代漂移。
+218,98,lerope_style,44,dev_best,2028,收集星星可属童话；回家后再出发的顺序含混，未展开搬运问题。
+219,99,lerope_style,44,dev_best,2026,“shoe of paint”“some when”不通；突然矿物和“excellent world”脱节。
+220,100,lerope_style,44,dev_best,2027,found缺宾语；用圆环挖人、抽屉进水与jeep无连贯关系。
+221,101,lerope_style,44,dev_best,2028,珠宝拟人可接受，但“bad things”与感谢之间无逻辑。
+222,102,lerope_style,44,dev_best,2026,测试池水转兔子吠叫及另一兔子强壮，施事和目标混乱。
+223,103,lerope_style,44,dev_best,2027,风吹兔子的情节可辨；“gobbling”情绪动作和shelter援助衔接弱。
+224,104,lerope_style,44,dev_best,2028,跑向石头的路径连贯但情节重复；rhythm/sound无来源。
+225,105,lerope_style,44,dev_best,2026,开箱动作重复；帮助朋友目标未实现，“could not open”后无解释即打开。
+226,106,lerope_style,44,dev_best,2027,“teach his youth”“dresses she was big”句法错误；含mojibake。
+227,107,lerope_style,44,dev_best,2028,“he was something easy”承接不通；饼干转鸟与引号mojibake。
+228,108,lerope_style,44,dev_best,2026,气球突然变beef，吞牙生星，物体连续性明显破裂。
+229,109,lerope_style,44,dev_best,2027,“how dirty ... marks”开头不通；盒子、土豆、锅互换。
+230,110,lerope_style,44,dev_best,2028,Lily/Jen/Tom切换；把刀“turned it on”无背景说明。
+231,111,lerope_style,44,dev_best,2026,门同时开着/卡紧/关闭，moon重复与“startom”不通。
+232,112,lerope_style,44,dev_best,2027,树皮、坚果、鸟巢和早餐搭配错乱；“unly”异常词。
+233,113,lerope_style,44,dev_best,2028,狗嘶鸣与装石头表演缺动机；“inabe”异常词。
+234,114,lerope_style,44,dev_best,2026,房间突然有树可属奇幻但无交代；“didn't must”语法错误。
+235,115,lerope_style,44,dev_best,2027,“rain refrigerators”被当雨具；屋、箱、椅子间空间连续性差。
+236,116,lerope_style,44,dev_best,2028,对话和道歉结构完整；“pan is ruining my pan”问题原因不清。
+237,117,lerope_style,44,dev_best,2026,父母开始讲故事但嵌套引号失衡；乘船活动大致可辨。
+238,118,lerope_style,44,dev_best,2027,天空农夫与“cow passed by his lost smile”语义跳跃，草率The end。
+239,119,lerope_style,44,dev_best,2028,户外玩耍主题可辨；motor/forest视角转换及重复suddenly较粗糙。
+240,120,original_random_layer_direct,44,final,2026,会动雕像可属童话；“had ... proud”“washing away from anything”不清。
+241,121,original_random_layer_direct,44,final,2027,游戏板、real soldiers和受责备因果未交代，指代被动句含混。
+242,122,original_random_layer_direct,44,final,2028,农夫、三岁邻居、John/Johnson/Momma身份切换，叙事主角不稳。
+243,123,original_random_layer_direct,44,final,2026,地铁“like weather”“subway cupboard”关系不清；探险主题大致保留。
+244,124,original_random_layer_direct,44,final,2027,“high up in the ground”空间矛盾；蜂蜜跳草地及mojibake。
+245,125,original_random_layer_direct,44,final,2028,路径长度和不能移动关系不清；“neither of the secret”语法错误。
+246,126,original_random_layer_direct,44,final,2026,显著重复“sour sour sour”；spicy penny与测试木头语义异常。
+247,127,original_random_layer_direct,44,final,2027,抓住河流、河中雨滴等搭配异常；接近圆环主题仍可辨。
+248,128,original_random_layer_direct,44,final,2028,食物重复；Ben/猫/Tom切换，提出帮助的条件循环。
+249,129,original_random_layer_direct,44,final,2026,“tell the countrys ... thick water”不通；Max被抱回Molly家缺背景。
+250,130,original_random_layer_direct,44,final,2027,饥饿求助转树和厨房烟，Sticky突然出现；“on release”异常。
+251,131,original_random_layer_direct,44,final,2028,善良主题重复；card/hole/creature无解释变换，“cail”异常词。
+252,132,original_random_layer_direct,44,final,2026,石头需要license、盒中钱与穿戴关系不清；对话语法较完整。
+253,133,original_random_layer_direct,44,final,2027,先发现衣物尚连贯；母亲脸/燃料/衣服面包随后混杂。
+254,134,original_random_layer_direct,44,final,2028,刀、纸、铲、铅笔、电视连续切换，目的漂移。
+255,135,original_random_layer_direct,44,final,2026,去看兽医的目标合理；lipstick和vet's grill等词破坏连续性。
+256,136,original_random_layer_direct,44,final,2027,“boy of the hot airplane”“decided release”句法语义混乱。
+257,137,original_random_layer_direct,44,final,2028,狗突然换成胖猫；滑梯/电梯方向关系不明。
+258,138,original_random_layer_direct,44,final,2026,Mia/Mimi身份漂移；毛尾巴、纸、宠物反复变换。
+259,139,original_random_layer_direct,44,final,2027,“so high can be dry”不通；leaf release、brighting词法异常。
+260,140,original_random_layer_direct,44,final,2028,“raftet”“every neither”异常；Lucy转兔子且空间关系混乱。
+261,141,original_random_layer_direct,44,final,2026,海滩转盒中水果/花园，hopping主语不清，过渡不足。
+262,142,original_random_layer_direct,44,final,2027,“high-winkling”“delightancing”“habitit”异常词密集，主语持续漂移。
+263,143,original_random_layer_direct,44,final,2028,回家与旋转木马的短结尾大体可辨；“would excited”语法错误。
+264,120,original_random_layer_direct,44,dev_best,2026,会动雕像可属童话；“had ... proud”“washing away from anything”不清。
+265,121,original_random_layer_direct,44,dev_best,2027,游戏板、real soldiers和受责备因果未交代，指代被动句含混。
+266,122,original_random_layer_direct,44,dev_best,2028,农夫、三岁邻居、John/Johnson/Momma身份切换，叙事主角不稳。
+267,123,original_random_layer_direct,44,dev_best,2026,地铁“like weather”“subway cupboard”关系不清；探险主题大致保留。
+268,124,original_random_layer_direct,44,dev_best,2027,“high up in the ground”空间矛盾；蜂蜜跳草地及mojibake。
+269,125,original_random_layer_direct,44,dev_best,2028,路径长度和不能移动关系不清；“neither of the secret”语法错误。
+270,126,original_random_layer_direct,44,dev_best,2026,显著重复“sour sour sour”；spicy penny与测试木头语义异常。
+271,127,original_random_layer_direct,44,dev_best,2027,抓住河流、河中雨滴等搭配异常；接近圆环主题仍可辨。
+272,128,original_random_layer_direct,44,dev_best,2028,食物重复；Ben/猫/Tom切换，提出帮助的条件循环。
+273,129,original_random_layer_direct,44,dev_best,2026,“tell the countrys ... thick water”不通；Max被抱回Molly家缺背景。
+274,130,original_random_layer_direct,44,dev_best,2027,饥饿求助转树和厨房烟，Sticky突然出现；“on release”异常。
+275,131,original_random_layer_direct,44,dev_best,2028,善良主题重复；card/hole/creature无解释变换，“cail”异常词。
+276,132,original_random_layer_direct,44,dev_best,2026,石头需要license、盒中钱与穿戴关系不清；对话语法较完整。
+277,133,original_random_layer_direct,44,dev_best,2027,先发现衣物尚连贯；母亲脸/燃料/衣服面包随后混杂。
+278,134,original_random_layer_direct,44,dev_best,2028,刀、纸、铲、铅笔、电视连续切换，目的漂移。
+279,135,original_random_layer_direct,44,dev_best,2026,去看兽医的目标合理；lipstick和vet's grill等词破坏连续性。
+280,136,original_random_layer_direct,44,dev_best,2027,“boy of the hot airplane”“decided release”句法语义混乱。
+281,137,original_random_layer_direct,44,dev_best,2028,狗突然换成胖猫；滑梯/电梯方向关系不明。
+282,138,original_random_layer_direct,44,dev_best,2026,Mia/Mimi身份漂移；毛尾巴、纸、宠物反复变换。
+283,139,original_random_layer_direct,44,dev_best,2027,“so high can be dry”不通；leaf release、brighting词法异常。
+284,140,original_random_layer_direct,44,dev_best,2028,“raftet”“every neither”异常；Lucy转兔子且空间关系混乱。
+285,144,original_random_layer_direct,44,dev_best,2026,去海滩、希望再去的短结尾清楚；信息有限，无复杂情节证据。
+286,142,original_random_layer_direct,44,dev_best,2027,“high-winkling”“delightancing”“habitit”异常词密集，主语持续漂移。
+287,143,original_random_layer_direct,44,dev_best,2028,回家与旋转木马的短结尾大体可辨；“would excited”语法错误。
+288,145,fixed,45,final,2026,拟人门和天空女孩可属童话；Laura对Laura说话，角色指代含混。
+289,146,fixed,45,final,2027,分享玩具较连贯；Timmy的玩具后来变女孩的，所有权轻微漂移。
+290,147,fixed,45,final,2028,去山另一侧转医院；“power hospital back”“blow leaks”语义崩解。
+291,148,fixed,45,final,2026,穿鞋变“taking part of the shoe”；鞋拟人但转换与目的不清。
+292,149,fixed,45,final,2027,hay/honey/cheese/batter无解释替换；“batter in her batter”重复空转。
+293,150,fixed,45,final,2028,反复尝试移动jug，明显循环重复；“jug kept tried”施事错误。
+294,151,fixed,45,final,2026,“wear his bicycle”搭配异常；自行车和狗的动作指代混乱。
+295,152,fixed,45,final,2027,接近圆环情节可辨；“released and squeezed”缺主语，末尾截断。
+296,153,fixed,45,final,2028,喂猫片段清楚；随后“cat could not find the angry cat”身份关系不稳。
+297,154,fixed,45,final,2026,木偶转“piece of coffee”“shoe of his puppets”，物件关系不通。
+298,155,fixed,45,final,2027,Tom/Jack/teacher身份漂移；“guessed to pay to love it”不通。
+299,156,fixed,45,final,2028,“wheelshop”“corabel desk”异常词；装开关目标不明。
+300,157,fixed,45,final,2026,闻到烧焦味后笑着离开，缺原因；“washing stars”异常搭配。
+301,158,fixed,45,final,2027,“higher than before”缺对象；fake ink/冰箱/汽车/Ben跳转。
+302,159,fixed,45,final,2028,发现旋钮后的母亲对话突然提舞台、风和荆棘，缺关联。
+303,160,fixed,45,final,2026,“fence was tired”“police office”被当人物，空间和施事混乱。
+304,161,fixed,45,final,2027,小狗追小狗、被狗唤醒，人物指代不能区分；围栏警告缺解释。
+305,162,fixed,45,final,2028,寻找网转木偶手臂和可拿取的spot，物体属性不稳定。
+306,163,fixed,45,final,2026,雨天准备后陷坑再决定睡觉，缺解决问题的因果链。
+307,164,fixed,45,final,2027,Sammy/Mommy的he/she混用；“He knew ... she said”及mojibake。
+308,165,fixed,45,final,2028,Lucy等Lucy掉下、关闭云朵，视角和动作主体混乱。
+309,166,fixed,45,final,2026,“taking part ... people comfortable”句法破裂；结尾mojibake引号。
+310,167,fixed,45,final,2027,“Olivice honey taken twister”无法清楚解析；“great silent”搭配不当。
+311,168,fixed,45,final,2028,手指消失却自豪的情绪无依据；旅行目标丢失。
+312,145,fixed,45,dev_best,2026,拟人门和天空女孩可属童话；Laura对Laura说话，角色指代含混。
+313,146,fixed,45,dev_best,2027,分享玩具较连贯；Timmy的玩具后来变女孩的，所有权轻微漂移。
+314,147,fixed,45,dev_best,2028,去山另一侧转医院；“power hospital back”“blow leaks”语义崩解。
+315,148,fixed,45,dev_best,2026,穿鞋变“taking part of the shoe”；鞋拟人但转换与目的不清。
+316,149,fixed,45,dev_best,2027,hay/honey/cheese/batter无解释替换；“batter in her batter”重复空转。
+317,150,fixed,45,dev_best,2028,反复尝试移动jug，明显循环重复；“jug kept tried”施事错误。
+318,151,fixed,45,dev_best,2026,“wear his bicycle”搭配异常；自行车和狗的动作指代混乱。
+319,152,fixed,45,dev_best,2027,接近圆环情节可辨；“released and squeezed”缺主语，末尾截断。
+320,153,fixed,45,dev_best,2028,喂猫片段清楚；随后“cat could not find the angry cat”身份关系不稳。
+321,154,fixed,45,dev_best,2026,木偶转“piece of coffee”“shoe of his puppets”，物件关系不通。
+322,155,fixed,45,dev_best,2027,Tom/Jack/teacher身份漂移；“guessed to pay to love it”不通。
+323,156,fixed,45,dev_best,2028,“wheelshop”“corabel desk”异常词；装开关目标不明。
+324,157,fixed,45,dev_best,2026,闻到烧焦味后笑着离开，缺原因；“washing stars”异常搭配。
+325,158,fixed,45,dev_best,2027,“higher than before”缺对象；fake ink/冰箱/汽车/Ben跳转。
+326,159,fixed,45,dev_best,2028,发现旋钮后的母亲对话突然提舞台、风和荆棘，缺关联。
+327,160,fixed,45,dev_best,2026,“fence was tired”“police office”被当人物，空间和施事混乱。
+328,161,fixed,45,dev_best,2027,小狗追小狗、被狗唤醒，人物指代不能区分；围栏警告缺解释。
+329,162,fixed,45,dev_best,2028,寻找网转木偶手臂和可拿取的spot，物体属性不稳定。
+330,163,fixed,45,dev_best,2026,雨天准备后陷坑再决定睡觉，缺解决问题的因果链。
+331,164,fixed,45,dev_best,2027,Sammy/Mommy的he/she混用；“He knew ... she said”及mojibake。
+332,165,fixed,45,dev_best,2028,Lucy等Lucy掉下、关闭云朵，视角和动作主体混乱。
+333,166,fixed,45,dev_best,2026,“taking part ... people comfortable”句法破裂；结尾mojibake引号。
+334,167,fixed,45,dev_best,2027,“Olivice honey taken twister”无法清楚解析；“great silent”搭配不当。
+335,168,fixed,45,dev_best,2028,手指消失却自豪的情绪无依据；旅行目标丢失。
+336,169,lerope_style,45,final,2026,狗在公园及跟主人散步较连贯；“busy holes”异常搭配，未见结局。
+337,170,lerope_style,45,final,2027,拍照请求句法严重混乱；board/people/photos/uncle指代飘移。
+338,171,lerope_style,45,final,2028,农夫在田野活动整体可理解；动作简单重复，结尾预算截断。
+339,172,lerope_style,45,final,2026,girl变boy，shoe/sticker/hole互换；“picked up it up”重复。
+340,173,lerope_style,45,final,2027,found缺宾语；uniform/drawer/uncle关系不清，含mojibake。
+341,174,lerope_style,45,final,2028,蝴蝶要吃女孩，女孩反吃蝴蝶；因果可追踪但动机突兀，非普通友好故事。
+342,175,lerope_style,45,final,2026,测试手机目标转玩卡车；“Too careful”警告与情节连接弱。
+343,176,lerope_style,45,final,2027,圆环情节尚可辨；“sky so blue that it got dark”因果错误。
+344,177,lerope_style,45,final,2028,兔子沿河遇蜂并交朋友，局部较连贯；结局截断。
+345,178,lerope_style,45,final,2026,帮助朋友转骑车和开玩具盒；“put on bicycle”搭配异常。
+346,179,lerope_style,45,final,2027,帮助母亲、打包步行较可理解；朋友目标未展开，结尾残缺。
+347,180,lerope_style,45,final,2028,床、头发、雨、车与daughter无连续关系；“never clouded”异常。
+348,181,lerope_style,45,final,2026,盒中出现Mama、blame和people，抽象名词当物件；重复开盒。
+349,182,lerope_style,45,final,2027,气球/蜂蜜/床的指代关系不稳；“balloon releases”“During her bed”不通。
+350,183,lerope_style,45,final,2028,风筝主题清楚，但they主语不明，按钮窗户与Tom突入。
+351,184,lerope_style,45,final,2026,森林探索转主人带去歌剧院，过渡尚可理解；拟人动作可接受，结尾截断。
+352,185,lerope_style,45,final,2027,诚实与外出缺因果；“soon his owner”句子残缺，“unly back forgi”异常。
+353,186,lerope_style,45,final,2028,邻居/男孩/老朋友关系不清；看穿胸膛及Tuna突兀。
+354,187,lerope_style,45,final,2026,“rag”“sore one”“carefires”“Fix melts”密集语义错配。
+355,188,lerope_style,45,final,2027,避雨主题较清楚；“packed ... with his inside”搭配不通。
+356,189,lerope_style,45,final,2028,碗变惊喜书又换布；重复进厨房，物件连续性差。
+357,190,lerope_style,45,final,2026,简短喜悦结尾但“looked at Mamma”自指及羞耻原因未交代。
+358,191,lerope_style,45,final,2027,天空、嘲笑、战争、锅、电话串接；指代及因果不清。
+359,192,lerope_style,45,final,2028,想出去却说高兴进屋，方向矛盾；“love meeting your garden”异常。
+360,169,lerope_style,45,dev_best,2026,狗在公园及跟主人散步较连贯；“busy holes”异常搭配，未见结局。
+361,170,lerope_style,45,dev_best,2027,拍照请求句法严重混乱；board/people/photos/uncle指代飘移。
+362,171,lerope_style,45,dev_best,2028,农夫在田野活动整体可理解；动作简单重复，结尾预算截断。
+363,172,lerope_style,45,dev_best,2026,girl变boy，shoe/sticker/hole互换；“picked up it up”重复。
+364,173,lerope_style,45,dev_best,2027,found缺宾语；uniform/drawer/uncle关系不清，含mojibake。
+365,174,lerope_style,45,dev_best,2028,蝴蝶要吃女孩，女孩反吃蝴蝶；因果可追踪但动机突兀，非普通友好故事。
+366,175,lerope_style,45,dev_best,2026,测试手机目标转玩卡车；“Too careful”警告与情节连接弱。
+367,176,lerope_style,45,dev_best,2027,圆环情节尚可辨；“sky so blue that it got dark”因果错误。
+368,177,lerope_style,45,dev_best,2028,兔子沿河遇蜂并交朋友，局部较连贯；结局截断。
+369,178,lerope_style,45,dev_best,2026,帮助朋友转骑车和开玩具盒；“put on bicycle”搭配异常。
+370,179,lerope_style,45,dev_best,2027,帮助母亲、打包步行较可理解；朋友目标未展开，结尾残缺。
+371,180,lerope_style,45,dev_best,2028,床、头发、雨、车与daughter无连续关系；“never clouded”异常。
+372,181,lerope_style,45,dev_best,2026,盒中出现Mama、blame和people，抽象名词当物件；重复开盒。
+373,182,lerope_style,45,dev_best,2027,气球/蜂蜜/床的指代关系不稳；“balloon releases”“During her bed”不通。
+374,183,lerope_style,45,dev_best,2028,风筝主题清楚，但they主语不明，按钮窗户与Tom突入。
+375,184,lerope_style,45,dev_best,2026,森林探索转主人带去歌剧院，过渡尚可理解；拟人动作可接受，结尾截断。
+376,185,lerope_style,45,dev_best,2027,诚实与外出缺因果；“soon his owner”句子残缺，“unly back forgi”异常。
+377,186,lerope_style,45,dev_best,2028,邻居/男孩/老朋友关系不清；看穿胸膛及Tuna突兀。
+378,187,lerope_style,45,dev_best,2026,“rag”“sore one”“carefires”“Fix melts”密集语义错配。
+379,188,lerope_style,45,dev_best,2027,避雨主题较清楚；“packed ... with his inside”搭配不通。
+380,189,lerope_style,45,dev_best,2028,碗变惊喜书又换布；重复进厨房，物件连续性差。
+381,190,lerope_style,45,dev_best,2026,简短喜悦结尾但“looked at Mamma”自指及羞耻原因未交代。
+382,191,lerope_style,45,dev_best,2027,天空、嘲笑、战争、锅、电话串接；指代及因果不清。
+383,192,lerope_style,45,dev_best,2028,想出去却说高兴进屋，方向矛盾；“love meeting your garden”异常。
+384,193,original_random_layer_direct,45,final,2026,小狗散步看动物的主题可辨；“walked a ... sound”“clirds”不通。
+385,194,original_random_layer_direct,45,final,2027,测量钥匙到修理钥匙，目的变化较小；“soft rusty key”搭配含混。
+386,195,original_random_layer_direct,45,final,2028,袋子上下位置矛盾；“ehediled”异常词，结尾Tom突入。
+387,196,original_random_layer_direct,45,final,2026,gun/taxi/knob连续变换；“soirpy”异常词，句法破裂。
+388,197,original_random_layer_direct,45,final,2027,保护干草的主题大体持续；“honest hay”“hay in her feet”搭配异常。
+389,198,original_random_layer_direct,45,final,2028,jug被当进入的空间，转瓶子；尺度和指代混乱。
+390,199,original_random_layer_direct,45,final,2026,穿戴wheel、轮子关闭需钱等搭配异常；出游失落情绪可辨。
+391,200,original_random_layer_direct,45,final,2027,兔子/狗突然切换；“ate whole inch”“thanked field”语义异常。
+392,201,original_random_layer_direct,45,final,2028,浇花/筑路/寻宝之间过渡弱，整体玩耍主题仍可辨。
+393,202,original_random_layer_direct,45,final,2026,“test his pocket”“find taking”不通；结尾道理与损坏物件因果含混。
+394,203,original_random_layer_direct,45,final,2027,手、羽毛、弓、手指的关系不清；含mojibake，代词混用。
+395,204,original_random_layer_direct,45,final,2028,清理食物主题可辨；“fresh news”与食物不匹配，重复busy。
+396,205,original_random_layer_direct,45,final,2026,“needed some when she was girls”不通；随后扮骑士对话尚可理解。
+397,206,original_random_layer_direct,45,final,2027,玩具和玩球主题较一致；“stripes of toys”“whirled into ... car”搭配异常。
+398,207,original_random_layer_direct,45,final,2028,已经拿到刀又无法够到，动作顺序矛盾；尺寸颜色变化无解释。
+399,208,original_random_layer_direct,45,final,2026,想交朋友却远离缺动机；后半人们帮助狗的情节较连贯。
+400,209,original_random_layer_direct,45,final,2027,float/男孩/狗指代不清；“help splashed”“strength flew”语义异常。
+401,210,original_random_layer_direct,45,final,2028,邻居和木偶相撞段语法缺宾语；“heard a low”不完整。
+402,211,original_random_layer_direct,45,final,2026,鹦鹉当雨具缺铺垫；“sucking her own running away”无法解析。
+403,212,original_random_layer_direct,45,final,2027,雨/电线/肩膀碎片/木筏/花园转换无解释，句法不清。
+404,213,original_random_layer_direct,45,final,2028,prompt后直接“soaking”式拼接但后文句法不成立；家庭感谢情节较模板化。
+405,214,original_random_layer_direct,45,final,2026,自行车帮助进入纸张的对话无逻辑；花园到厨房转换未解释。
+406,215,original_random_layer_direct,45,final,2027,“palm of darkness”与脚消失情节无铺垫；时间转翌日但未解决冲突。
+407,216,original_random_layer_direct,45,final,2028,后院、马车、疲倦开心的短结尾基本连贯；sweet dreams与外出时间关系略含混。
+408,193,original_random_layer_direct,45,dev_best,2026,小狗散步看动物的主题可辨；“walked a ... sound”“clirds”不通。
+409,194,original_random_layer_direct,45,dev_best,2027,测量钥匙到修理钥匙，目的变化较小；“soft rusty key”搭配含混。
+410,195,original_random_layer_direct,45,dev_best,2028,袋子上下位置矛盾；“ehediled”异常词，结尾Tom突入。
+411,196,original_random_layer_direct,45,dev_best,2026,gun/taxi/knob连续变换；“soirpy”异常词，句法破裂。
+412,197,original_random_layer_direct,45,dev_best,2027,保护干草的主题大体持续；“honest hay”“hay in her feet”搭配异常。
+413,198,original_random_layer_direct,45,dev_best,2028,jug被当进入的空间，转瓶子；尺度和指代混乱。
+414,199,original_random_layer_direct,45,dev_best,2026,穿戴wheel、轮子关闭需钱等搭配异常；出游失落情绪可辨。
+415,200,original_random_layer_direct,45,dev_best,2027,兔子/狗突然切换；“ate whole inch”“thanked field”语义异常。
+416,201,original_random_layer_direct,45,dev_best,2028,浇花/筑路/寻宝之间过渡弱，整体玩耍主题仍可辨。
+417,202,original_random_layer_direct,45,dev_best,2026,“test his pocket”“find taking”不通；结尾道理与损坏物件因果含混。
+418,203,original_random_layer_direct,45,dev_best,2027,手、羽毛、弓、手指的关系不清；含mojibake，代词混用。
+419,204,original_random_layer_direct,45,dev_best,2028,清理食物主题可辨；“fresh news”与食物不匹配，重复busy。
+420,205,original_random_layer_direct,45,dev_best,2026,“needed some when she was girls”不通；随后扮骑士对话尚可理解。
+421,206,original_random_layer_direct,45,dev_best,2027,玩具和玩球主题较一致；“stripes of toys”“whirled into ... car”搭配异常。
+422,207,original_random_layer_direct,45,dev_best,2028,已经拿到刀又无法够到，动作顺序矛盾；尺寸颜色变化无解释。
+423,208,original_random_layer_direct,45,dev_best,2026,想交朋友却远离缺动机；后半人们帮助狗的情节较连贯。
+424,209,original_random_layer_direct,45,dev_best,2027,float/男孩/狗指代不清；“help splashed”“strength flew”语义异常。
+425,210,original_random_layer_direct,45,dev_best,2028,邻居和木偶相撞段语法缺宾语；“heard a low”不完整。
+426,211,original_random_layer_direct,45,dev_best,2026,鹦鹉当雨具缺铺垫；“sucking her own running away”无法解析。
+427,212,original_random_layer_direct,45,dev_best,2027,雨/电线/肩膀碎片/木筏/花园转换无解释，句法不清。
+428,213,original_random_layer_direct,45,dev_best,2028,prompt后直接“soaking”式拼接但后文句法不成立；家庭感谢情节较模板化。
+429,214,original_random_layer_direct,45,dev_best,2026,自行车帮助进入纸张的对话无逻辑；花园到厨房转换未解释。
+430,215,original_random_layer_direct,45,dev_best,2027,“palm of darkness”与脚消失情节无铺垫；时间转翌日但未解决冲突。
+431,216,original_random_layer_direct,45,dev_best,2028,后院、马车、疲倦开心的短结尾基本连贯；sweet dreams与外出时间关系略含混。

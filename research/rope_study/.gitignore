@@ -1,0 +1,12 @@
+hf_cache/
+vendor/
+corpus_v1/
+corpus_build_smoke/
+experiments/
+smoke_cpu/
+train_smoke*/
+train_final_smoke*/
+train_mps_smoke*/
+__pycache__/
+*.log
+*.partial

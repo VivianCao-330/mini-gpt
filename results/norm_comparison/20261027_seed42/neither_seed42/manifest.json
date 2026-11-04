@@ -1,0 +1,49 @@
+{
+  "config": {
+    "vocab_size": 513,
+    "d_model": 384,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "n_layers": 8,
+    "use_rope": true,
+    "activation": "relu",
+    "batch_size": 4,
+    "context_length": 128,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "ffn_bias": true,
+    "tied_embedding": false,
+    "qk_norm": false,
+    "use_ffn_norm": false,
+    "seed": 42,
+    "max_steps": 3000,
+    "eval_interval": 250,
+    "eval_batches": 20
+  },
+  "condition": "neither",
+  "device": "cpu",
+  "parameters": 14568576,
+  "ffn_parameters": 1181568,
+  "common_initial_sha256": "b1460e2400a1158fec4d5f90aaa92b0b2bba20497cc60eec653cdc52824064fb",
+  "data_sha256": {
+    "train_tokens.pt": "0ab1d9b1d480a18cdb8b93e872304f4bc6b69a28bd855838aa1992af8dbdf248",
+    "validation_tokens.pt": "92455b847cb391266d42252646fc17efcc4e725e832ff8d1135d3ed6a89fb013",
+    "bpe_merges.pkl": "5b0d1db77e7f2ebaa01e57103924aae84c39aef43d9cdd182d6847d5be073cb0"
+  },
+  "source_sha256": {
+    "model.py": "76734f2df383fb509424c9974e58d02d77504af14cdc70f82279ebeba2bd2da2",
+    "norm_experiments.py": "d33d2b883b1c435336a99d47dea02a46c6661bf99fee2ea851dd5c003fe96ddc",
+    "activation_experiments.py": "c875f13197a02e4229ab0fa4df02c6169808fb1cfb131679a550035b8e94f2c8",
+    "experiments.py": "d00a1b6f339f9504d037f87ec51638c9940b226edb3d8a8a06968595f7ea7cbd",
+    "generate.py": "75c02f7deff29f6c903ae010072b9614f58369fdae466549fdabbcaf1c7e0870",
+    "tokenizer.py": "cecbc57aaa851e6fbcb3dc4d212eaac1cab91790e5408245cc26cc5dac74fdb5",
+    "sample_text.py": "711b889f63045769939f096d805f781670ecbe43abc051e6b868c4fd4bc6a440",
+    "summarize_norms.py": "8ca576e5b6d4b8176a6f4817705e23d0b8e268a2078bf7a72246f0649f3a5f8e",
+    "test_norm_experiments.py": "c0a3403ad5307171db35c48bb93b0a06807481be8ba8767aa8f307a0ee89143c"
+  },
+  "train_sampling_seed": 43,
+  "validation_seed": 44,
+  "train_evaluation_seed": 45,
+  "status": "completed",
+  "checkpoint_sha256": "bf76dfc924801970e5bc614d06e5192c6b345ea2041fd1e3930de2ddb17b9843"
+}

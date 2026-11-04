@@ -1,6 +1,6 @@
 # mini-gpt
 
-A small, from-scratch decoder-only Transformer trained on TinyStories, with a byte-level BPE tokenizer and reproducible controlled ablations. Architecture: 8 layers, width 384, 6 heads, FFN width 1536, RMSNorm, RoPE, ReLU, and an untied language-model head; **14,571,648 parameters**.
+A small, from-scratch decoder-only Transformer trained on TinyStories, with a byte-level BPE tokenizer and reproducible controlled ablations. The original baseline architecture is 8 layers, width 384, 6 heads, FFN width 1536, RMSNorm, RoPE, ReLU, and an untied language-model head; **14,571,648 parameters**.
 
 The original 3000-step baseline and its CSV are preserved. Fresh controlled runs separately test RoPE-off, GELU, and zero weight decay against a fresh baseline. Read [actual results](docs/results.md), [technical note](docs/technical-note.md), and [architecture](docs/architecture.png).
 
@@ -63,10 +63,7 @@ To sample the preserved historical baseline locally, select `--checkpoint checkp
 ## Verification and plots
 
 ```sh
-python -m unittest test_experiments
-python test_model.py
-python test_tokenizer.py
-python test_loss.py
+python -m unittest discover -s tests -v
 python experiments.py --tiny --steps 2 --eval-batches 1 --output results/verification_new
 python verify_experiments.py --results-root results/reproduction_seed42
 python plot_results.py --logs-only
@@ -75,7 +72,7 @@ python draw_architecture.py
 
 `verify_experiments.py` recomputes final validation losses from local training checkpoints and compares them with CSVs. The preserved historical checkpoint is checked when available locally. `plot_results.py --logs-only` renders the committed published logs without requiring excluded checkpoints.
 
-The tests verify causal attention, RoPE norm preservation, finite gradients, matching initial weights across treatments, repeatable batch selection, and immediate EOS termination. Tiny runs are smoke tests, never experimental evidence. `test_tokenizer.py` creates a disposable ignored local pickle. Historical `train_smoke.py` and the standalone `generate.py` demo target an old smoke checkpoint and are not required by this workflow.
+The tests verify causal attention, RoPE norm preservation, finite gradients, matching initial weights across treatments, repeatable batch selection, and immediate EOS termination. Tiny runs are smoke tests, never experimental evidence. `tests/test_tokenizer.py` creates a disposable ignored local pickle. Historical `train_smoke.py` and the standalone `generate.py` demo target an old smoke checkpoint and are not required by this workflow.
 
 `plot_results.py` reads the preserved CSV plus the formal `results/controlled/*/loss.csv`, checks completed manifests, checkpoint hashes, step counts, parameter counts and matching data/source fingerprints, and writes PNG/SVG plots, `results/summary.csv`, and `docs/results.md`. To rerender without local checkpoints, use `--logs-only`; that explicitly skips checkpoint verification. Default verification requires the ignored local final checkpoints. No fabricated or interpolated loss records are added.
 
@@ -89,4 +86,56 @@ The tests verify causal attention, RoPE norm preservation, finite gradients, mat
 - `data/provenance.json`: original baseline/data hashes; per-run manifests: source/data/config metadata.
 - `docs/`: plots, architecture source/image, technical note, experiment report, verification record.
 
-No token data, checkpoint weights, credentials, environments, or model artifacts are committed. Logs and metadata are small and committed for inspection. Tiny/benchmark outputs are ignored. Sources are educational research code; dataset terms remain those of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories).
+Token data, checkpoint weights, credentials, and environments are excluded. Reports, logs, source snapshots, and bounded diagnostic arrays are included for inspection. Smoke and pilot results are labeled by their directory names and are not formal comparison evidence. Sources are educational research code; dataset terms remain those of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories).
+
+
+## Extended models and experiments
+
+The baseline above remains the historical reference; optional configurations have different parameter counts and training budgets.
+
+- `model.py`: configurable QK normalization, GQA, sliding-window attention, position-aware KV caching, tied embeddings, MoE, MTP, and component variants.
+- `modern_model.py`: independent implementation with RMSNorm, QK normalization before RoPE, SwiGLU, full causal attention, and KV caching; optional GQA, tying, MoE, and MTP. It does not import `model.py`. `modern.model.py` is a compatibility entry point.
+- `*_experiments.py`, `*_ablation.py`, `moe_study.py`, and `kv_cache_study.py`: controlled component studies. Consult each runner's `--help` for its own settings; do not assume the baseline budget applies to every suite.
+- `research/rope_study/`: isolated RoPE study, frozen training snapshots, corpus preparation, confirmation evaluation, and retrieval diagnostics. See its [workspace notes](research/rope_study/README.txt). Corpus and checkpoints must be supplied locally; historical manifests retain the original machine paths for provenance.
+- `tests/`: model, cache, generation, and experiment checks. Run `python -m unittest discover -s tests -v`. The VS Code configuration uses the same test directory.
+
+Research tests use their own working directory and local corpus fixtures:
+
+```sh
+cd research/rope_study
+../../.venv/bin/python -m unittest discover -s . -p 'test_*.py'
+```
+
+The corpus sampler tests require `corpus_build_smoke/`, which is excluded from Git. A fresh clone must prepare that fixture before running those integration checks.
+
+## Experiment reports
+
+| Study | Results |
+| --- | --- |
+| Original controlled baseline and FFN comparisons | [Results](docs/results.md) |
+| MTP baseline / combined comparison | [Report](results/mtp_combined_20261102_seed42/report.html) |
+| Bias, learnable RoPE, LayerNorm (MPS) | [Report](results/components_mps_20261102_seed42/report.html) |
+| Interrupted CPU component suite (partial) | [Report](results/components_20261102_seed42/report.html) |
+| RoPE long training, three paired seeds | [Report](results/rope_long_mps_20261102/report.html) |
+| RoPE initialization comparison | [Report](results/rope_random_mps_20261102/report.html) |
+| RoPE Week 4, 26 training experiments | [Markdown report](results/rope_week4_20261104/REPORT.md) · [Index](results/rope_week4_20261104/index.html) · [Attribution CSV](results/rope_week4_20261104/attribution.csv) |
+| Generated-text review | [Review](results/rope_week4_20261104/TEXT_REVIEW.md) |
+| Attention-distance diagnostic | [Supplement](results/rope_week4_20261104/attention_distance_20261104/REPORT_ADDENDUM.md) |
+| Single-fact retrieval versus distance | [English report](results/rope_week4_20261104/single_fact_distance_20261104/REPORT.md) |
+
+GitHub displays HTML files as source; download/open them locally for their rendered layout. Markdown reports can be read directly on GitHub. Protocols, CSVs, verification records, and source snapshots accompany the reports. Retrospectively added metadata is labeled as such; interrupted runs and smoke/pilot runs should not be pooled with completed formal comparisons.
+
+### What the retrieval experiment supports
+
+Nine existing final checkpoints (three recipes, seeds 43–45; training context 512) all passed a balanced single-fact continuation test at short distance: 16/16 each. Mean four-choice accuracy after inserting neutral filler was:
+
+| Filler tokens | Fixed RoPE | Shared-log learned RoPE | Random layer-specific learned RoPE |
+| --- | ---: | ---: | ---: |
+| 0 | 100% | 100% | 100% |
+| 512 | 55.73% | 83.85% | 86.98% |
+| 1,024 | 26.56% | 30.73% | 51.56% |
+| 2,048 | 25.00% | 24.48% | 26.56% |
+
+Chance is 25%. The random recipe improved over fixed RoPE in all three seeds at 512 and two of three at 1,024; variability was substantial and performance approached chance at 2,048. This supports a limited, task-specific retrieval benefit for the **complete recipe**, not a causal attribution to frequency learning alone or proof that it preserves correct attention-key rankings. Candidate likelihood ranking is not free generation. The earlier multi-fact probe failed even nearby and cannot establish a positional failure mechanism. See the English report for controls, per-seed values, and reproduction commands.
+
+Existing checkpoint weights and datasets are not distributed with this repository. Paths in archived manifests document the original execution environment, rather than portable download locations. Reproducing diagnostics requires the corresponding local artifacts; published tables and plots remain inspectable without them.

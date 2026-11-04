@@ -1,0 +1,4 @@
+{
+  "training_only_hours": 4.083424142250442,
+  "note": "Extrapolated from short CPU pilot; excludes evaluation, checkpointing, startup, and thermal/load changes."
+}

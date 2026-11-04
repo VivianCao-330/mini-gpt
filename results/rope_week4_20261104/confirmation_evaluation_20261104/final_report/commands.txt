@@ -1,0 +1,35 @@
+Retrospective record; not fabricated launch-time metadata.
+{
+  "pid": 12234,
+  "command": [
+    "/usr/bin/caffeinate",
+    "-is",
+    "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/../../.venv/bin/python",
+    "-u",
+    "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_runtime/sealed_evaluation.py",
+    "--execution",
+    "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/confirmation_evaluation_20261104/execution.json",
+    "--holdout",
+    "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/corpus_v1",
+    "--output",
+    "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/confirmation_evaluation_20261104/sealed_test",
+    "--device",
+    "cpu"
+  ],
+  "launched_epoch": 1793753853.449677
+}
+{
+  "pid": 12392,
+  "script": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/confirmation_evaluation_20261104/continue_evaluation.py",
+  "epoch": 1793754164.497768
+}
+{
+  "epoch": 1793756869.0199301,
+  "pid": 13398,
+  "cause": "Retrieval expected per-run steps; old execution only recorded top-level confirmation_steps, causing obsolete 72000 fallback before scoring.",
+  "fix": "New execution manifest adds per-run 36000 from each frozen protocol; original selection, source and scoring unchanged. No completed evaluation rerun.",
+  "original_logs_preserved": true
+}
+Report reconstruction: repo .venv/bin/python confirmation_evaluation_20261104/finalize_rope.py
+Do not rerun completed evaluations; existing scripts intentionally reject output overwrite.
+Text review was performed by assistant reading all217 unique strings, notes stored in final_report/text_review_notes.tsv.

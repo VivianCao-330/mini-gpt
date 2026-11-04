@@ -1,0 +1,81 @@
+Grouped-query attention: controlled comparisons and reproduction
+
+Five fresh CPU runs, each 3000 updates, seed 42. Six query heads,
+width 384 (head_dim=64), 8 layers, ReLU FFN with biases, untied embeddings,
+RoPE enabled, Q/K norm disabled, pre-FFN norm enabled, full causal attention.
+Same training/validation data, batch 4, context 128, AdamW lr 0.0003,
+weight_decay 0.01. No dropout, scheduler, warmup, clipping or accumulation.
+
+Comparison 1: fixed query-head count and FFN width
+MHA control: KV heads 6, FFN width 1536, 14,571,648 parameters.
+GQA: KV heads 3, FFN width 1536, 13,392,000 parameters.
+GQA: KV heads 2, FFN width 1536, 12,998,784 parameters.
+MQA: KV heads 1, FFN width 1536, 12,605,568 parameters.
+KV heads are shared across groups of query heads; Q heads stay at six.
+The architecture's K/V projection capacity and parameter count both change.
+
+Comparison 2: approximately matched total model parameters
+MHA control: KV heads 6, FFN width 1536, 14,571,648 parameters.
+GQA: KV heads 2, FFN width 1792, 14,573,696 parameters.
+The 2048 additional parameters are about 0.014%; not exactly matched.
+The wider FFN changes capacity and compute, so this comparison changes more
+than GQA alone. The first comparison controls FFN width, not parameter count.
+
+Common parameters: stable per-module seeds ensure identical initial embedding,
+query/output projections, norms and language-model head across all five
+runs. The FFN weights also match across the four width-1536 runs. K/V matrix
+shapes vary, as do the wider FFN shapes. Same training windows use generator
+seed 43; fixed validation windows seed 44; fixed train-evaluation windows
+seed 45. Each evaluation averages 20 batches after an update; the separate
+training-minibatch loss is calculated before the update. These sampled windows
+can overlap and are not a full-dataset evaluation.
+
+Implementation changes
+Your GQA model implementation is retained. Input validation now rejects
+non-integer/non-positive n_kv_heads cleanly before modulo, and preserves the
+prior strict sliding_window type/range validation. sample_text.py now passes
+saved n_kv_heads when loading a GQA checkpoint; old checkpoints default to
+n_kv_heads=None, equivalent to standard MHA. Existing user tests unchanged.
+
+Commands executed from the mini-gpt repository root
+.venv/bin/python -B -m unittest test_gqa_comparison test_sliding_experiments test_norm_experiments test_tied_experiments test_ffn_comparison test_experiments
+.venv/bin/python -B test_GQA.py
+.venv/bin/python -B test_model.py
+.venv/bin/python -B test_embedding.py
+caffeinate -i .venv/bin/python -B -u gqa_experiments.py --output results/gqa_comparison/20261028_seed42 --seed 42 --steps 3000 --eval-interval 250 --eval-batches 20 --threads 4
+
+The initial version of my new independent per-head test omitted the
+n_kv_heads argument and failed; I corrected the test and all 25 tests passed
+before starting training. The actual training launch sets MPLCONFIGDIR to a
+writable scratch folder and redirects console output to a scratch log.
+caffeinate -i temporarily prevents idle system sleep only while the process
+runs. It does not prevent lid-close sleep or power-off. Screen lock remains
+available and no permanent sleep or password settings are changed.
+
+To reproduce, choose a NEW output directory. Existing outputs are refused.
+To verify checkpoint losses and rebuild the report without retraining:
+.venv/bin/python -B summarize_gqa.py results/gqa_comparison/20261028_seed42
+
+Evidence
+Each run writes manifest.json, loss.csv, checkpoint.pt and samples.json.
+protocol.json contains data/source hashes, settings and status. source/
+contains exact code snapshots including uncommitted user implementation.
+environment.json records installed package versions; commands.txt records
+commands; summary.csv, verification.json, report.html and figures provide
+actual experimental results. Checkpoints are local, ignored by git; earlier
+results and the original learning implementation remain unchanged.
+
+Limitations
+One seed and fixed sampled windows do not establish statistical significance
+or general superiority; no tuning was performed per condition. Each result is
+only valid for these model/data/training settings. This implementation
+repeats K/V tensors and computes dense attention scores; it does not implement
+or benchmark a KV cache, wall-clock speedup or actual memory reduction.
+Sequential timings include evaluation and are not controlled benchmarks.
+The smaller number of K/V channels suggests a smaller possible cache if a
+compact implementation is built, but that is not measured. Only final
+checkpoints are saved; the best recorded loss may occur at an earlier step.
+
+Power observation: Codex desktop preventSleepWhileRunning was already true;
+caffeinate also held a PreventUserIdleSystemSleep assertion for training.
+Screen lock and lid-close behavior were not tested directly.

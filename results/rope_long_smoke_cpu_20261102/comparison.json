@@ -1,0 +1,46 @@
+[
+  {
+    "variant": "rope_fixed",
+    "main_initial_sha256": "4a19a7f79e505a8db4d8403b03b2a62a78e43fb3ee7895fcc1f9840f8c4d9a47",
+    "final_val_main_loss": 6.293485641479492,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very\u0002\u0007\\€� p�� smiled\u0015ic� The�'t wʁ j�Q_�The� so�Once�en t� HJS� so.\n�W c� something li��ittYomat\f o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck6 A\u0004 himp"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ld� pone� smiled itic� The�ce wâ���QQ�̆ sohenOnceraen tX HJ��round.\n�WN� something li��ittYomatam o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck6 A\u0004 himp"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very excit\u0007\\ M� pone� smiledXic�\u000e�ce wâ do��QQ�̆ sost� Theyen t� HJS�round.\n�Wre� something li��ittYomat\f ooodӴ�rir excf\u000b�Kget9���imittle andM�Ru�€L\u0005 They� exc They outir around go€ shck�$\u0004 him>"
+      }
+    ]
+  },
+  {
+    "variant": "rope_learnable",
+    "main_initial_sha256": "4a19a7f79e505a8db4d8403b03b2a62a78e43fb3ee7895fcc1f9840f8c4d9a47",
+    "final_val_main_loss": 6.293447971343994,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very\u0002\u0007\\€� p�� smiled\u0015ic� The�'t wʁ j�Q_�The� so�Once�en t� HJS� so.\n�W c� something li��ittYomat\f o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck6 A\u0004 himp"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ld� pone� smiled itic� The�ce wâ���QQ�̆ sohenOnceraen tX HJ��round.\n�WN� something li��ittYomatam o.\"Ӵarir excf;�Kget9� d�imittle and6��N�oL\u0005 They� exc Theyadir around go\u0003utck\u0016 A\u0004 him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very excit\u0007\\ M� pone� smiledXic�\u000e�ce wâ do��QQ�̆ sost� Theyen t� HJS�round.\n�Wre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� d�imittle and6��N�oL\u0005 They� exc Theyadir around go\u0003utck\u0016 A\u0004 him>"
+      }
+    ]
+  }
+]

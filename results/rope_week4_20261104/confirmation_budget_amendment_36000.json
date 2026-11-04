@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-03T06:43:53.104540+00:00",
+  "authorization": "If unable to finish in15hours, reduce72000at least half",
+  "original_confirmation_steps": 72000,
+  "new_confirmation_steps": 36000,
+  "confirmation_runs": 9,
+  "confirmation_started": false,
+  "pilot_budget_unchanged": true,
+  "warmup_steps": 1000,
+  "scheduler": "Existing frozen trainer uses total_steps36000 for cosine decay to0; not truncating72000schedule",
+  "confirmation_tokens_per_model": 147456000,
+  "limitations": [
+    "Cannot finish in15hours at observed speed;9confirmations alone~72hours at0.8seconds/step.",
+    "Reduced horizon weakens late-emerging-benefit claims.",
+    "LR screening horizon remains5000; not proven optimal for36000."
+  ],
+  "original_protocol_preserved": true
+}

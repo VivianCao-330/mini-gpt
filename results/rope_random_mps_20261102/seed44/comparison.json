@@ -1,0 +1,24 @@
+[
+  {
+    "variant": "rope_random_learnable",
+    "main_initial_sha256": "25777770be5f7a93729f7aa3d128258b0dee25f0d57959e89ec23b8b8a002972",
+    "final_val_main_loss": 1.5978106677532196,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time, there was a very kind man. He wanted to count and see the old man's name. One day, he tried to count to a card and a snack. He was scared and didn't know what to do. But then, the snack began to get close and he shouted, \"Take"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found the old owl and gave him a big smile. The sun when it opened, it saw so many old objects.\nJane had something special and she was surprised to try them all by herself. She and her friends laughed and hopped around. When the sun was done, M"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit came to her very excited. She wanted to weigh it up and her surprise, it would take pictures and take a picture.\nOne day, something big like this sparkly talk outside the window. It was a big, dry sun and it began to rain. The girl was so sirplasted that she own"
+      }
+    ]
+  }
+]

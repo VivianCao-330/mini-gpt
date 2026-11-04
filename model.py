@@ -17,36 +17,134 @@ class RMSNorm(nn.Module):
         normalized=x/rms
         return self.gamma * normalized
 class CausalSelfAttention(nn.Module):
-    def __init__(self, d_model, n_heads, use_rope=True):
+    def __init__(self, d_model, n_heads, use_rope=True, qk_norm=False,sliding_window=None,n_kv_heads=None):
         super().__init__()
         assert d_model % n_heads == 0
         self.d_model=d_model
         self.n_heads=n_heads
+        if n_kv_heads is None:
+            n_kv_heads=n_heads
+        if isinstance(n_kv_heads, bool) or not isinstance(n_kv_heads, int) or n_kv_heads < 1:
+            raise ValueError("n_kv_heads must be a positive integer")
+        if n_heads % n_kv_heads !=0:
+            raise ValueError("n_heads must be divisible by n_kv_heads")
+        self.n_kv_heads=n_kv_heads
+        self.n_rep=n_heads//n_kv_heads
         self.head_dim=d_model//n_heads
         self.W_q=nn.Linear(d_model,d_model,bias=False)
-        self.W_k=nn.Linear(d_model,d_model,bias=False)
-        self.W_v=nn.Linear(d_model,d_model,bias=False)
+        self.W_k=nn.Linear(d_model,n_kv_heads*self.head_dim,bias=False)
+        self.W_v=nn.Linear(d_model,n_kv_heads*self.head_dim,bias=False)
         self.W_o=nn.Linear(d_model,d_model,bias=False)
         self.rope = RoPE(self.head_dim)
+        self.qk_norm=qk_norm
+        if qk_norm:
+            self.Q_norm=RMSNorm(self.head_dim)
+            self.K_norm=RMSNorm(self.head_dim)
         self.use_rope = use_rope
-    def forward(self,x):
+        if sliding_window is not None and (isinstance(sliding_window, bool) or not isinstance(sliding_window, int) or sliding_window < 1):
+            raise ValueError("sliding_window must be None or a positive integer")
+        self.sliding_window=sliding_window
+    def forward(self,x,past_kv=None,use_cache=False):
         B,T,C=x.shape
+        if past_kv is not None and not use_cache:
+            raise ValueError("past_kv requires use_cache=True")
         Q=self.W_q(x)
         K=self.W_k(x)
         V=self.W_v(x)
         Q=Q.reshape(B, T, self.n_heads, self.head_dim).transpose(1,2)
-        K=K.reshape(B, T, self.n_heads, self.head_dim).transpose(1,2)
-        V=V.reshape(B, T, self.n_heads, self.head_dim).transpose(1,2)
+        K=K.reshape(B, T, self.n_kv_heads, self.head_dim).transpose(1,2)
+        V=V.reshape(B, T, self.n_kv_heads, self.head_dim).transpose(1,2)
+        # Recover absolute positions from cache metadata.
+        if past_kv is None:
+            past_k=None
+            past_v=None
+            query_start=0
+            key_start=0
+        else:
+            past_k=past_kv["k"]
+            past_v=past_kv["v"]
+            query_start=past_kv["next_position"]
+            key_start=past_kv["start_position"]
+            if past_k.shape!=past_v.shape:
+                raise ValueError("K/V cache shapes differ")
+            if past_k.shape[:2]!=(B,self.n_kv_heads):
+                raise ValueError("Incorrect cache batch/head shape")
+            if past_k.shape[3]!=self.head_dim:
+                raise ValueError("Incorrect cached head dimension")
+            if key_start+past_k.shape[2]!=query_start:
+                raise ValueError("Inconsistent cache positions")
+        if self.qk_norm:
+            Q=self.Q_norm(Q)
+            K=self.K_norm(K)
         if self.use_rope:
-            Q = self.rope(Q)
-            K = self.rope(K)
-        scores=Q@K.transpose(-2,-1)/(self.head_dim**0.5)
-        future_mask=torch.triu(torch.ones(T, T, dtype=torch.bool, device=x.device), diagonal=1)
-        scores=scores.masked_fill(future_mask, float("-inf"))
-        attention_weights=torch.softmax(scores, dim=-1)
-        attention_output=attention_weights@V
-        attention_output=attention_output.transpose(1,2).reshape(B,T,C)
-        return self.W_o(attention_output)
+            Q=self.rope(Q,position_offset=query_start)
+            K=self.rope(K,position_offset=query_start)
+        if past_k is not None:
+            K = torch.cat([past_k, K], dim=2)
+            V = torch.cat([past_v, V], dim=2)
+        key_len = K.shape[2]  
+        new_cache=None
+        if use_cache:
+            next_position=query_start+T
+            if self.sliding_window is None:
+                cache_k=K
+                cache_v=V
+            else:
+                # After this call, only the most recent W-1
+                # positions are required for the next call.
+                keep=min(
+                    self.sliding_window-1,
+                    key_len
+                )
+                if keep==0:
+                    cache_k=K[:,:,:0,:].clone()
+                    cache_v=V[:,:,:0,:].clone()
+                else:
+                    cache_k=K[:,:,-keep:,:].clone()
+                    cache_v=V[:,:,-keep:,:].clone()
+            new_cache={
+                "k":cache_k,
+                "v":cache_v,
+                "start_position":(
+                next_position-cache_k.shape[2]
+                ),
+                "next_position":next_position,
+            }
+        K_attn=K.repeat_interleave(self.n_rep, dim=1)
+        V_attn=V.repeat_interleave(self.n_rep,dim=1)
+        scores=(
+            Q@K_attn.transpose(-2,-1)
+        )/(self.head_dim**0.5)
+        query_positions=(
+            torch.arange(T,device=x.device)+query_start
+        )
+        key_positions=(
+            torch.arange(key_len,device=x.device)+key_start
+        )
+        distance=(query_positions[:,None]-key_positions[None,:])
+        blocked = distance < 0
+        if self.sliding_window is not None:
+            blocked = blocked | (
+            distance >= self.sliding_window
+        )
+        scores = scores.masked_fill(
+            blocked,
+            float("-inf")
+        )
+        attention_weights = torch.softmax(scores, dim=-1)
+        attention_output = attention_weights @ V_attn
+
+        attention_output = attention_output.transpose(
+            1, 2
+        ).reshape(B, T, C)
+
+        output = self.W_o(attention_output)
+
+        if use_cache:
+            return output, new_cache
+
+        return output
+
 class RoPE(nn.Module):
     def __init__(self, head_dim, base=10000):
         super().__init__()
@@ -55,9 +153,9 @@ class RoPE(nn.Module):
         indices=torch.arange(0,head_dim, 2).float()
         inv_freq=1.0/(base ** (indices/head_dim))
         self.register_buffer("inv_freq", inv_freq)
-    def forward(self, x):
+    def forward(self, x, position_offset=0):
         B, H, T, D=x.shape
-        positions=torch.arange(T, device=x.device)
+        positions=torch.arange(T, device=x.device)+position_offset
         angles = positions.reshape(T, 1) * self.inv_freq.reshape(1, D // 2)
         cos=torch.cos(angles)
         sin=torch.sin(angles)
@@ -98,31 +196,314 @@ class FeedForward(nn.Module):
             x=torch.nn.functional.silu(x)
         x=self.fc2(x)
         return x
+def build_ffn(d_model, d_ff, activation="relu", ffn_bias=None):
+    if activation == "swiglu":
+        return SwiGLUFeedForward(d_model, d_ff, bias=False if ffn_bias is None else ffn_bias)
+    return FeedForward(d_model, d_ff, activation=activation, bias=True if ffn_bias is None else ffn_bias)
+class MoEFeedForward(nn.Module):
+    def __init__(self, d_model, d_ff, num_selectable_experts=8, num_shared_experts=1, activation="relu", ffn_bias=None, top_k=2):
+        super().__init__()
+        if (
+            type(num_selectable_experts) is not int
+            or num_selectable_experts < 1
+        ):
+            raise ValueError(
+                "num_selectable_experts must be a positive integer"
+            )
+
+        if (
+            type(num_shared_experts) is not int
+            or num_shared_experts < 0
+        ):
+            raise ValueError(
+             "num_shared_experts must be a nonnegative integer"
+            )
+
+        if (
+            type(top_k) is not int
+            or not 1 <= top_k <= num_selectable_experts
+        ):
+            raise ValueError(
+                "top_k must be between 1 and num_selectable_experts"
+            )
+        self.num_selectable_experts=num_selectable_experts
+        self.num_shared_experts=num_shared_experts
+        self.experts=nn.ModuleList([build_ffn(d_model, d_ff, activation=activation, ffn_bias=ffn_bias) for _ in range(num_selectable_experts)])
+        self.shared_experts=nn.ModuleList([build_ffn(d_model, d_ff, activation=activation, ffn_bias=ffn_bias) for _ in range(num_shared_experts)])
+        self.top_k=top_k
+        if not 1<= top_k <= num_selectable_experts:
+            raise ValueError("top_k must be between 1 and num_selectable_experts")  
+        self.router=nn.Linear(d_model,num_selectable_experts,bias=False)
+        self.router_stats = None
+    def forward(self,x):
+        B,T,C=x.shape
+        x_flat=x.reshape(B*T,C)
+        router_logits=self.router(x_flat)
+        top_k_values, top_k_indices=torch.topk(router_logits, self.top_k, dim=-1)
+        router_probs=torch.softmax(router_logits.float(), dim=-1)
+        top_k_probs=torch.gather(router_probs, dim=-1, index=top_k_indices)
+        expert_outputs=[]
+        for i in range(self.top_k):
+            expert_index=top_k_indices[:,i]
+            expert_prob=top_k_probs[:,i]
+            slot_output=torch.zeros_like(x_flat)
+            for j in range(self.num_selectable_experts):
+                token_indices=torch.where(expert_index==j)[0]
+                if token_indices.numel() == 0:
+                    continue
+            # 只计算实际选择了专家 j 的 token。
+                selected_x = x_flat[token_indices]  
+                selected_output = self.experts[j](selected_x)
+                selected_prob = expert_prob[
+                    token_indices
+                ].unsqueeze(-1).to(dtype=selected_output.dtype)
+
+                weighted_output = selected_output * selected_prob
+
+                slot_output.index_add_(
+                    0,
+                    token_indices,
+                    weighted_output.to(dtype=slot_output.dtype),
+                )
+
+            expert_outputs.append(slot_output)
+        output_flat=torch.stack(expert_outputs, dim=0).sum(dim=0)
+        for expert in self.shared_experts:
+            shared_output=expert(x_flat)
+            output_flat=output_flat+shared_output.to(dtype=output_flat.dtype)
+        # 每个专家获得的平均概率：[E]
+        importance = router_probs.mean(dim=0)
+
+        # 每个 token 的每个选择槽位，选中了哪个专家：[B*T, K, E]
+        selected = nn.functional.one_hot(
+            top_k_indices,
+            num_classes=self.num_selectable_experts,
+        ).float()
+
+        # 在所有 token、所有选择槽位中，各专家占的比例：[E]
+        load = selected.mean(dim=(0, 1))
+
+        aux_loss = self.num_selectable_experts * (
+            importance * load.detach()
+        ).sum()
+        # Diagnostics only: do not retain the computation graph.
+        with torch.no_grad():
+            self.router_stats = {
+                "num_tokens": B * T,
+                "top_k": self.top_k,
+
+                # Number of token assignments received by each expert: [E]
+                "expert_counts": selected.sum(dim=(0, 1)).detach(),
+
+                # Fraction of all assignments received by each expert: [E]
+                "expert_load": load.detach(),
+
+                # Average router probability for each expert: [E]
+                "expert_importance": importance.detach(),
+            }
+        output = output_flat.reshape(B, T, C)
+        return output, aux_loss
+    
 class TransformerBlock(nn.Module):
-    def __init__(self,d_model, n_heads,d_ff, use_rope=True, activation="relu", ffn_bias=None):
+    def __init__(self,d_model, n_heads,d_ff, use_rope=True, activation="relu", ffn_bias=None, qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=None,use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2):
         super().__init__()
         self.norm1=RMSNorm(d_model)
-        self.attention=CausalSelfAttention(d_model,n_heads,use_rope)
-        self.norm2=RMSNorm(d_model)
-        if activation == "swiglu":
-            self.ffn=SwiGLUFeedForward(d_model,d_ff,bias=False if ffn_bias is None else ffn_bias)
+        self.attention=CausalSelfAttention(d_model,n_heads,use_rope,qk_norm=qk_norm,sliding_window=sliding_window,n_kv_heads=n_kv_heads)
+        self.use_ffn_norm=use_ffn_norm
+        self.use_moe=use_moe
+        if use_ffn_norm:
+            self.norm2=RMSNorm(d_model)
+        if use_moe:
+            self.ffn=MoEFeedForward(d_model,d_ff,num_selectable_experts=num_selectable_experts, num_shared_experts=num_shared_experts, activation=activation,ffn_bias=ffn_bias,top_k=top_k)
         else:
-            self.ffn=FeedForward(d_model,d_ff,activation,bias=True if ffn_bias is None else ffn_bias)
-    def forward(self,x):
-        x=x+self.attention(self.norm1(x))
-        x=x+self.ffn(self.norm2(x))
+            self.ffn=build_ffn(d_model, d_ff, activation=activation, ffn_bias=ffn_bias)
+    def forward(self,x,past_kv=None,use_cache=False,return_aux_loss=False):
+        if use_cache:
+            attention_output, new_cache=self.attention(
+                self.norm1(x), past_kv=past_kv, use_cache=True
+                )
+        else:
+            attention_output=self.attention(self.norm1(x))
+            new_cache=None
+        x=x+attention_output
+        ffn_input=self.norm2(x) if self.use_ffn_norm else x
+        if self.use_moe:
+            ffn_output, aux_loss=self.ffn(ffn_input)
+        else:
+            ffn_output=self.ffn(ffn_input)
+            aux_loss=x.new_zeros((),dtype=torch.float32)
+        x=x+ffn_output
+        if use_cache:
+            if return_aux_loss:
+                return x, new_cache, aux_loss
+            return x, new_cache
+        if return_aux_loss:
+            return x, aux_loss
         return x
 class GPT(nn.Module):
-    def __init__(self,vocab_size,d_model,n_heads,d_ff,n_layers,use_rope=True,activation="relu",ffn_bias=None):
+    def __init__(self,vocab_size,d_model,n_heads,d_ff,n_layers,use_rope=True,activation="relu",ffn_bias=None,tied_embedding=False,qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=None,mtp_block_num=0,mtp_weight=0.3,use_checkpoint=False,use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2,moe_aux_weight=0.01):
         super().__init__()
+        if not 0<=moe_aux_weight<float("inf"):
+            raise ValueError("moe_aux_weight must be between 0 and infinity!")
+        self.use_moe=use_moe
+        self.moe_aux_weight=moe_aux_weight
+        moe_options=dict(use_moe=use_moe, num_selectable_experts=num_selectable_experts, num_shared_experts=num_shared_experts, top_k=top_k)
         self.embedding=TokenEmbedding(vocab_size,d_model)
-        self.blocks=nn.ModuleList([TransformerBlock(d_model,n_heads,d_ff,use_rope,activation,ffn_bias) for _ in range(n_layers)])
+        self.blocks=nn.ModuleList([TransformerBlock(d_model,n_heads,d_ff,use_rope,activation,ffn_bias,qk_norm=qk_norm,use_ffn_norm=use_ffn_norm,sliding_window=sliding_window,n_kv_heads=n_kv_heads,**moe_options) for _ in range(n_layers)])
         self.final_norm=RMSNorm(d_model)
         self.lm_head=nn.Linear(d_model,vocab_size,bias=False)
-    def forward(self,token_ids):
+        if tied_embedding:
+            self.lm_head.weight=self.embedding.weight
+        self.mtp_block_num=mtp_block_num
+        self.mtp_weight=mtp_weight
+        self.use_checkpoint=use_checkpoint
+        if type(mtp_block_num) is not int or mtp_block_num<0:
+            raise ValueError("mtp_block_num must be a nonnegative integer!")
+        if mtp_weight < 0:
+            raise ValueError("mtp_weight must be nonnegative")
+        # Each MTP depth has its own trainable parameters.
+        self.mtp_hidden_norms = nn.ModuleList()
+        self.mtp_token_norms = nn.ModuleList()
+
+        self.mtp_hidden_proj = nn.ModuleList()
+        self.mtp_token_proj = nn.ModuleList()
+
+        self.mtp_blocks = nn.ModuleList()
+        self.mtp_output_norms = nn.ModuleList()
+        for _ in range(mtp_block_num):
+            self.mtp_hidden_norms.append(RMSNorm(d_model))
+            self.mtp_token_norms.append(RMSNorm(d_model))
+            self.mtp_hidden_proj.append(
+                nn.Linear(d_model,d_model,bias=False)
+            )
+            self.mtp_token_proj.append(
+                nn.Linear(d_model,d_model,bias=False)
+            )
+            self.mtp_blocks.append(
+                TransformerBlock(
+                    d_model=d_model,
+                        n_heads=n_heads,
+                        d_ff=d_ff,
+                        use_rope=use_rope,
+                        activation=activation,
+                        ffn_bias=ffn_bias,
+                        qk_norm=qk_norm,
+                        use_ffn_norm=use_ffn_norm,
+                        sliding_window=sliding_window,
+                        n_kv_heads=n_kv_heads,
+                        **moe_options
+                    )
+            )
+            self.mtp_output_norms.append(RMSNorm(d_model))
+
+    def forward(self,token_ids,past_key_values=None,use_cache=False,return_mtp=False,full_tokens=None,return_aux_loss=False):
         x=self.embedding(token_ids)
-        for block in self.blocks:
-            x=block(x)
+        if use_cache and return_mtp:
+            raise NotImplementedError(
+                "Chunked cached MTP forward is not implemented."
+            )
+        if past_key_values is not None and not use_cache:
+            raise ValueError("past_key)values requires use_cache=True")
+        if past_key_values is None:
+            past_key_values=[None]*len(self.blocks)
+        if len(past_key_values) != len(self.blocks):
+            raise ValueError("Incorrect number of layer caches")
+        new_key_values=[]
+        aux_losses=[]
+        def mean_aux_loss():
+            if aux_losses:
+                return torch.stack(aux_losses).mean()
+            return x.new_zeros((), dtype=torch.float32)
+        for block,layer_cache in zip(self.blocks, past_key_values):
+           if use_cache:
+            result=block(x, past_kv=layer_cache, use_cache=True, return_aux_loss=return_aux_loss)
+            if return_aux_loss:
+                x, new_cache, aux=result
+                if block.use_moe:
+                    aux_losses.append(aux)
+            else:
+                x, new_cache=result
+            new_key_values.append(new_cache)
+           else:
+            result=block(x,return_aux_loss=return_aux_loss)
+            if return_aux_loss:
+                x, aux=result
+                if block.use_moe:
+                    aux_losses.append(aux)
+            else:
+                x=result
         x=self.final_norm(x)
-        logits=self.lm_head(x)
-        return logits
+        main_logits=self.lm_head(x)
+        if not return_mtp:
+            if use_cache:
+                if return_aux_loss:
+                    return main_logits,new_key_values,mean_aux_loss()
+                return main_logits,new_key_values
+            if return_aux_loss:
+                return main_logits, mean_aux_loss()
+            return main_logits
+        if self.mtp_block_num == 0:
+            if return_aux_loss:
+                return main_logits, [], mean_aux_loss()
+            return main_logits, []
+        if full_tokens is None:
+            raise ValueError(
+                "full_tokens must contain the input sequence "
+                "and its next-token target"
+            )
+        B,T=token_ids.shape
+        if full_tokens.shape != (B,T+1):
+            raise ValueError(
+                "full_tokens must have shape (B, T+1)"
+            )
+        if not torch.equal(full_tokens[:, :-1], token_ids):
+            raise ValueError(
+                "full_tokens[:,:-1] must match toekn_ids"
+            )
+        if T <= self.mtp_block_num:
+            raise ValueError(
+                "Not enough positions for MTP depth"
+            )
+        mtp_logits=[]
+        h=x
+        for i in range(self.mtp_block_num):
+            depth=i+1
+            h=h[:,:-1,:]
+            next_ids=full_tokens[:,depth:-1]
+            token_embedding = self.embedding(next_ids)
+            assert h.shape==token_embedding.shape
+            fused=(self.mtp_hidden_proj[i](
+                self.mtp_hidden_norms[i](h)
+            )
+            +
+            self.mtp_token_proj[i](
+                self.mtp_token_norms[i](token_embedding)
+            )
+        )
+            block=self.mtp_blocks[i]
+            if self.use_checkpoint and self.training:
+                from torch.utils.checkpoint import checkpoint
+                result=checkpoint(
+                    block,
+                    fused,
+                    return_aux_loss=return_aux_loss,
+                    use_reentrant=False,
+                )
+            else:
+                result=block(fused, return_aux_loss=return_aux_loss)
+            if return_aux_loss:
+                h, aux=result
+                if block.use_moe:
+                    aux_losses.append(aux)
+            else:
+                h=result
+            depth_logits=self.lm_head(self.mtp_output_norms[i](h))
+            mtp_logits.append(depth_logits)
+        if return_aux_loss:
+            return main_logits, mtp_logits, mean_aux_loss()
+        return main_logits, mtp_logits
+
+        
+
+
+

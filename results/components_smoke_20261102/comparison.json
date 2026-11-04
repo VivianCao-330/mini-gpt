@@ -1,0 +1,178 @@
+[
+  {
+    "variant": "control",
+    "main_initial_sha256": "4a19a7f79e505a8db4d8403b03b2a62a78e43fb3ee7895fcc1f9840f8c4d9a47",
+    "final_val_main_loss": 6.293485641479492,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very\u0002\u0007\\€� p�� smiled\u0015ic� The�'t wʁ j�Q_�The� so�Once�en t� HJS� so.\n�W c� something li��ittYomat\f o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck6 A\u0004 himp"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ld� pone� smiled itic� The�ce wâ���QQ�̆ sohenOnceraen tX HJ��round.\n�WN� something li��ittYomatam o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck6 A\u0004 himp"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very excit\u0007\\ M� pone� smiledXic�\u000e�ce wâ do��QQ�̆ sost� Theyen t� HJS�round.\n�Wre� something li��ittYomat\f ooodӴ�rir excf\u000b�Kget9���imittle andM�Ru�€L\u0005 They� exc They outir around go€ shck�$\u0004 him>"
+      }
+    ]
+  },
+  {
+    "variant": "bias_ffn",
+    "main_initial_sha256": "7c34c00b4f4c03e12080b43b239af4768fce9e2b500b4d0d4fb50dfc783967b2",
+    "final_val_main_loss": 6.302606582641602,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go�\u0002\u0007\\� they?one� smiled smic�\u000e�'t#âI j�QQ�̆ so�Once�en t� HJS�round.\n�Wre� something li��ittYomat\f ooodӴarir excf\u000b�Kget9���imittle and6��N�L\u0005 They� exc Theyadir around go\u0003ut�\u0016 A\u0004 him>"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\�� p�� smiled smic�\u000e�ce wâ do j�QQ�̆ so�Once�en t� HJS�round.\n�Wre� something li��ittYomat\f ooodӴarir excf\u000b�Kget9���imittle and6��N�L\u0005 They� exc Theyadir around go\u0003ut�\u0016 A\u0004 him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very excit\u0007\\ M� pone� smiled smic�\u000e�'t wâ do j�QQ�The� so�Once�en t� HJS�round.\n to�N� something li��ittY�at\f ooodӴarir excf\u000b�Kget9���imittle and6��N�L\u0005 They� exc Theyadir around go\u0003ut�\u0016 A\u0004 him>"
+      }
+    ]
+  },
+  {
+    "variant": "bias_attention",
+    "main_initial_sha256": "3d5038ae524a7dc456183151e0e0681bab56f783519e10414cbc90eabedbf7bc",
+    "final_val_main_loss": 6.276711463928223,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very excit\u0007\\�� pone� smiled\u0015ic� The�ce wâ� j�Q�� saw� sohenOnce5� t� HJ were�round.\n to�N� something li��ittYomP I o.\"Ӵarir excf\u000b�Kget9� d�imittle and6��ime b�L\u0005 They� exc They�ir aroundF0 shck�9�el>"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found�� you go very excit\u0007\\ M� pone� smiled smic� The�ce wâ� j�Q�� saw� sohenOnce5� t� HJ were�round.\n to�N� something li��ittYomP I o.\"Ӵarir excf\u000b�Kget9� d�imittle and6��ime b�L\u0005 They� exc They�ir aroundF0 shck�9�el>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit�� you go very excit\u0007\\�� pone� smiled smic� The�ce wâ� j�Q�� saw� sohenOnce5� t� HJ were�round.\n to�N� something li��ittYomP I o.\"Ӵarir excf\u000b�Kget9� d�imittle and6��ime b�L\u0005 They� exc They�ir aroundF0 shck�9�el>"
+      }
+    ]
+  },
+  {
+    "variant": "bias_head",
+    "main_initial_sha256": "20f7ac3c56b0da1e634963e082bbd5f86336645c2697c7379d489eb3fef43c27",
+    "final_val_main_loss": 6.29453182220459,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go�\u0002\u0007\\� they?one�'s<ic�\u000e�'t#âI��terQ�The� sost�\u0013en t� HJ were�round.\n to�N� something li��ittYom� I ooodӴariec excf\u000b�Kgetn���imittle andM��N�€L\u0005 They� exc They outir around go€ shք$\u0004 him>"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ld� pone� smiled itic�\u000e�'t wʁ��QQ�The� sost��en t� HJ were�round.\n to�N� something li��ittYom� I ooodӴariec excf\u000b�Kgetn���imittle andM��N�€L\u0005 They� exc They outir around go€ shք$\u0004 him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very excit\u0007\\ M� pone� smiledXic�\u000e�ce wâ do��QQ�̆ sost� Theyen t� HJ were�round.\n�Wre� something li��ittYomatam o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck\u0016 A� him>"
+      }
+    ]
+  },
+  {
+    "variant": "bias_all_linear",
+    "main_initial_sha256": "f80d1bedf99a6685d70caa38f695fb353b08a681e02bcc8d5117650ab18982d8",
+    "final_val_main_loss": 6.303088188171387,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go� excit\u0007\\��]one� smiled smic sm The�'t wâ� j�Q�bThe� so�Once�en t� HJ were�round.\n to�N� something li��ittYomat\f ooodӴarir excf\u000b�Kget9� d� Itittle and6��N b�L\u0005 They� exc They\nir aroundF0utck�9� him>"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl found�� you go� excit\u0007\\ M� pone� smiled smic� The�ce wâ� j�Q�bThe� so�Once5en t� HJ were�round.\n to�N� something li��ittYomat\f ooodӴarir excf\u000b�Kget9� d� Itittle and6��N b�L\u0005 They� exc They\nir aroundF0utck�9� him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbit�� you go� excit on\\ M� pone� smiled smic� The�ce wâ� j�Q�bThe� so�Once5en t� HJ were�round.\n to�N� something li��ittYomat\f ooodӴarir excf\u000b�Kget9� d� Itittle and6��N b�L\u0005 They� exc They\nir aroundF0utck�9� him>"
+      }
+    ]
+  },
+  {
+    "variant": "rope_learnable",
+    "main_initial_sha256": "4a19a7f79e505a8db4d8403b03b2a62a78e43fb3ee7895fcc1f9840f8c4d9a47",
+    "final_val_main_loss": 6.293447017669678,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very\u0002\u0007\\€� p�� smiled\u0015ic� The�'t wʁ j�Q_�The� so�Once�en t� HJS� so.\n�W c� something li��ittYomat\f o.\"Ӵarir excf;�Kget9���imittle and6��N�€L\u0005 They� exc They outir around&0utck6 A\u0004 himp"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ld� pone� smiled itic� The�ce wâ���QQ�̆ sohenOnceraen tX HJ��round.\n�WN� something li��ittYomatam o.\"Ӵarir excf;�Kget9� d�imittle and6��N�oL\u0005 They� exc Theyadir around go\u0003utck\u0016 A\u0004 him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very excit\u0007\\ M� pone� smiledXic�\u000e�ce wâ do��QQ�̆ sost� Theyen t� HJS�round.\n�Wre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� d�imittle and6��N�oL\u0005 They� exc Theyadir around go\u0003utck\u0016 A\u0004 him>"
+      }
+    ]
+  },
+  {
+    "variant": "layernorm_scale_only",
+    "main_initial_sha256": "dfe1d5123c8877fdbd297a091b1e89a80edb9e89ab4a44815f0863f74787750e",
+    "final_val_main_loss": 6.25723123550415,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very�\u0007\\€� p�� smiled smic� as�'t wʁ��Q_�̆ sost��en t� HJ��round.\n tojre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� dQimittle and6utedo�€L\u0005 They� exc Theyadir around go\u0003utck\u0016 A� him>"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ M� p�� smiled itic� as�ce#â���Qic�̆ sost��en t� HJ��round.\n tojre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� dQimittle and6utedo�€L\u0005 They� exc Theyadir around go\u0003utck\u0016 A� him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very k\u0007\\ M� pone� smiledXic� as�'t wʁ��Q_�̆ sost��en t� HJ��round.\n tojre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� dQimittle and6utedo�€L\u0005 They� exc Theyadir around go\u0003utck\u0016 A� him>"
+      }
+    ]
+  },
+  {
+    "variant": "layernorm_with_bias",
+    "main_initial_sha256": "2dd06cb7e5e85f01b2103e4e1df5ba24dba7863ebc369688c4e1eb08f70cc58d",
+    "final_val_main_loss": 6.257971286773682,
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "seed": 2026,
+        "text": "Once upon a time�� you go very�\u0007\\€� p�� smiled smic� as�'t wʁ��Q_�̆ sost��en t� HJ��round.\n toWre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� dQimittle and6utedo�€L\u0005 They� exc Theyadir around go\u0003utck\u0016 A� him>"
+      },
+      {
+        "prompt": "The little girl found",
+        "seed": 2026,
+        "text": "The little girl foundS� you go very\u0002\u0007\\ M� p�� smiled itic� as�ce#â���Qic�̆ sost��en t� HJ��round.\n toWre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� dQimittle and6utedo�€L\u0005 They� exc Theyadir around go\u0003utck\u0016 A� him>"
+      },
+      {
+        "prompt": "One day, a rabbit",
+        "seed": 2026,
+        "text": "One day, a rabbitS� you go very k\u0007\\ M� pone� smiledXic� as�'t wʁ��Q_�̆ sost��en t� HJ��round.\n toWre� something li��ittYomatam o.\"Ӵarir excf;�Kget9� dQimittle and6utedo�€L\u0005 They� exc Theyadir around go\u0003utck\u0016 A� him>"
+      }
+    ]
+  }
+]

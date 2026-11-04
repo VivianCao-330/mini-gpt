@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_runtime/retrieval_probe.py", line 69, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_runtime/retrieval_probe.py", line 54, in main
+    chosen=selected_final_checkpoints(json.loads(a.selection.read_text()),runs)
+  File "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_runtime/retrieval_probe.py", line 21, in selected_final_checkpoints
+    if r['step']!=next(e.get('steps',72000) for e in runs if (e['method'],e['seed'])==(r['method'],r['seed'])):raise ValueError('Incomplete confirmation budget')
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Incomplete confirmation budget

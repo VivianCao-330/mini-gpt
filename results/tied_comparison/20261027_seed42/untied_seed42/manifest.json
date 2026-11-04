@@ -1,0 +1,49 @@
+{
+  "config": {
+    "vocab_size": 513,
+    "d_model": 384,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "n_layers": 8,
+    "use_rope": true,
+    "activation": "relu",
+    "batch_size": 4,
+    "context_length": 128,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "ffn_bias": true,
+    "tied_embedding": false,
+    "seed": 42,
+    "max_steps": 3000,
+    "eval_interval": 250,
+    "eval_batches": 20
+  },
+  "condition": "untied",
+  "device": "cpu",
+  "parameters": 14571648,
+  "ffn_parameters": 1181568,
+  "initial_state_sha256": "ddac8dbf95d889154dc871ec2ccd2ac2b5641e90f6e7620f6add9c7745b16773",
+  "weights_shared": false,
+  "data_sha256": {
+    "train_tokens.pt": "0ab1d9b1d480a18cdb8b93e872304f4bc6b69a28bd855838aa1992af8dbdf248",
+    "validation_tokens.pt": "92455b847cb391266d42252646fc17efcc4e725e832ff8d1135d3ed6a89fb013",
+    "bpe_merges.pkl": "5b0d1db77e7f2ebaa01e57103924aae84c39aef43d9cdd182d6847d5be073cb0"
+  },
+  "source_sha256": {
+    "model.py": "0b4b9acf60120b912b2b687fdfb688e80279bef2a28748ef0e6b054154e0dc32",
+    "embedding_experiments.py": "9b4767de03be0e84c7e00715acb3b886c2017a382bfdbdf8791cdafd5209f605",
+    "activation_experiments.py": "c875f13197a02e4229ab0fa4df02c6169808fb1cfb131679a550035b8e94f2c8",
+    "experiments.py": "d00a1b6f339f9504d037f87ec51638c9940b226edb3d8a8a06968595f7ea7cbd",
+    "generate.py": "75c02f7deff29f6c903ae010072b9614f58369fdae466549fdabbcaf1c7e0870",
+    "tokenizer.py": "cecbc57aaa851e6fbcb3dc4d212eaac1cab91790e5408245cc26cc5dac74fdb5",
+    "sample_text.py": "6172fb73d80b3e331db1075c7a73ca35909f1a9df64d611e3656f3a0bc11ea66",
+    "summarize_tied.py": "4ef6f7e57dda8f60d5eedd5021a3a6735a23ee21c72016548a2158acbaa1d5d7",
+    "test_tied_experiments.py": "aadcfffd5a65b59d2492467990a8948c388fc7b2795e607c1be5071b4f17e484",
+    "test_embedding.py": "0c4a6b91be072dc0e7eb0279e9eea218f745127b95c226c0cb4b128986c7c361"
+  },
+  "train_sampling_seed": 43,
+  "validation_seed": 44,
+  "train_evaluation_seed": 45,
+  "status": "completed",
+  "checkpoint_sha256": "6fbcca36111d932d4e670fb49e8d9bd09540ea0f033c01d31e9c91b66a722910"
+}

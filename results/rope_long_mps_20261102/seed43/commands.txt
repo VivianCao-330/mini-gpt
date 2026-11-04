@@ -1,0 +1,3 @@
+Retrospectively recorded launch command:
+python rope_long_ablation.py --output results/rope_long_mps_20261102/seed43 --seed 43 --steps 30000 --device mps
+Report: python summarize_recent.py results/rope_long_mps_20261102/seed43

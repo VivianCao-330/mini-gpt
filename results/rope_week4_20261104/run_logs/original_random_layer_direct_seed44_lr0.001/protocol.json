@@ -1,0 +1,79 @@
+{
+  "environment": {
+    "python": "3.11.10",
+    "pytorch": "2.4.0+cu121",
+    "platform": "Linux-5.15.0-143-generic-x86_64-with-glibc2.35",
+    "device": "cuda",
+    "dtype": "float32",
+    "determinism": "strict CPU/CUDA; warn-only MPS",
+    "cuda_runtime": "12.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "tf32": false,
+    "amp": false
+  },
+  "model": {
+    "vocab_size": 513,
+    "d_model": 384,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "n_layers": 8,
+    "qk_norm": true,
+    "ffn_bias": false,
+    "mtp_block_num": 0
+  },
+  "factors": {
+    "initialization": "random",
+    "sharing": "layer",
+    "parameterization": "direct",
+    "train_frequency": true,
+    "independent_layer_initialization": true
+  },
+  "seed": 44,
+  "total_steps": 36000,
+  "warmup": 1000,
+  "peak_lr": 0.001,
+  "context": 512,
+  "batch_size": 8,
+  "eval_interval": 250,
+  "development_sampling_seed": 20261102,
+  "corpus_manifest_sha256": "7039547205a7a61832023d3f24a3719026afc3357f7de21a46c2e4b2c968e496",
+  "sources": {
+    "train_cuda.py": "0c5bda369e96503b80630a4deba1a34207df115c226c0c0c342477e48bda1741",
+    "study_model.py": "5ea5eed48fb3c5d4890694f86ef3e2618c3dc7cfa9228b7841cabd4333dbef1f",
+    "document_model.py": "3b35a9c94dc79947e352601b5049cd264a9139cba677e144d158f2d586e2a26f",
+    "corpus_sampler.py": "e02369d7d735193d20cd1545b6bf675b865301dc214efdddde40f25edbcee7fd"
+  },
+  "optimizer": "AdamW beta=(0.9,0.95); decay .01 matrices except embeddings; norm/bias/embeddings/frequency no decay; separate ordinary/frequency clip1",
+  "sampler": "shuffled nonoverlapping blocks per epoch; shard tails dropped; document boundaries masked and crossing targets ignored",
+  "train_blocks": 585422,
+  "dropped_training_tokens": 385980,
+  "total_parameters": 14557568,
+  "trainable_parameters": 14557568,
+  "frequency_trainable_parameters": 256,
+  "initial_snapshot": {
+    "id": "original_random_layer_direct_seed44_lr0.001",
+    "seed": 44,
+    "factors": {
+      "initialization": "random",
+      "sharing": "layer",
+      "parameterization": "direct",
+      "train_frequency": true,
+      "independent_layer_initialization": true
+    },
+    "model": {
+      "vocab_size": 513,
+      "d_model": 384,
+      "n_heads": 6,
+      "d_ff": 1536,
+      "n_layers": 8,
+      "qk_norm": true,
+      "ffn_bias": false,
+      "mtp_block_num": 0
+    },
+    "common_file": "common_seed44.pt",
+    "frequency_file": "original_random_layer_direct_seed44_lr0.001.pt",
+    "common_parameter_sha256": "9099d5e792072930a51c442d0b81e6c3978060004ac8504aa0573c93f318f772",
+    "common_file_sha256": "d84b528199ed21269adef5d90f985dd980c260c5a5aac97e68675f9a7f5988f0",
+    "frequency_file_sha256": "ab6a162ff793b3429643c8e0185939f75f44fe20c8de4b89a656f66c4ce4aaad"
+  }
+}

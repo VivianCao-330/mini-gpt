@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-11-03T00:01:20.474321+00:00",
+  "source_run": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.001",
+  "verifier_sha256": "b1fbfc0c026ea5a3adac9e5a6b569fc960b9ed13a96ee4d563a6278875465c22",
+  "protocol_sha256": "f41b350a9fa520778ed193da7668740c8185b94faed5a0bd61123958e3486482",
+  "artifact_sha256": {
+    "checkpoint_best.pt": "b5c0fb395ae88ec8c217ef4f4411c284454128f956b973bacec9800745683c02",
+    "checkpoint_latest.pt": "a449d013c7ec6818991f635c851d708114dacee2913d5d931a2468c450151cd8",
+    "checkpoint_step3000.pt": "cadc55c85e69185e912bcc7c4c08871f69e5e99b4a28cb39994e053f606a7599",
+    "checkpoint_step5000.pt": "7b7ddce89cdf81b587b636d778e62e91b9dd30a252a97851cc25dd619c798b6f"
+  },
+  "checkpoints": [
+    {
+      "choice": "final",
+      "step": 5000,
+      "checkpoint_sha256": "a449d013c7ec6818991f635c851d708114dacee2913d5d931a2468c450151cd8",
+      "logged_mps_nll": 1.2596067586975301,
+      "cpu_nll": 1.2596066633225118,
+      "cpu_minus_mps": -9.537501832745932e-08,
+      "scored_tokens": 81706
+    },
+    {
+      "choice": "dev_best",
+      "step": 5000,
+      "checkpoint_sha256": "b5c0fb395ae88ec8c217ef4f4411c284454128f956b973bacec9800745683c02",
+      "logged_mps_nll": 1.2596067586975301,
+      "cpu_nll": 1.2596066633225118,
+      "cpu_minus_mps": -9.537501832745932e-08,
+      "scored_tokens": 81706
+    }
+  ],
+  "absolute_nll_tolerance": 0.0001,
+  "initial_common_parameter_sha256": "cc8d6dd24dd177a76b81262a2d552183ebb118fb37c99be6daddd169d087f0a7",
+  "pilot_selection_mean": 1.2700312801645577,
+  "recorded_wall_seconds": 4052.5219717500004,
+  "invocation_timing": {
+    "wall_seconds": 4053.4553612499876,
+    "excludes": "construction/corpus verification",
+    "includes": "training, dev, log and all checkpoint writes during invocation"
+  },
+  "verification_wall_seconds": 12.077721290988848,
+  "sealed_test_accessed": false,
+  "scope": "Final and dev-best strict CPU reconstruction and fixed20batch development recomputation; SHA256 of all saved checkpoints. Stage checkpoints hashed, not independently scored."
+}

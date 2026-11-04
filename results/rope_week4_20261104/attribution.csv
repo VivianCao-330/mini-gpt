@@ -1,0 +1,13 @@
+factor,baseline,treatment,baseline_late_dev,treatment_late_dev,delta,baseline_device,treatment_device,backend_matched,seed,steps,peak_lr
+random_initialization,standard_frozen,random_frozen,1.361659493045241,1.3592840028399162,-0.002375490205324793,mps,cuda,False,42,5000,0.0003
+random_initialization,standard_global_direct,random_global_direct,1.3596506437595726,1.358966566488722,-0.0006840772708505138,cpu,cpu,True,42,5000,0.0003
+random_initialization,standard_global_log,random_global_log,1.36073052741479,1.3596050797505463,-0.0011254476642437172,mps,cuda,False,42,5000,0.0003
+random_initialization,standard_layer_direct,random_layer_direct,1.3616721493244883,1.361004655520732,-0.0006674938037563027,cpu,cuda,False,42,5000,0.0003
+random_initialization,standard_layer_log,random_layer_log,1.3602157139566289,1.359586097133544,-0.000629616823084822,cpu,cuda,False,42,5000,0.0003
+layer_parameters,standard_global_direct,standard_layer_direct,1.3596506437595726,1.3616721493244883,0.00202150556491576,cpu,cpu,True,42,5000,0.0003
+layer_parameters,random_global_direct,random_layer_direct,1.358966566488722,1.361004655520732,0.002038089032009971,cpu,cuda,False,42,5000,0.0003
+layer_parameters,standard_global_log,standard_layer_log,1.36073052741479,1.3602157139566289,-0.0005148134581611785,mps,cpu,False,42,5000,0.0003
+layer_parameters,random_global_log,random_layer_log,1.3596050797505463,1.359586097133544,-1.898261700228332e-05,cuda,cuda,True,42,5000,0.0003
+independent_layer_initial_values,random_layer_direct,original_random_layer_direct,1.361004655520732,1.367127509320278,0.006122853799545913,cuda,cpu,False,42,5000,0.0003
+frequency_learning,standard_frozen,standard_global_direct,1.361659493045241,1.3596506437595726,-0.002008849285668468,mps,cpu,False,42,5000,0.0003
+frequency_learning,random_frozen,random_global_direct,1.3592840028399162,1.358966566488722,-0.0003174363511941891,cuda,cpu,False,42,5000,0.0003

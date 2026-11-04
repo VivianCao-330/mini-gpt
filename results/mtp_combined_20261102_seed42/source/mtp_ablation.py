@@ -1,0 +1,81 @@
+"""Paired baseline/combined architecture x MTP depth ablation."""
+import argparse
+import csv
+import json
+import pickle
+import shutil
+from pathlib import Path
+from types import SimpleNamespace
+import torch
+import experiments as ex
+from activation_experiments import initialize
+from model import GPT
+from generate import generate
+from tokenizer import encode, build_vocab
+
+ROOT = Path(__file__).resolve().parent
+COMBINED = dict(activation='swiglu', ffn_bias=False, qk_norm=True,
+                use_ffn_norm=True, tied_embedding=True, sliding_window=64, n_kv_heads=3)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--steps',type=int,default=3000)
+    p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--device',choices=['cpu','mps'],default='cpu')
+    p.add_argument('--tiny',action='store_true')
+    a=p.parse_args()
+    if a.steps<1: p.error('steps must be positive')
+    a.output.mkdir(parents=True,exist_ok=False)
+    torch.set_num_threads(4)
+    torch.use_deterministic_algorithms(True,warn_only=a.device=='mps')
+    extra=('ffn_bias','qk_norm','use_ffn_norm','tied_embedding','sliding_window','n_kv_heads')
+    ex.MODEL_KEYS=(*ex.MODEL_KEYS,*extra)
+    ex.BASE.update(ffn_bias=None,qk_norm=False,use_ffn_norm=True,tied_embedding=False,sliding_window=None,n_kv_heads=None)
+    ex.VARIANTS={f'{arch}_mtp{depth}':dict(settings,mtp_block_num=depth)
+                 for arch,settings in [('baseline',{}),('combined',COMBINED)] for depth in (0,1,2)}
+    if a.tiny:
+        for settings in ex.VARIANTS.values():
+            if settings.get('n_kv_heads')==3: settings['n_kv_heads']=2
+    fingerprints={}
+    def paired_model(**config):
+        model=GPT(**config)
+        initialize(model,a.seed)
+        # Initialization of the shared output head also initializes the tied embedding.
+        import hashlib
+        h=hashlib.sha256()
+        for name,value in model.state_dict().items():
+            if not name.startswith('mtp_'): h.update(name.encode()); h.update(value.numpy().tobytes())
+        fingerprints[config['mtp_block_num']]=h.hexdigest()
+        return model
+    ex.GPT=paired_model
+    source=a.output/'source';source.mkdir()
+    for name in ('model.py','experiments.py','mtp_ablation.py','activation_experiments.py','generate.py','tokenizer.py'):
+        shutil.copy2(ROOT/name,source/name)
+    paths=[ROOT/'data'/f'{name}_tokens.pt' for name in ('train','validation')]
+    data=[torch.load(path,weights_only=True) for path in paths]
+    hashes={path.name:ex.digest(path) for path in paths}
+    with (ROOT/'data/bpe_merges.pkl').open('rb') as f: merges=pickle.load(f)
+    vocab=build_vocab(merges);eos=256+len(merges)
+    shutil.copy2(ROOT/'data/bpe_merges.pkl',source/'bpe_merges.pkl')
+    records=[]
+    args=SimpleNamespace(seed=a.seed,steps=a.steps,eval_interval=min(250,a.steps),eval_batches=20 if not a.tiny else 1,tiny=a.tiny,output=a.output)
+    for variant in ex.VARIANTS:
+        ex.run(args,variant,data,hashes,torch.device(a.device))
+        out=a.output/f'{variant}_seed{a.seed}'
+        ck=torch.load(out/'checkpoint.pt',map_location='cpu',weights_only=True);c=ck['config']
+        model=GPT(**{k:c[k] for k in ex.MODEL_KEYS});model.load_state_dict(ck['model']);model.eval()
+        samples=[]
+        for prompt in ('Once upon a time','The little girl found','One day, a rabbit'):
+            torch.manual_seed(2026)
+            ids=generate(model,torch.tensor([encode(prompt,merges)]),100,c['context_length'],eos)[0].tolist()
+            text=b''.join(vocab[i] for i in ids if i!=eos).decode('utf-8',errors='replace')
+            samples.append(dict(prompt=prompt,seed=2026,text=text))
+        (out/'samples.json').write_text(json.dumps(samples,indent=2,ensure_ascii=False))
+        rows=list(csv.DictReader((out/'loss.csv').open()))
+        records.append(dict(variant=variant,main_initial_sha256=fingerprints[c['mtp_block_num']],final_val_main_loss=float(rows[-1]['val_main_loss']),samples=samples))
+        (a.output/'comparison.json').write_text(json.dumps(records,indent=2,ensure_ascii=False))
+    for arch in ('baseline','combined'):
+        assert len({r['main_initial_sha256'] for r in records if r['variant'].startswith(arch)})==1
+    print('All six conditions completed; paired main initialization verified.',flush=True)
+if __name__=='__main__':main()

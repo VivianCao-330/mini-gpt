@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parent
 ACTIVATIONS = ('relu', 'gelu', 'silu', 'swiglu')
 MODEL_FIELDS = (*MODEL_KEYS, 'ffn_bias')
 SOURCES = ('model.py', 'activation_experiments.py', 'experiments.py',
-           'generate.py', 'tokenizer.py', 'summarize_ffn.py', 'test_ffn_comparison.py')
+           'generate.py', 'tokenizer.py', 'summarize_ffn.py', 'tests/test_ffn_comparison.py')
 
-def initialize(model, seed):
+def initialize(model, seed, embedding_type=TokenEmbedding):
     """Seed each named module separately so common modules match across FFN designs."""
     for name, module in model.named_modules():
         key = int.from_bytes(hashlib.sha256(f'{seed}:{name}'.encode()).digest()[:8], 'little') % (2**63)
@@ -29,7 +29,7 @@ def initialize(model, seed):
             torch.manual_seed(key)
             if isinstance(module, torch.nn.Linear):
                 module.reset_parameters()
-            elif isinstance(module, TokenEmbedding):
+            elif isinstance(module, embedding_type):
                 with torch.no_grad():
                     module.weight.normal_(0, 0.02)
 
@@ -137,6 +137,7 @@ def main():
     suite.mkdir(parents=True,exist_ok=False)
     source_dir=suite/'source'; source_dir.mkdir()
     for filename in SOURCES:
+        (source_dir/filename).parent.mkdir(parents=True, exist_ok=True)
         (source_dir/filename).write_bytes((ROOT/filename).read_bytes())
     source_hashes={f:digest(source_dir/f) for f in SOURCES}
     paths=[args.data_dir/f for f in ('train_tokens.pt','validation_tokens.pt')]

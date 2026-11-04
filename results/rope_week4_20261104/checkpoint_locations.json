@@ -1,0 +1,315 @@
+[
+  {
+    "id": "fixed_seed42_lr0.0001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0001",
+    "archived_logs": "run_logs/fixed_seed42_lr0.0001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0001/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "fixed_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0003",
+    "archived_logs": "run_logs/fixed_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "fixed_seed42_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.001",
+    "archived_logs": "run_logs/fixed_seed42_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.001/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/fixed_seed42_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "lerope_style_seed42_lr0.0001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0001",
+    "archived_logs": "run_logs/lerope_style_seed42_lr0.0001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0001/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "lerope_style_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0003",
+    "archived_logs": "run_logs/lerope_style_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "lerope_style_seed42_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.001",
+    "archived_logs": "run_logs/lerope_style_seed42_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.001/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/lerope_style_seed42_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "original_random_layer_direct_seed42_lr0.0001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0001",
+    "archived_logs": "run_logs/original_random_layer_direct_seed42_lr0.0001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0001/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "original_random_layer_direct_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0003",
+    "archived_logs": "run_logs/original_random_layer_direct_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "original_random_layer_direct_seed42_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.001",
+    "archived_logs": "run_logs/original_random_layer_direct_seed42_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.001/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/primary_lr_screen/original_random_layer_direct_seed42_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "standard_global_direct_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_global_direct_seed42_lr0.0003",
+    "archived_logs": "run_logs/standard_global_direct_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_global_direct_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_global_direct_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_global_direct_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_global_direct_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "standard_layer_direct_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_direct_seed42_lr0.0003",
+    "archived_logs": "run_logs/standard_layer_direct_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_direct_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_direct_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_direct_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_direct_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "standard_layer_log_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_log_seed42_lr0.0003",
+    "archived_logs": "run_logs/standard_layer_log_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_log_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_log_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_log_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/standard_layer_log_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "random_global_direct_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/random_global_direct_seed42_lr0.0003",
+    "archived_logs": "run_logs/random_global_direct_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/random_global_direct_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/random_global_direct_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/random_global_direct_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-10-26/referenced-chatgpt-conversation-this-is-an/outputs/mini-gpt/research/rope_study/experiments/protocol_v1_safe/factorial_mechanism_discovery/random_global_direct_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "random_global_log_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_global_log_seed42_lr0.0003",
+    "archived_logs": "run_logs/random_global_log_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_global_log_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_global_log_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_global_log_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_global_log_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "random_layer_direct_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_direct_seed42_lr0.0003",
+    "archived_logs": "run_logs/random_layer_direct_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_direct_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_direct_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_direct_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_direct_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "random_layer_log_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_log_seed42_lr0.0003",
+    "archived_logs": "run_logs/random_layer_log_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_log_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_log_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_log_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_layer_log_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "random_frozen_seed42_lr0.0003",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_frozen_seed42_lr0.0003",
+    "archived_logs": "run_logs/random_frozen_seed42_lr0.0003",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_frozen_seed42_lr0.0003/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_frozen_seed42_lr0.0003/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_frozen_seed42_lr0.0003/checkpoint_step5000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/random_frozen_seed42_lr0.0003/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "fixed_seed43_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001",
+    "archived_logs": "run_logs/fixed_seed43_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/fixed_seed43_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "lerope_style_seed43_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001",
+    "archived_logs": "run_logs/lerope_style_seed43_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/cuda_handoff_20261103/paired_remote_backup/results/lerope_style_seed43_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "original_random_layer_direct_seed43_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001",
+    "archived_logs": "run_logs/original_random_layer_direct_seed43_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed43_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "fixed_seed44_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001",
+    "archived_logs": "run_logs/fixed_seed44_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed44_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "lerope_style_seed44_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001",
+    "archived_logs": "run_logs/lerope_style_seed44_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed44_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "original_random_layer_direct_seed44_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001",
+    "archived_logs": "run_logs/original_random_layer_direct_seed44_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed44_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "fixed_seed45_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001",
+    "archived_logs": "run_logs/fixed_seed45_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/fixed_seed45_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "lerope_style_seed45_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001",
+    "archived_logs": "run_logs/lerope_style_seed45_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/lerope_style_seed45_lr0.001/checkpoint_step3000.pt"
+    ]
+  },
+  {
+    "id": "original_random_layer_direct_seed45_lr0.001",
+    "original_directory": "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001",
+    "archived_logs": "run_logs/original_random_layer_direct_seed45_lr0.001",
+    "checkpoints": [
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_latest.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_step30000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_step10000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_step36000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_best.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_step20000.pt",
+      "/Users/caovivian/Documents/Codex/2026-11-02/referenced-chatgpt-conversation-this-is-an/outputs/rope_research/autodl_handoff_20261104/remote_backup/results/original_random_layer_direct_seed45_lr0.001/checkpoint_step3000.pt"
+    ]
+  }
+]

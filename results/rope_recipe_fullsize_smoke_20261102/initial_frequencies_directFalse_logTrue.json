@@ -1,0 +1,5 @@
+{
+  "seed": 42,
+  "distribution": "log-uniform over standard frequency range",
+  "frequencies": {}
+}

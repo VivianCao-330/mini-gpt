@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-11-03T13:30:14.696329+00:00",
+  "source_run": "/hy-tmp/rope-research-20261103-paired/results/random_layer_log_seed42_lr0.0003",
+  "verifier_sha256": "b68a0149681b4add393a17b7c2d58e676545f020d1c98571092f07b460284304",
+  "protocol_sha256": "3891a7275a4ddc8cb3604f9e01454f5d6f701df22dbabf7ae1997637c5943dc7",
+  "artifact_sha256": {
+    "checkpoint_best.pt": "428417f4794ada40334c7876042117e99f244460e16954ab0c03f5764510c0b7",
+    "checkpoint_latest.pt": "380227d334183a75b1b9ca0e10f92d70a76a939478908c13a3eca729b973f97a",
+    "checkpoint_step3000.pt": "c970c890e8846e208db8393dea8ea124b6bcec815fc3659ebc1a23cd0ce12d94",
+    "checkpoint_step5000.pt": "7c10a0933e218a3ecd159b5d078d2e7e16c756552036b92e9ccf038416ff6ee2"
+  },
+  "checkpoints": [
+    {
+      "choice": "final",
+      "step": 5000,
+      "checkpoint_sha256": "380227d334183a75b1b9ca0e10f92d70a76a939478908c13a3eca729b973f97a",
+      "logged_mps_nll": 1.3502314583827963,
+      "cpu_nll": 1.3502314345310173,
+      "cpu_minus_mps": -2.3851778996331063e-08,
+      "scored_tokens": 81706
+    },
+    {
+      "choice": "dev_best",
+      "step": 5000,
+      "checkpoint_sha256": "428417f4794ada40334c7876042117e99f244460e16954ab0c03f5764510c0b7",
+      "logged_mps_nll": 1.3502314583827963,
+      "cpu_nll": 1.3502314345310173,
+      "cpu_minus_mps": -2.3851778996331063e-08,
+      "scored_tokens": 81706
+    }
+  ],
+  "absolute_nll_tolerance": 0.0001,
+  "initial_common_parameter_sha256": "cc8d6dd24dd177a76b81262a2d552183ebb118fb37c99be6daddd169d087f0a7",
+  "pilot_selection_mean": 1.3595860971335438,
+  "recorded_wall_seconds": 400.9115759139968,
+  "invocation_timing": {
+    "wall_seconds": 401.58435740599816,
+    "excludes": "construction/corpus verification",
+    "includes": "training, dev, log and all checkpoint writes during invocation"
+  },
+  "verification_wall_seconds": 87.61604397300107,
+  "sealed_test_accessed": false,
+  "scope": "Final and dev-best strict CPU reconstruction and fixed20batch development recomputation; SHA256 of all saved checkpoints. Stage checkpoints hashed, not independently scored."
+}

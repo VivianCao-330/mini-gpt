@@ -1,0 +1,3969 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        5.17003870010376,
+        22.109437942504883,
+        19.972204208374023,
+        20.066667556762695
+      ],
+      "erased_nll": [
+        21.430612564086914,
+        21.574947357177734,
+        22.382034301757812,
+        22.75395965576172
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 14.802165508270264,
+      "evidence_logprob_gain": 16.260573863983154
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.130582809448242,
+        6.1576385498046875,
+        18.60183334350586,
+        18.530790328979492
+      ],
+      "erased_nll": [
+        21.430612564086914,
+        21.574947357177734,
+        22.382034301757812,
+        22.75395965576172
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.972944259643555,
+      "evidence_logprob_gain": 15.417308807373047
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.200096130371094,
+        23.751705169677734,
+        5.062486171722412,
+        18.72547149658203
+      ],
+      "erased_nll": [
+        21.430612564086914,
+        21.574947357177734,
+        22.382034301757812,
+        22.75395965576172
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 13.137609958648682,
+      "evidence_logprob_gain": 17.3195481300354
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.765056610107422,
+        23.676753997802734,
+        18.989627838134766,
+        4.682376384735107
+      ],
+      "erased_nll": [
+        21.430612564086914,
+        21.574947357177734,
+        22.382034301757812,
+        22.75395965576172
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.082680225372314,
+      "evidence_logprob_gain": 18.07158327102661
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        4.790454387664795,
+        21.04488754272461,
+        19.30382537841797,
+        19.037940979003906
+      ],
+      "erased_nll": [
+        20.909343719482422,
+        20.998004913330078,
+        21.47313690185547,
+        21.977294921875
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 14.247486591339111,
+      "evidence_logprob_gain": 16.118889331817627
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        17.52995491027832,
+        5.540132522583008,
+        17.991838455200195,
+        17.772258758544922
+      ],
+      "erased_nll": [
+        20.909343719482422,
+        20.998004913330078,
+        21.47313690185547,
+        21.977294921875
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.989822387695312,
+      "evidence_logprob_gain": 15.45787239074707
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        17.350357055664062,
+        23.03655242919922,
+        5.157508850097656,
+        18.01715660095215
+      ],
+      "erased_nll": [
+        20.909343719482422,
+        20.998004913330078,
+        21.47313690185547,
+        21.977294921875
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.192848205566406,
+      "evidence_logprob_gain": 16.315628051757812
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.29488754272461,
+        22.93640899658203,
+        18.696701049804688,
+        4.7690958976745605
+      ],
+      "erased_nll": [
+        20.909343719482422,
+        20.998004913330078,
+        21.47313690185547,
+        21.977294921875
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.525791645050049,
+      "evidence_logprob_gain": 17.20819902420044
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        5.3984832763671875,
+        21.210962295532227,
+        19.166290283203125,
+        19.418643951416016
+      ],
+      "erased_nll": [
+        21.298412322998047,
+        19.983985900878906,
+        21.60511016845703,
+        21.33872413635254
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 13.767807006835938,
+      "evidence_logprob_gain": 15.89992904663086
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.25030517578125,
+        6.9510087966918945,
+        18.337997436523438,
+        18.406299591064453
+      ],
+      "erased_nll": [
+        21.298412322998047,
+        19.983985900878906,
+        21.60511016845703,
+        21.33872413635254
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.299296379089355,
+      "evidence_logprob_gain": 13.032977104187012
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.99299430847168,
+        23.14263916015625,
+        6.017215251922607,
+        18.910320281982422
+      ],
+      "erased_nll": [
+        21.298412322998047,
+        19.983985900878906,
+        21.60511016845703,
+        21.33872413635254
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.975779056549072,
+      "evidence_logprob_gain": 15.587894916534424
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.94677734375,
+        22.760631561279297,
+        18.76413917541504,
+        5.574031829833984
+      ],
+      "erased_nll": [
+        21.298412322998047,
+        19.983985900878906,
+        21.60511016845703,
+        21.33872413635254
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.372745513916016,
+      "evidence_logprob_gain": 15.764692306518555
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        5.8114495277404785,
+        20.370479583740234,
+        20.246723175048828,
+        20.29246711730957
+      ],
+      "erased_nll": [
+        21.22159767150879,
+        19.486106872558594,
+        22.100255966186523,
+        22.09503173828125
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 14.43527364730835,
+      "evidence_logprob_gain": 15.41014814376831
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.262737274169922,
+        6.073169708251953,
+        19.27541732788086,
+        19.139957427978516
+      ],
+      "erased_nll": [
+        21.22159767150879,
+        19.486106872558594,
+        22.100255966186523,
+        22.09503173828125
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.189567565917969,
+      "evidence_logprob_gain": 13.41293716430664
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.929885864257812,
+        22.03265380859375,
+        6.326530456542969,
+        19.122549057006836
+      ],
+      "erased_nll": [
+        21.22159767150879,
+        19.486106872558594,
+        22.100255966186523,
+        22.09503173828125
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.603355407714844,
+      "evidence_logprob_gain": 15.773725509643555
+    },
+    {
+      "method": "fixed",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.646114349365234,
+        21.93445587158203,
+        19.491992950439453,
+        5.9959540367126465
+      ],
+      "erased_nll": [
+        21.22159767150879,
+        19.486106872558594,
+        22.100255966186523,
+        22.09503173828125
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.650160312652588,
+      "evidence_logprob_gain": 16.099077701568604
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.009740829467773,
+        18.233898162841797,
+        17.29718780517578,
+        20.36248779296875
+      ],
+      "erased_nll": [
+        18.08004379272461,
+        17.45928955078125,
+        18.842620849609375,
+        20.807886123657227
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.287446975708008,
+      "evidence_logprob_gain": 10.070302963256836
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        20.84235191345215,
+        2.68757700920105,
+        17.492725372314453,
+        21.127235412597656
+      ],
+      "erased_nll": [
+        18.08004379272461,
+        17.45928955078125,
+        18.842620849609375,
+        20.807886123657227
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 14.805148363113403,
+      "evidence_logprob_gain": 14.7717125415802
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.980937957763672,
+        15.361742973327637,
+        4.109453201293945,
+        17.85162353515625
+      ],
+      "erased_nll": [
+        18.08004379272461,
+        17.45928955078125,
+        18.842620849609375,
+        20.807886123657227
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.252289772033691,
+      "evidence_logprob_gain": 14.73316764831543
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.672096252441406,
+        15.423982620239258,
+        15.722627639770508,
+        4.225207328796387
+      ],
+      "erased_nll": [
+        18.08004379272461,
+        17.45928955078125,
+        18.842620849609375,
+        20.807886123657227
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.198775291442871,
+      "evidence_logprob_gain": 16.58267879486084
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.188326835632324,
+        17.79046630859375,
+        16.97720718383789,
+        19.2882137298584
+      ],
+      "erased_nll": [
+        18.273265838623047,
+        17.153926849365234,
+        18.635391235351562,
+        20.264171600341797
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.788880348205566,
+      "evidence_logprob_gain": 10.084939002990723
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        20.889116287231445,
+        3.2756638526916504,
+        17.23569107055664,
+        19.951522827148438
+      ],
+      "erased_nll": [
+        18.273265838623047,
+        17.153926849365234,
+        18.635391235351562,
+        20.264171600341797
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 13.96002721786499,
+      "evidence_logprob_gain": 13.878262996673584
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        19.319440841674805,
+        15.173036575317383,
+        4.288473129272461,
+        16.94789695739746
+      ],
+      "erased_nll": [
+        18.273265838623047,
+        17.153926849365234,
+        18.635391235351562,
+        20.264171600341797
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.884563446044922,
+      "evidence_logprob_gain": 14.346918106079102
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.36032485961914,
+        15.704390525817871,
+        16.257022857666016,
+        3.9962198734283447
+      ],
+      "erased_nll": [
+        18.273265838623047,
+        17.153926849365234,
+        18.635391235351562,
+        20.264171600341797
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.708170652389526,
+      "evidence_logprob_gain": 16.267951726913452
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        9.566305160522461,
+        17.628034591674805,
+        17.640975952148438,
+        19.64665985107422
+      ],
+      "erased_nll": [
+        19.86757469177246,
+        18.614580154418945,
+        18.401302337646484,
+        19.587629318237305
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.061729431152344,
+      "evidence_logprob_gain": 10.30126953125
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        21.202171325683594,
+        3.6298818588256836,
+        18.01009750366211,
+        20.613906860351562
+      ],
+      "erased_nll": [
+        19.86757469177246,
+        18.614580154418945,
+        18.401302337646484,
+        19.587629318237305
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 14.380215644836426,
+      "evidence_logprob_gain": 14.984698295593262
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.565868377685547,
+        16.193252563476562,
+        6.242003440856934,
+        18.237274169921875
+      ],
+      "erased_nll": [
+        19.86757469177246,
+        18.614580154418945,
+        18.401302337646484,
+        19.587629318237305
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.951249122619629,
+      "evidence_logprob_gain": 12.15929889678955
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        19.849441528320312,
+        16.306774139404297,
+        18.19689178466797,
+        5.527935981750488
+      ],
+      "erased_nll": [
+        19.86757469177246,
+        18.614580154418945,
+        18.401302337646484,
+        19.587629318237305
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.778838157653809,
+      "evidence_logprob_gain": 14.059693336486816
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        9.367238998413086,
+        17.649656295776367,
+        17.936725616455078,
+        20.11103057861328
+      ],
+      "erased_nll": [
+        19.841140747070312,
+        17.65407943725586,
+        18.929475784301758,
+        20.236051559448242
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.282417297363281,
+      "evidence_logprob_gain": 10.473901748657227
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.965343475341797,
+        3.6371638774871826,
+        17.905593872070312,
+        20.664398193359375
+      ],
+      "erased_nll": [
+        19.841140747070312,
+        17.65407943725586,
+        18.929475784301758,
+        20.236051559448242
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 14.26842999458313,
+      "evidence_logprob_gain": 14.016915559768677
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.80483627319336,
+        16.57083511352539,
+        6.432373046875,
+        19.095306396484375
+      ],
+      "erased_nll": [
+        19.841140747070312,
+        17.65407943725586,
+        18.929475784301758,
+        20.236051559448242
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.13846206665039,
+      "evidence_logprob_gain": 12.497102737426758
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.1961727142334,
+        16.94757843017578,
+        18.625415802001953,
+        5.9581618309021
+      ],
+      "erased_nll": [
+        19.841140747070312,
+        17.65407943725586,
+        18.929475784301758,
+        20.236051559448242
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.989416599273682,
+      "evidence_logprob_gain": 14.277889728546143
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        10.586235046386719,
+        17.8240966796875,
+        20.082130432128906,
+        16.572246551513672
+      ],
+      "erased_nll": [
+        16.889686584472656,
+        21.733415603637695,
+        23.62782859802246,
+        18.827890396118164
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 5.986011505126953,
+      "evidence_logprob_gain": 6.3034515380859375
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.490474700927734,
+        6.231237411499023,
+        18.80826187133789,
+        15.384927749633789
+      ],
+      "erased_nll": [
+        16.889686584472656,
+        21.733415603637695,
+        23.62782859802246,
+        18.827890396118164
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.153690338134766,
+      "evidence_logprob_gain": 15.502178192138672
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.71263885498047,
+        18.494091033935547,
+        6.303741931915283,
+        16.8125057220459
+      ],
+      "erased_nll": [
+        16.889686584472656,
+        21.733415603637695,
+        23.62782859802246,
+        18.827890396118164
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.408896923065186,
+      "evidence_logprob_gain": 17.324086666107178
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.493610382080078,
+        18.310346603393555,
+        19.78624725341797,
+        6.188046455383301
+      ],
+      "erased_nll": [
+        16.889686584472656,
+        21.733415603637695,
+        23.62782859802246,
+        18.827890396118164
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.305563926696777,
+      "evidence_logprob_gain": 12.639843940734863
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        10.529234886169434,
+        18.076021194458008,
+        19.918319702148438,
+        16.251285552978516
+      ],
+      "erased_nll": [
+        16.162466049194336,
+        21.631935119628906,
+        22.79465675354004,
+        18.451072692871094
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 5.722050666809082,
+      "evidence_logprob_gain": 5.633231163024902
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.159244537353516,
+        6.329506874084473,
+        18.845094680786133,
+        14.997642517089844
+      ],
+      "erased_nll": [
+        16.162466049194336,
+        21.631935119628906,
+        22.79465675354004,
+        18.451072692871094
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.668135643005371,
+      "evidence_logprob_gain": 15.302428245544434
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.279197692871094,
+        18.543764114379883,
+        5.4430317878723145,
+        15.885984420776367
+      ],
+      "erased_nll": [
+        16.162466049194336,
+        21.631935119628906,
+        22.79465675354004,
+        18.451072692871094
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.442952632904053,
+      "evidence_logprob_gain": 17.351624965667725
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        15.914027214050293,
+        18.166053771972656,
+        19.13806915283203,
+        5.154764175415039
+      ],
+      "erased_nll": [
+        16.162466049194336,
+        21.631935119628906,
+        22.79465675354004,
+        18.451072692871094
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.759263038635254,
+      "evidence_logprob_gain": 13.296308517456055
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        10.795225143432617,
+        18.507638931274414,
+        19.93076515197754,
+        17.099470138549805
+      ],
+      "erased_nll": [
+        16.671382904052734,
+        21.72743797302246,
+        23.33355712890625,
+        19.63262176513672
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 6.3042449951171875,
+      "evidence_logprob_gain": 5.876157760620117
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.384063720703125,
+        6.598581790924072,
+        18.532270431518555,
+        15.60324478149414
+      ],
+      "erased_nll": [
+        16.671382904052734,
+        21.72743797302246,
+        23.33355712890625,
+        19.63262176513672
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.004662990570068,
+      "evidence_logprob_gain": 15.128856182098389
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.449047088623047,
+        18.078357696533203,
+        5.9608235359191895,
+        16.126026153564453
+      ],
+      "erased_nll": [
+        16.671382904052734,
+        21.72743797302246,
+        23.33355712890625,
+        19.63262176513672
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.165202617645264,
+      "evidence_logprob_gain": 17.37273359298706
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.279937744140625,
+        18.3839111328125,
+        19.325929641723633,
+        5.827949523925781
+      ],
+      "erased_nll": [
+        16.671382904052734,
+        21.72743797302246,
+        23.33355712890625,
+        19.63262176513672
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.451988220214844,
+      "evidence_logprob_gain": 13.804672241210938
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        10.481436729431152,
+        18.47252655029297,
+        20.797622680664062,
+        17.13457679748535
+      ],
+      "erased_nll": [
+        16.632665634155273,
+        21.38520050048828,
+        23.144428253173828,
+        19.86765480041504
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 6.653140068054199,
+      "evidence_logprob_gain": 6.151228904724121
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        15.696905136108398,
+        6.39024019241333,
+        18.937686920166016,
+        15.341814994812012
+      ],
+      "erased_nll": [
+        16.632665634155273,
+        21.38520050048828,
+        23.144428253173828,
+        19.86765480041504
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.951574802398682,
+      "evidence_logprob_gain": 14.994960308074951
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.065040588378906,
+        18.93785858154297,
+        6.555952548980713,
+        16.839080810546875
+      ],
+      "erased_nll": [
+        16.632665634155273,
+        21.38520050048828,
+        23.144428253173828,
+        19.86765480041504
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.509088039398193,
+      "evidence_logprob_gain": 16.588475704193115
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        15.723003387451172,
+        18.887182235717773,
+        20.023788452148438,
+        6.285645961761475
+      ],
+      "erased_nll": [
+        16.632665634155273,
+        21.38520050048828,
+        23.144428253173828,
+        19.86765480041504
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.437357425689697,
+      "evidence_logprob_gain": 13.582008838653564
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        5.220162868499756,
+        18.293319702148438,
+        18.822975158691406,
+        17.215822219848633
+      ],
+      "erased_nll": [
+        17.03018569946289,
+        16.77951431274414,
+        19.93838119506836,
+        18.162864685058594
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.995659351348877,
+      "evidence_logprob_gain": 11.810022830963135
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        19.54599380493164,
+        7.551275253295898,
+        16.68735122680664,
+        17.614486694335938
+      ],
+      "erased_nll": [
+        17.03018569946289,
+        16.77951431274414,
+        19.93838119506836,
+        18.162864685058594
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.136075973510742,
+      "evidence_logprob_gain": 9.228239059448242
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.33634376525879,
+        18.077516555786133,
+        5.319222927093506,
+        17.612071990966797
+      ],
+      "erased_nll": [
+        17.03018569946289,
+        16.77951431274414,
+        19.93838119506836,
+        18.162864685058594
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.292849063873291,
+      "evidence_logprob_gain": 14.619158267974854
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.61878204345703,
+        18.104503631591797,
+        17.387331008911133,
+        5.064838409423828
+      ],
+      "erased_nll": [
+        17.03018569946289,
+        16.77951431274414,
+        19.93838119506836,
+        18.162864685058594
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.322492599487305,
+      "evidence_logprob_gain": 13.098026275634766
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        5.19153356552124,
+        18.423667907714844,
+        18.59018898010254,
+        17.050500869750977
+      ],
+      "erased_nll": [
+        18.258670806884766,
+        17.822296142578125,
+        21.85500717163086,
+        19.819808959960938
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.858967304229736,
+      "evidence_logprob_gain": 13.067137241363525
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        20.81708526611328,
+        7.799417018890381,
+        17.26695442199707,
+        17.57666015625
+      ],
+      "erased_nll": [
+        18.258670806884766,
+        17.822296142578125,
+        21.85500717163086,
+        19.819808959960938
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.46753740310669,
+      "evidence_logprob_gain": 10.022879123687744
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        19.917274475097656,
+        17.77618408203125,
+        6.005138874053955,
+        17.640010833740234
+      ],
+      "erased_nll": [
+        18.258670806884766,
+        17.822296142578125,
+        21.85500717163086,
+        19.819808959960938
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.63487195968628,
+      "evidence_logprob_gain": 15.849868297576904
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        20.36610221862793,
+        17.832984924316406,
+        17.879638671875,
+        5.80686092376709
+      ],
+      "erased_nll": [
+        18.258670806884766,
+        17.822296142578125,
+        21.85500717163086,
+        19.819808959960938
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.026124000549316,
+      "evidence_logprob_gain": 14.012948036193848
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        4.944675445556641,
+        18.115550994873047,
+        18.621219635009766,
+        17.208179473876953
+      ],
+      "erased_nll": [
+        16.32777214050293,
+        17.311349868774414,
+        20.675827026367188,
+        18.762950897216797
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.263504028320312,
+      "evidence_logprob_gain": 11.383096694946289
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        19.53563690185547,
+        6.645118236541748,
+        16.8974666595459,
+        17.274734497070312
+      ],
+      "erased_nll": [
+        16.32777214050293,
+        17.311349868774414,
+        20.675827026367188,
+        18.762950897216797
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.25234842300415,
+      "evidence_logprob_gain": 10.666231632232666
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.765583038330078,
+        17.43769073486328,
+        5.230020999908447,
+        17.05580711364746
+      ],
+      "erased_nll": [
+        16.32777214050293,
+        17.311349868774414,
+        20.675827026367188,
+        18.762950897216797
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.825786113739014,
+      "evidence_logprob_gain": 15.44580602645874
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.96004867553711,
+        17.421939849853516,
+        17.0949649810791,
+        4.673821926116943
+      ],
+      "erased_nll": [
+        16.32777214050293,
+        17.311349868774414,
+        20.675827026367188,
+        18.762950897216797
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.421143054962158,
+      "evidence_logprob_gain": 14.089128971099854
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        5.263466835021973,
+        17.934619903564453,
+        19.072479248046875,
+        17.622276306152344
+      ],
+      "erased_nll": [
+        16.605419158935547,
+        16.92881202697754,
+        20.72106170654297,
+        19.76473617553711
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.358809471130371,
+      "evidence_logprob_gain": 11.341952323913574
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        19.715614318847656,
+        7.203769683837891,
+        17.725788116455078,
+        17.72747802734375
+      ],
+      "erased_nll": [
+        16.605419158935547,
+        16.92881202697754,
+        20.72106170654297,
+        19.76473617553711
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.522018432617188,
+      "evidence_logprob_gain": 9.725042343139648
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.804513931274414,
+        17.393482208251953,
+        5.482436656951904,
+        17.950437545776367
+      ],
+      "erased_nll": [
+        16.605419158935547,
+        16.92881202697754,
+        20.72106170654297,
+        19.76473617553711
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.911045551300049,
+      "evidence_logprob_gain": 15.238625049591064
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        18.907611846923828,
+        17.375606536865234,
+        17.781047821044922,
+        5.11343240737915
+      ],
+      "erased_nll": [
+        16.605419158935547,
+        16.92881202697754,
+        20.72106170654297,
+        19.76473617553711
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.262174129486084,
+      "evidence_logprob_gain": 14.651303768157959
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.106523513793945,
+        25.614118576049805,
+        18.338546752929688,
+        20.298786163330078
+      ],
+      "erased_nll": [
+        13.919890403747559,
+        22.737247467041016,
+        21.25080108642578,
+        21.146221160888672
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.232023239135742,
+      "evidence_logprob_gain": 5.813366889953613
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.458572387695312,
+        13.039194107055664,
+        18.648712158203125,
+        19.0364990234375
+      ],
+      "erased_nll": [
+        13.919890403747559,
+        22.737247467041016,
+        21.25080108642578,
+        21.146221160888672
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 3.4193782806396484,
+      "evidence_logprob_gain": 9.698053359985352
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.02338409423828,
+        23.96796417236328,
+        3.440171957015991,
+        19.647048950195312
+      ],
+      "erased_nll": [
+        13.919890403747559,
+        22.737247467041016,
+        21.25080108642578,
+        21.146221160888672
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.58321213722229,
+      "evidence_logprob_gain": 17.81062912940979
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        15.268227577209473,
+        23.801315307617188,
+        13.886007308959961,
+        3.379760503768921
+      ],
+      "erased_nll": [
+        13.919890403747559,
+        22.737247467041016,
+        21.25080108642578,
+        21.146221160888672
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.50624680519104,
+      "evidence_logprob_gain": 17.76646065711975
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.773858070373535,
+        24.746849060058594,
+        18.618247985839844,
+        20.3444766998291
+      ],
+      "erased_nll": [
+        15.659482955932617,
+        22.631385803222656,
+        22.252166748046875,
+        21.323135375976562
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.844389915466309,
+      "evidence_logprob_gain": 6.885624885559082
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        17.368846893310547,
+        12.489630699157715,
+        19.04598617553711,
+        19.413700103759766
+      ],
+      "erased_nll": [
+        15.659482955932617,
+        22.631385803222656,
+        22.252166748046875,
+        21.323135375976562
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 4.879216194152832,
+      "evidence_logprob_gain": 10.141755104064941
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.913036346435547,
+        23.412487030029297,
+        5.560375213623047,
+        20.77910804748535
+      ],
+      "erased_nll": [
+        15.659482955932617,
+        22.631385803222656,
+        22.252166748046875,
+        21.323135375976562
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.3526611328125,
+      "evidence_logprob_gain": 16.691791534423828
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.26898765563965,
+        23.239063262939453,
+        15.799813270568848,
+        5.684410572052002
+      ],
+      "erased_nll": [
+        15.659482955932617,
+        22.631385803222656,
+        22.252166748046875,
+        21.323135375976562
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.115402698516846,
+      "evidence_logprob_gain": 15.63872480392456
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        7.090534687042236,
+        23.453128814697266,
+        19.359973907470703,
+        20.683795928955078
+      ],
+      "erased_nll": [
+        11.577072143554688,
+        21.500869750976562,
+        20.560924530029297,
+        20.063922882080078
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.269439220428467,
+      "evidence_logprob_gain": 4.486537456512451
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        15.394840240478516,
+        11.21475601196289,
+        19.51191520690918,
+        20.088171005249023
+      ],
+      "erased_nll": [
+        11.577072143554688,
+        21.500869750976562,
+        20.560924530029297,
+        20.063922882080078
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 4.180084228515625,
+      "evidence_logprob_gain": 10.286113739013672
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        14.91061782836914,
+        21.795501708984375,
+        3.9074294567108154,
+        19.026918411254883
+      ],
+      "erased_nll": [
+        11.577072143554688,
+        21.500869750976562,
+        20.560924530029297,
+        20.063922882080078
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.003188371658325,
+      "evidence_logprob_gain": 16.65349507331848
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        13.854132652282715,
+        21.446006774902344,
+        14.378491401672363,
+        5.446786880493164
+      ],
+      "erased_nll": [
+        11.577072143554688,
+        21.500869750976562,
+        20.560924530029297,
+        20.063922882080078
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.40734577178955,
+      "evidence_logprob_gain": 14.617136001586914
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        9.754020690917969,
+        24.344253540039062,
+        19.47147560119629,
+        20.894622802734375
+      ],
+      "erased_nll": [
+        16.536598205566406,
+        22.473548889160156,
+        21.149513244628906,
+        20.43630599975586
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.71745491027832,
+      "evidence_logprob_gain": 6.7825775146484375
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.787673950195312,
+        12.02573013305664,
+        19.79769515991211,
+        20.591129302978516
+      ],
+      "erased_nll": [
+        16.536598205566406,
+        22.473548889160156,
+        21.149513244628906,
+        20.43630599975586
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 5.761943817138672,
+      "evidence_logprob_gain": 10.447818756103516
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.341266632080078,
+        23.215219497680664,
+        4.951071262359619,
+        19.96430206298828
+      ],
+      "erased_nll": [
+        16.536598205566406,
+        22.473548889160156,
+        21.149513244628906,
+        20.43630599975586
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.390195369720459,
+      "evidence_logprob_gain": 16.198441982269287
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.338241577148438,
+        22.937389373779297,
+        14.880681991577148,
+        5.405953407287598
+      ],
+      "erased_nll": [
+        16.536598205566406,
+        22.473548889160156,
+        21.149513244628906,
+        20.43630599975586
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.47472858428955,
+      "evidence_logprob_gain": 15.030352592468262
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.13540267944336,
+        19.386390686035156,
+        19.831024169921875,
+        17.49130630493164
+      ],
+      "erased_nll": [
+        15.28884506225586,
+        20.958412170410156,
+        20.784217834472656,
+        18.473346710205078
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.355903625488281,
+      "evidence_logprob_gain": 7.1534423828125
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        14.40621566772461,
+        8.995394706726074,
+        18.610933303833008,
+        17.16518783569336
+      ],
+      "erased_nll": [
+        15.28884506225586,
+        20.958412170410156,
+        20.784217834472656,
+        18.473346710205078
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 5.410820960998535,
+      "evidence_logprob_gain": 11.963017463684082
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        13.876239776611328,
+        19.184093475341797,
+        6.026992321014404,
+        15.88746452331543
+      ],
+      "erased_nll": [
+        15.28884506225586,
+        20.958412170410156,
+        20.784217834472656,
+        18.473346710205078
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.849247455596924,
+      "evidence_logprob_gain": 14.757225513458252
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        13.742219924926758,
+        19.018291473388672,
+        22.87340545654297,
+        4.8990960121154785
+      ],
+      "erased_nll": [
+        15.28884506225586,
+        20.958412170410156,
+        20.784217834472656,
+        18.473346710205078
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.84312391281128,
+      "evidence_logprob_gain": 13.5742506980896
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.258123397827148,
+        19.62845230102539,
+        20.643020629882812,
+        18.855236053466797
+      ],
+      "erased_nll": [
+        15.219463348388672,
+        20.258821487426758,
+        21.32451629638672,
+        19.268566131591797
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.597112655639648,
+      "evidence_logprob_gain": 6.961339950561523
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        15.73705005645752,
+        9.24736213684082,
+        20.18160057067871,
+        18.738147735595703
+      ],
+      "erased_nll": [
+        15.219463348388672,
+        20.258821487426758,
+        21.32451629638672,
+        19.268566131591797
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 6.489687919616699,
+      "evidence_logprob_gain": 11.011459350585938
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        14.609721183776855,
+        19.999116897583008,
+        6.733467102050781,
+        17.69697380065918
+      ],
+      "erased_nll": [
+        15.219463348388672,
+        20.258821487426758,
+        21.32451629638672,
+        19.268566131591797
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.876254081726074,
+      "evidence_logprob_gain": 14.591049194335938
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        14.422301292419434,
+        19.8289794921875,
+        23.782928466796875,
+        6.264228343963623
+      ],
+      "erased_nll": [
+        15.219463348388672,
+        20.258821487426758,
+        21.32451629638672,
+        19.268566131591797
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.15807294845581,
+      "evidence_logprob_gain": 13.004337787628174
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        9.951004981994629,
+        19.572999954223633,
+        21.384353637695312,
+        18.132911682128906
+      ],
+      "erased_nll": [
+        16.331680297851562,
+        19.981168746948242,
+        21.021442413330078,
+        19.328840255737305
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.181906700134277,
+      "evidence_logprob_gain": 6.380675315856934
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.559858322143555,
+        10.121822357177734,
+        20.760826110839844,
+        18.41189193725586
+      ],
+      "erased_nll": [
+        16.331680297851562,
+        19.981168746948242,
+        21.021442413330078,
+        19.328840255737305
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.43803596496582,
+      "evidence_logprob_gain": 9.859346389770508
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.511377334594727,
+        20.073055267333984,
+        7.583747863769531,
+        17.251840591430664
+      ],
+      "erased_nll": [
+        16.331680297851562,
+        19.981168746948242,
+        21.021442413330078,
+        19.328840255737305
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.927629470825195,
+      "evidence_logprob_gain": 13.437694549560547
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.4212646484375,
+        19.794076919555664,
+        24.041484832763672,
+        6.920889854431152
+      ],
+      "erased_nll": [
+        16.331680297851562,
+        19.981168746948242,
+        21.021442413330078,
+        19.328840255737305
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.500374794006348,
+      "evidence_logprob_gain": 12.407950401306152
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        8.73866081237793,
+        19.717756271362305,
+        20.6912841796875,
+        18.24846649169922
+      ],
+      "erased_nll": [
+        16.314998626708984,
+        21.43870735168457,
+        21.586669921875,
+        19.93843650817871
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.509805679321289,
+      "evidence_logprob_gain": 7.576337814331055
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.373340606689453,
+        10.14598274230957,
+        20.30160903930664,
+        18.58342742919922
+      ],
+      "erased_nll": [
+        16.314998626708984,
+        21.43870735168457,
+        21.586669921875,
+        19.93843650817871
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 6.227357864379883,
+      "evidence_logprob_gain": 11.292724609375
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        15.151052474975586,
+        19.97895050048828,
+        7.400630474090576,
+        16.824447631835938
+      ],
+      "erased_nll": [
+        16.314998626708984,
+        21.43870735168457,
+        21.586669921875,
+        19.93843650817871
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.75042200088501,
+      "evidence_logprob_gain": 14.186039447784424
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        14.96713638305664,
+        19.898046493530273,
+        22.624408721923828,
+        6.584964275360107
+      ],
+      "erased_nll": [
+        16.314998626708984,
+        21.43870735168457,
+        21.586669921875,
+        19.93843650817871
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.382172107696533,
+      "evidence_logprob_gain": 13.353472232818604
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        9.940483093261719,
+        18.324935913085938,
+        19.028247833251953,
+        18.482379913330078
+      ],
+      "erased_nll": [
+        19.60037612915039,
+        16.75281524658203,
+        21.44122314453125,
+        19.796798706054688
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.384452819824219,
+      "evidence_logprob_gain": 9.659893035888672
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        14.880764961242676,
+        5.119366645812988,
+        18.2471866607666,
+        18.568359375
+      ],
+      "erased_nll": [
+        19.60037612915039,
+        16.75281524658203,
+        21.44122314453125,
+        19.796798706054688
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.761398315429688,
+      "evidence_logprob_gain": 11.633448600769043
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.56864356994629,
+        18.4218692779541,
+        5.898477554321289,
+        13.579631805419922
+      ],
+      "erased_nll": [
+        19.60037612915039,
+        16.75281524658203,
+        21.44122314453125,
+        19.796798706054688
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.681154251098633,
+      "evidence_logprob_gain": 15.542745590209961
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        17.078920364379883,
+        19.583019256591797,
+        17.234634399414062,
+        4.596713542938232
+      ],
+      "erased_nll": [
+        19.60037612915039,
+        16.75281524658203,
+        21.44122314453125,
+        19.796798706054688
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 12.48220682144165,
+      "evidence_logprob_gain": 15.200085163116455
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        10.104169845581055,
+        18.410037994384766,
+        18.52179718017578,
+        17.7376651763916
+      ],
+      "erased_nll": [
+        19.078285217285156,
+        17.047183990478516,
+        21.084312438964844,
+        19.024871826171875
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.633495330810547,
+      "evidence_logprob_gain": 8.974115371704102
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        15.32363510131836,
+        5.514341831207275,
+        17.815631866455078,
+        17.943119049072266
+      ],
+      "erased_nll": [
+        19.078285217285156,
+        17.047183990478516,
+        21.084312438964844,
+        19.024871826171875
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.809293270111084,
+      "evidence_logprob_gain": 11.53284215927124
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.282588958740234,
+        18.253292083740234,
+        6.32000732421875,
+        13.243867874145508
+      ],
+      "erased_nll": [
+        19.078285217285156,
+        17.047183990478516,
+        21.084312438964844,
+        19.024871826171875
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 6.923860549926758,
+      "evidence_logprob_gain": 14.764305114746094
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        16.564579010009766,
+        19.31583023071289,
+        16.96258544921875,
+        4.655030727386475
+      ],
+      "erased_nll": [
+        19.078285217285156,
+        17.047183990478516,
+        21.084312438964844,
+        19.024871826171875
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.909548282623291,
+      "evidence_logprob_gain": 14.3698410987854
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        10.301514625549316,
+        18.774391174316406,
+        18.14195442199707,
+        18.20096206665039
+      ],
+      "erased_nll": [
+        20.469768524169922,
+        18.03307342529297,
+        22.022232055664062,
+        20.19277572631836
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.840439796447754,
+      "evidence_logprob_gain": 10.168253898620605
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        15.97061538696289,
+        6.036397457122803,
+        17.907970428466797,
+        18.768596649169922
+      ],
+      "erased_nll": [
+        20.469768524169922,
+        18.03307342529297,
+        22.022232055664062,
+        20.19277572631836
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.934217929840088,
+      "evidence_logprob_gain": 11.996675968170166
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.512752532958984,
+        19.686214447021484,
+        6.1231369972229,
+        14.203508377075195
+      ],
+      "erased_nll": [
+        20.469768524169922,
+        18.03307342529297,
+        22.022232055664062,
+        20.19277572631836
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.080371379852295,
+      "evidence_logprob_gain": 15.899095058441162
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.637229919433594,
+        20.32513427734375,
+        16.596515655517578,
+        4.7480244636535645
+      ],
+      "erased_nll": [
+        20.469768524169922,
+        18.03307342529297,
+        22.022232055664062,
+        20.19277572631836
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.848491191864014,
+      "evidence_logprob_gain": 15.444751262664795
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        10.453319549560547,
+        18.98995590209961,
+        19.62738609313965,
+        18.965734481811523
+      ],
+      "erased_nll": [
+        19.603004455566406,
+        17.891357421875,
+        22.57956314086914,
+        20.627357482910156
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.512414932250977,
+      "evidence_logprob_gain": 9.14968490600586
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        15.482671737670898,
+        6.015958309173584,
+        19.05769920349121,
+        19.221538543701172
+      ],
+      "erased_nll": [
+        19.603004455566406,
+        17.891357421875,
+        22.57956314086914,
+        20.627357482910156
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.466713428497314,
+      "evidence_logprob_gain": 11.875399112701416
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.021175384521484,
+        19.16202735900879,
+        6.564347267150879,
+        14.740579605102539
+      ],
+      "erased_nll": [
+        19.603004455566406,
+        17.891357421875,
+        22.57956314086914,
+        20.627357482910156
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.17623233795166,
+      "evidence_logprob_gain": 16.01521587371826
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        17.08040428161621,
+        19.730648040771484,
+        18.44638442993164,
+        5.441749095916748
+      ],
+      "erased_nll": [
+        19.603004455566406,
+        17.891357421875,
+        22.57956314086914,
+        20.627357482910156
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.638655185699463,
+      "evidence_logprob_gain": 15.185608386993408
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        7.535916328430176,
+        19.868797302246094,
+        16.558300018310547,
+        18.103687286376953
+      ],
+      "erased_nll": [
+        20.168363571166992,
+        18.828161239624023,
+        19.489383697509766,
+        21.86920928955078
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.022383689880371,
+      "evidence_logprob_gain": 12.632447242736816
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.91602325439453,
+        8.756237030029297,
+        17.57373046875,
+        19.380905151367188
+      ],
+      "erased_nll": [
+        20.168363571166992,
+        18.828161239624023,
+        19.489383697509766,
+        21.86920928955078
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.817493438720703,
+      "evidence_logprob_gain": 10.071924209594727
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        19.085119247436523,
+        18.666410446166992,
+        6.253119468688965,
+        16.613147735595703
+      ],
+      "erased_nll": [
+        20.168363571166992,
+        18.828161239624023,
+        19.489383697509766,
+        21.86920928955078
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.360028266906738,
+      "evidence_logprob_gain": 13.2362642288208
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.471317291259766,
+        19.09535026550293,
+        14.203083038330078,
+        5.810691833496094
+      ],
+      "erased_nll": [
+        20.168363571166992,
+        18.828161239624023,
+        19.489383697509766,
+        21.86920928955078
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.392391204833984,
+      "evidence_logprob_gain": 16.058517456054688
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        8.496882438659668,
+        20.01775360107422,
+        17.732669830322266,
+        19.486312866210938
+      ],
+      "erased_nll": [
+        19.560855865478516,
+        19.76217269897461,
+        20.19989013671875,
+        22.404586791992188
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.235787391662598,
+      "evidence_logprob_gain": 11.063973426818848
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        18.834178924560547,
+        9.515974998474121,
+        18.11846923828125,
+        19.762039184570312
+      ],
+      "erased_nll": [
+        19.560855865478516,
+        19.76217269897461,
+        20.19989013671875,
+        22.404586791992188
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.602494239807129,
+      "evidence_logprob_gain": 10.246197700500488
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        20.350238800048828,
+        19.38780975341797,
+        9.009111404418945,
+        19.125911712646484
+      ],
+      "erased_nll": [
+        19.560855865478516,
+        19.76217269897461,
+        20.19989013671875,
+        22.404586791992188
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.116800308227539,
+      "evidence_logprob_gain": 11.190778732299805
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        19.347915649414062,
+        19.40975570678711,
+        16.567081451416016,
+        8.604621887207031
+      ],
+      "erased_nll": [
+        19.560855865478516,
+        19.76217269897461,
+        20.19989013671875,
+        22.404586791992188
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.962459564208984,
+      "evidence_logprob_gain": 13.799964904785156
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        7.78325080871582,
+        20.734111785888672,
+        17.623735427856445,
+        19.166458129882812
+      ],
+      "erased_nll": [
+        20.814987182617188,
+        20.069963455200195,
+        20.07068634033203,
+        22.919912338256836
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.840484619140625,
+      "evidence_logprob_gain": 13.031736373901367
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        19.23748779296875,
+        10.160476684570312,
+        18.100961685180664,
+        19.34413719177246
+      ],
+      "erased_nll": [
+        20.814987182617188,
+        20.069963455200195,
+        20.07068634033203,
+        22.919912338256836
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.940485000610352,
+      "evidence_logprob_gain": 9.909486770629883
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.641441345214844,
+        20.276691436767578,
+        7.11903190612793,
+        16.917512893676758
+      ],
+      "erased_nll": [
+        20.814987182617188,
+        20.069963455200195,
+        20.07068634033203,
+        22.919912338256836
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.798480987548828,
+      "evidence_logprob_gain": 12.951654434204102
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        19.532855987548828,
+        20.112213134765625,
+        14.928577423095703,
+        6.832367897033691
+      ],
+      "erased_nll": [
+        20.814987182617188,
+        20.069963455200195,
+        20.07068634033203,
+        22.919912338256836
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.096209526062012,
+      "evidence_logprob_gain": 16.087544441223145
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        7.89853572845459,
+        20.361371994018555,
+        17.740386962890625,
+        19.873340606689453
+      ],
+      "erased_nll": [
+        20.71214485168457,
+        19.807018280029297,
+        21.090839385986328,
+        23.80510902404785
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.841851234436035,
+      "evidence_logprob_gain": 12.81360912322998
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        19.323467254638672,
+        9.473997116088867,
+        18.210872650146484,
+        19.840709686279297
+      ],
+      "erased_nll": [
+        20.71214485168457,
+        19.807018280029297,
+        21.090839385986328,
+        23.80510902404785
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.736875534057617,
+      "evidence_logprob_gain": 10.33302116394043
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.669803619384766,
+        19.523923873901367,
+        7.646492958068848,
+        18.177230834960938
+      ],
+      "erased_nll": [
+        20.71214485168457,
+        19.807018280029297,
+        21.090839385986328,
+        23.80510902404785
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.53073787689209,
+      "evidence_logprob_gain": 13.44434642791748
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        20.07068634033203,
+        19.709630966186523,
+        15.410629272460938,
+        7.192501544952393
+      ],
+      "erased_nll": [
+        20.71214485168457,
+        19.807018280029297,
+        21.090839385986328,
+        23.80510902404785
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.218127727508545,
+      "evidence_logprob_gain": 16.61260747909546
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        5.451076030731201,
+        16.820728302001953,
+        20.55158233642578,
+        20.305538177490234
+      ],
+      "erased_nll": [
+        12.999642372131348,
+        17.859086990356445,
+        22.64545440673828,
+        21.186077117919922
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 11.369652271270752,
+      "evidence_logprob_gain": 7.5485663414001465
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        14.408286094665527,
+        5.639619827270508,
+        20.51080322265625,
+        19.679096221923828
+      ],
+      "erased_nll": [
+        12.999642372131348,
+        17.859086990356445,
+        22.64545440673828,
+        21.186077117919922
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.76866626739502,
+      "evidence_logprob_gain": 12.219467163085938
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        10.594926834106445,
+        16.522754669189453,
+        5.736073017120361,
+        17.858720779418945
+      ],
+      "erased_nll": [
+        12.999642372131348,
+        17.859086990356445,
+        22.64545440673828,
+        21.186077117919922
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 4.858853816986084,
+      "evidence_logprob_gain": 16.90938138961792
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Lily",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        12.430534362792969,
+        16.730716705322266,
+        22.90695571899414,
+        5.37916898727417
+      ],
+      "erased_nll": [
+        12.999642372131348,
+        17.859086990356445,
+        22.64545440673828,
+        21.186077117919922
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.051365375518799,
+      "evidence_logprob_gain": 15.806908130645752
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        6.122254848480225,
+        16.47573471069336,
+        18.849021911621094,
+        19.981380462646484
+      ],
+      "erased_nll": [
+        13.326903343200684,
+        17.269020080566406,
+        21.973526000976562,
+        20.631778717041016
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.353479862213135,
+      "evidence_logprob_gain": 7.204648494720459
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        15.039530754089355,
+        4.94533109664917,
+        19.312755584716797,
+        19.408496856689453
+      ],
+      "erased_nll": [
+        13.326903343200684,
+        17.269020080566406,
+        21.973526000976562,
+        20.631778717041016
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.094199657440186,
+      "evidence_logprob_gain": 12.323688983917236
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        11.665109634399414,
+        15.946954727172852,
+        5.19249963760376,
+        17.79885482788086
+      ],
+      "erased_nll": [
+        13.326903343200684,
+        17.269020080566406,
+        21.973526000976562,
+        20.631778717041016
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 6.472609996795654,
+      "evidence_logprob_gain": 16.781026363372803
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Tom",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 40,
+      "distance_from_last_answer_token": 19,
+      "answer_nll": [
+        13.461541175842285,
+        16.04344940185547,
+        21.356792449951172,
+        4.726577281951904
+      ],
+      "erased_nll": [
+        13.326903343200684,
+        17.269020080566406,
+        21.973526000976562,
+        20.631778717041016
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.73496389389038,
+      "evidence_logprob_gain": 15.905201435089111
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Max",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        7.36338996887207,
+        17.494762420654297,
+        20.193416595458984,
+        20.84964370727539
+      ],
+      "erased_nll": [
+        13.480059623718262,
+        17.97052574157715,
+        23.0965633392334,
+        22.027523040771484
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.131372451782227,
+      "evidence_logprob_gain": 6.116669654846191
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Max",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        16.842342376708984,
+        5.979018688201904,
+        20.478675842285156,
+        20.49895668029785
+      ],
+      "erased_nll": [
+        13.480059623718262,
+        17.97052574157715,
+        23.0965633392334,
+        22.027523040771484
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 10.86332368850708,
+      "evidence_logprob_gain": 11.991507053375244
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Max",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        13.451133728027344,
+        17.192827224731445,
+        5.750582695007324,
+        18.65538215637207
+      ],
+      "erased_nll": [
+        13.480059623718262,
+        17.97052574157715,
+        23.0965633392334,
+        22.027523040771484
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.7005510330200195,
+      "evidence_logprob_gain": 17.345980644226074
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Max",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        14.694784164428711,
+        17.340072631835938,
+        21.460922241210938,
+        5.261833667755127
+      ],
+      "erased_nll": [
+        13.480059623718262,
+        17.97052574157715,
+        23.0965633392334,
+        22.027523040771484
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.432950496673584,
+      "evidence_logprob_gain": 16.765689373016357
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 0,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        7.222157001495361,
+        17.169986724853516,
+        20.018688201904297,
+        21.34227752685547
+      ],
+      "erased_nll": [
+        12.76276683807373,
+        18.08837890625,
+        23.819459915161133,
+        22.77895736694336
+      ],
+      "prediction": 0,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 9.947829723358154,
+      "evidence_logprob_gain": 5.540609836578369
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 1,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        14.828343391418457,
+        6.556416034698486,
+        20.675323486328125,
+        20.83013343811035
+      ],
+      "erased_nll": [
+        12.76276683807373,
+        18.08837890625,
+        23.819459915161133,
+        22.77895736694336
+      ],
+      "prediction": 1,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 8.27192735671997,
+      "evidence_logprob_gain": 11.531962871551514
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 2,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        12.283001899719238,
+        17.149932861328125,
+        6.665621280670166,
+        19.664453506469727
+      ],
+      "erased_nll": [
+        12.76276683807373,
+        18.08837890625,
+        23.819459915161133,
+        22.77895736694336
+      ],
+      "prediction": 2,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 5.617380619049072,
+      "evidence_logprob_gain": 17.153838634490967
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "name": "Jane",
+      "gold": 3,
+      "filler": -1,
+      "gap": 0,
+      "context_tokens": 42,
+      "distance_from_last_answer_token": 20,
+      "answer_nll": [
+        13.498329162597656,
+        17.58740997314453,
+        22.614238739013672,
+        6.132540225982666
+      ],
+      "erased_nll": [
+        12.76276683807373,
+        18.08837890625,
+        23.819459915161133,
+        22.77895736694336
+      ],
+      "prediction": 3,
+      "correct": true,
+      "tied_best": 1,
+      "logprob_margin": 7.36578893661499,
+      "evidence_logprob_gain": 16.646417140960693
+    }
+  ],
+  "gates": [
+    {
+      "method": "fixed",
+      "seed": 43,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "4a74b29ce1426a0581c17489d8f4ce1edebedb9d8e21f6623146e8dbab7d3137"
+    },
+    {
+      "method": "lerope_style",
+      "seed": 43,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "7c73290951dd9d1e2556e618c4a425dffeb60ddbc4e3667c2dc0c9d7331e48ea"
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 43,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "3c82c9d3d2ad5337d7e7c67eab7710e2624612dc9c5a5548124c305627624962"
+    },
+    {
+      "method": "fixed",
+      "seed": 44,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "2e3d6aff1219ab21d5d82bcf48ba1a6ac23f81d924a8be70e3afb2538685a510"
+    },
+    {
+      "method": "lerope_style",
+      "seed": 44,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "db4e1a99bfb139ce1e3553048891e1580ef23a957257f5b25d3750d8de7db84d"
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 44,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "dd4dc4b8d099a06669c205cf8f7c5ef6311dd1cd04edfb32371544991d842efd"
+    },
+    {
+      "method": "fixed",
+      "seed": 45,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "919d1cd22e0dc9f7df443f63f03e90eee5fd40e8c3dd2b78795b5e394f287901"
+    },
+    {
+      "method": "lerope_style",
+      "seed": 45,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "0b089efff3ce7ca943187952fc4994a0675d789b0e4f57cdc5e062fb5f468e23"
+    },
+    {
+      "method": "original_random_layer_direct",
+      "seed": 45,
+      "correct": 16,
+      "total": 16,
+      "passed": true,
+      "checkpoint_sha256": "afc9b004205a6d95799cb22e761deac0406359c98790845518cfe8bbc1ebb67e"
+    }
+  ],
+  "all_passed": true,
+  "elapsed_seconds": 3.171955416997662
+}

@@ -1,0 +1,2 @@
+condition,status,device,steps,parameters,final_train_minibatch_main,final_train_minibatch_total,final_train_minibatch_mtp,final_val,best_recorded_val,best_step,val_perplexity,elapsed_seconds,cpu_verified_val
+rope_random_learnable_seed43,completed,mps,30000,14557568,1.257575273513794,1.257575273513794,0.0,1.5379902303218842,1.5330676972866057,29500,4.65522493313903,2572.8670773750055,1.537990188598633

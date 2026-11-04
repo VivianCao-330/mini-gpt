@@ -19,3 +19,7 @@ checkpoints/
 results/verification*/
 results/benchmark/
 work/
+
+# Local research data links and editor backup copies
+research/rope_study/data
+*.bak

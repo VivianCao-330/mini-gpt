@@ -1,0 +1,58 @@
+{
+  "config": {
+    "vocab_size": 513,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "use_rope": true,
+    "ffn_bias": false,
+    "mtp_block_num": 0,
+    "use_checkpoint": false,
+    "num_selectable_experts": 4,
+    "num_shared_experts": 1,
+    "top_k": 2,
+    "activation": "relu",
+    "use_moe": true,
+    "d_ff": 288,
+    "moe_aux_weight": 0.01
+  },
+  "condition": "moe_aux01_relu",
+  "seed": 43,
+  "stage": "train",
+  "steps": 12000,
+  "tokens_per_step": 1024,
+  "parameters": 1001344,
+  "common_initial_sha256": "e59d1c720f33b22180e7db48086f0026aa4244cc35e5d2a4a87c11486d88e363",
+  "budget": {
+    "ffn_parameters_per_layer": 368640,
+    "active_ffn_parameters_per_token_layer": 221184,
+    "router_parameters_per_layer": 512,
+    "approximate_ffn_forward_flops_per_token_layer": 443392
+  },
+  "initial_dev_loss": 6.443246752023697,
+  "status": "completed",
+  "source_sha256": {
+    "model.py": "8fa79027c35dfb53732fc2cb063be60658a187b979eeb3b52809f4c772bf692b",
+    "moe_study.py": "50cc6bba8ab661c9aa802be4f9edb8e300a81375f2e165bc5319bd67182067bc",
+    "experiments.py": "26dcea84fde0bd6322eecc3cb6548c4c03dd86f90f34405c7f1c296d9ebbc340",
+    "activation_experiments.py": "80f25f570186df038c1fd2922d98d7861ff107416e1269a1d1372b53cbfc7bf0"
+  },
+  "data_sha256": {
+    "train": "0ab1d9b1d480a18cdb8b93e872304f4bc6b69a28bd855838aa1992af8dbdf248",
+    "validation": "92455b847cb391266d42252646fc17efcc4e725e832ff8d1135d3ed6a89fb013"
+  },
+  "environment": {
+    "torch": "2.14.1",
+    "python": "3.13.15",
+    "device": "cpu",
+    "threads": 4,
+    "determinism": "strict"
+  },
+  "final_dev_loss": 1.857231244444847,
+  "final_train_probe_loss": 1.8878113925457,
+  "report_loss": 2.013274355668288,
+  "train_seconds": 707.3153771123325,
+  "tokens_per_second": 17372.731312822114,
+  "peak_process_rss_mib": 369.828125,
+  "checkpoint_sha256": "d31502ae34667028b1d58df13a4f80afcbce456bdc1c5b4e139f8bf8fe5ae129"
+}

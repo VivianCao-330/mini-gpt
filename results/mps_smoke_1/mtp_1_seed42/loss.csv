@@ -1,0 +1,1 @@
+step,train_total_loss,train_main_loss,train_mtp_loss,train_mtp_depth_losses,val_main_loss,elapsed_seconds

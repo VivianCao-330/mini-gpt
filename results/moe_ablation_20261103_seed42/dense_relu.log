@@ -1,0 +1,7 @@
+dense_relu 1 val 6.3032 aux 0.0
+dense_relu 50 val 5.6447 aux 0.0
+dense_relu 100 val 5.401 aux 0.0
+dense_relu 150 val 5.2859 aux 0.0
+dense_relu 200 val 5.1877 aux 0.0
+dense_relu 250 val 5.0415 aux 0.0
+dense_relu 300 val 4.8507 aux 0.0

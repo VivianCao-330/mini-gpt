@@ -1,0 +1,7 @@
+{
+  "observed_at": "2026-10-28T10:21:31.186816+08:00",
+  "codex_prevent_sleep_while_running": true,
+  "training_caffeinate_prevents_idle_sleep": true,
+  "screen_lock_and_lid_close_not_tested": true,
+  "scope": "Temporary idle-sleep assertion while training process is running; does not override lid-close or power-off."
+}
