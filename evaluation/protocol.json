@@ -1,0 +1,39 @@
+{
+  "version": "evaluation_upgrade_v1",
+  "purpose": "Expanded same-source development evaluation and fixed generation diagnostics; not an untouched external test",
+  "device": "cpu",
+  "threads": 4,
+  "context_length": 1024,
+  "legacy_seed": 123456,
+  "legacy_sequences": 128,
+  "evaluation": "Every available validation next-token target exactly once, including the short final window",
+  "duplicate_audit": {
+    "unit": "EOS-delimited token document",
+    "shingle_tokens": 13,
+    "minimum_shared_shingles": 32,
+    "containment_threshold": 0.5,
+    "high_overlap_threshold": 0.8,
+    "maximum_validation_document_frequency": 8,
+    "exclude_exact_matches": true,
+    "scope": "Complete 6B model-training pool; tokenizer-fitting exposure is a separate question and is not measured here",
+    "limits": "Lexical token overlap; semantic paraphrases without shared 13-token spans are not ruled out"
+  },
+  "generation": {
+    "max_new_tokens": 96,
+    "seed": 20261115,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "modes": ["greedy", "sample"],
+    "prompts": [
+      {"id": "explanation", "category": "science explanation", "text": "Plants need sunlight because"},
+      {"id": "history", "category": "expository prose", "text": "The invention of the printing press changed the way people shared knowledge. Before its invention,"},
+      {"id": "narrative", "category": "narrative coherence", "text": "Maya found a small notebook on the empty train. On the first page, someone had written"},
+      {"id": "rule", "category": "simple deduction", "text": "Every object in box A is red. The wooden cube is in box A. Therefore, the wooden cube is"},
+      {"id": "counterexample", "category": "invalid converse", "text": "All birds are animals. A cat is an animal. This does not imply that the cat is a bird, because"},
+      {"id": "philosophy", "category": "concept distinction", "text": "An argument can be logically valid even when one of its premises is false. The distinction between validity and truth is"},
+      {"id": "arithmetic", "category": "simple arithmetic", "text": "A shelf contains 7 books. Another 5 books are placed on the shelf. The total number of books is"},
+      {"id": "uncertainty", "category": "evidence and uncertainty", "text": "The available evidence supports two competing explanations. To decide between them, researchers would need to"}
+    ],
+    "interpretation": "Base-model continuations, not chat instruction following; publish every prompt and both decoding modes without selecting examples by quality"
+  }
+}

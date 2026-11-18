@@ -1,4 +1,0 @@
-{
-  "training_only_hours": 8.998322081433434,
-  "note": "Extrapolated from short mps pilot; excludes evaluation, checkpointing, startup, and thermal/load changes."
-}

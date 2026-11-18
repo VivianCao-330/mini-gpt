@@ -14,12 +14,10 @@ __pycache__/
 *.safetensors
 *.jsonl
 data/*
-!data/provenance.json
-checkpoints/
-results/verification*/
-results/benchmark/
-work/
-
-# Local research data links and editor backup copies
-research/rope_study/data
-*.bak
+!data/tinystories-legacy-provenance.json
+!data/tinystories-legacy-scaling-tokenizer.json
+# Local research artifacts and reading copies
+weights/
+reports/results/*.records.zip
+reports/results/catalog.json
+reports/*.pdf

@@ -1,1 +1,0 @@
-Retrospective launch record: python rope_random_ablation.py --output results/rope_random_mps_20261102/seed44 --seed 44 --steps 30000 --device mps

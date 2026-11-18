@@ -4,9 +4,10 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 
 import unittest
 import torch
-from model import GPT
-from generate import generate
-from experiments import BASE, MODEL_KEYS, VARIANTS, batch
+from models.gpt import GPT
+from inference.generate import generate
+from tests.fixtures import BASE, MODEL_KEYS, VARIANTS
+from engines.training import batch
 
 class Checks(unittest.TestCase):
     def test_variants(self):

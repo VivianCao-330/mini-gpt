@@ -1,1 +1,0 @@
-{"wall_seconds": 4444.902762792015, "excludes": "construction/corpus verification", "includes": "training, dev, log and all checkpoint writes during invocation"}

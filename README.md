@@ -1,141 +1,98 @@
-# mini-gpt
+# mini-GPT
 
-A small, from-scratch decoder-only Transformer trained on TinyStories, with a byte-level BPE tokenizer and reproducible controlled ablations. The original baseline architecture is 8 layers, width 384, 6 heads, FFN width 1536, RMSNorm, RoPE, ReLU, and an untied language-model head; **14,571,648 parameters**.
+项目包含从手写 BPE 到 decoder-only GPT 的实现、一次 408M 参数 / 6B tokens 的 FineWeb-Edu 预训练，以及在 TinyStories 上完成的模型与训练对照。
 
-The original 3000-step baseline and its CSV are preserved. Fresh controlled runs separately test RoPE-off, GELU, and zero weight decay against a fresh baseline. Read [actual results](docs/results.md), [technical note](docs/technical-note.md), and [architecture](docs/architecture.png).
+| 持续更新的报告 | 主要问题 |
+|---|---|
+| [组件与训练配方](reports/ablations.md) | 架构和训练设置分别改变了什么？ |
+| [Scaling Lab](reports/scaling_lab.md) | 如何分配参数、tokens 和计算预算？408M 训练和 SFT 中采用了哪些变更？ |
+| [自定义实验](reports/innovative_experiments.md) | 随机可学习频率、quarter-cosine 和 QK 幅度门的收益能否复现？ |
 
-## Setup
+GitHub 提供源码、测试、报告和图表。权重、语料、PDF 阅读版及逐次运行归档在本地工作副本保存。[实验归档目录](reports/results/README.md)
+
+## 安装与运行
 
 ```sh
-git clone https://github.com/VivianCao-330/mini-gpt.git
-cd mini-gpt
-python3.13 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests
 ```
 
-Tested with Python 3.13.15 and the exact package versions in requirements.txt on macOS ARM64, CPU, four threads. PyTorch accelerator availability depends on the host. The trainer chooses CUDA, then MPS, then CPU with `--device auto`; explicitly select `--device cpu` to match these runs. Strict deterministic mode may reject unsupported accelerator operations; use CPU in that case. Numerical results need not match across PyTorch versions or devices.
-
-## Data and tokenizer
+在已有 408M 权重和对应 tokenizer 的本地副本中，可运行下面的生成命令。
 
 ```sh
-python prepare_data.py
-python build_tokens.py
-python verify_data.py
+python -m inference.generate --checkpoint weights/pretraining-fineweb-edu-408m/6b-tokens/final.pt --tokenizer weights/pretraining-fineweb-edu-408m/tokenizer.pkl --prompt "The moon" --max-new-tokens 20
 ```
+训练小模型可直接导入 `models.gpt.GPT` 并传入配置。408M 训练入口是 `python -m pretraining.train`，按 `eval_interval` 记录 validation CE。`python -m evaluation.periodic` 用显式指定的 run 和分片清单复评已保存的 checkpoint。`python -m evaluation.final` 可用独立 split 的 manifest 对选定权重做最终评分。各命令的参数见 `--help`。
 
-The downloader pins TinyStories revision `f54c09fd23315a6f9c86f9dc80f725de7d8f9c64`, streams in dataset order, and saves the first 10,000 nonempty training stories and 1,000 validation stories as JSONL. The tokenizer learns up to 256 BPE merges from the first 200 training stories, using regex pretokens over UTF-8 bytes. The 512 base/merged tokens plus EOS ID 512 make vocabulary size 513. EOS is appended after each story; tensors concatenate stories, so windows may cross boundaries. No validation text trains BPE. The recorded tensors contain 3,736,309 training and 335,543 validation tokens.
+### 一次运行经过哪些文件
 
-Raw data, tokens, pickle tokenizer, and checkpoints are intentionally excluded from git. Rebuild them locally. `data/provenance.json` records the original file hashes. `verify_data.py` exits nonzero on mismatches; investigate them before claiming matched reproduction. The historical downloader did not record revision, so the cached revision is evidence rather than proof of historical provenance. Serialization hashes can change across versions. Downloader/tokenizer refuse to overwrite existing artifacts; use a separate clean clone to rebuild. Only load pickle/tokenizer and checkpoint files you trust.
-
-## Train a matched experiment suite
+下面以仓库根目录为工作目录。`python -m pretraining.train` 执行 [pretraining/train.py](pretraining/train.py) 的入口。该文件导入的模型、数据和优化器在同一个训练进程中被调用。`MANIFEST` 指向已准备好的分片清单，`RUN` 指向本次的新输出目录，`WEIGHT` 是选定权重，`TEST_MANIFEST` 要含独立 test split。仓库的预训练配置预算为 6B tokens，使用支持 BF16 的 CUDA 设备。
 
 ```sh
-python experiments.py --variant all --seed 42 --steps 3000 \
-  --eval-interval 250 --eval-batches 20 --device cpu --threads 4 \
-  --output results/reproduction_seed42
+python -m pretraining.train --config pretraining/config.json --data "$MANIFEST" --output "$RUN"
+tail -n 3 "$RUN/metrics.jsonl"
+python -m evaluation.periodic --run-dir "$RUN" --manifest "$MANIFEST" --interval-tokens 500000000
+python -m evaluation.final --checkpoint "$WEIGHT" --manifest "$TEST_MANIFEST" --split test --output "$RUN/eval/test.json"
 ```
 
-`train_real.py` forwards to the same safe CLI. Each variant gets its own directory, CSV, manifest, and final checkpoint. Existing directories cause an error rather than overwrite or resume. Use a new output directory for every rerun. The committed `results/controlled/` directories already contain published logs, so the command above chooses a different root. To run only one treatment:
+周期复评默认把结果写到本次训练目录的 `eval/`，也可用 `--output` 改位置。加 `--once` 只检查一次，否则等待下一个达到 token 阈值的 checkpoint。复现历史 screened 协议时，额外传入 `--original` 和 `--code`，并按该 checkpoint 的来源传入迁移凭证。
 
-```sh
-python experiments.py --variant rope_off --output results/new_rope_off
-python experiments.py --variant gelu --output results/new_gelu
-python experiments.py --variant no_weight_decay --output results/new_no_decay
+| 操作 | 程序内发生什么 | 可查看的输出 |
+|---|---|---|
+| 准备新语料 | `pretraining.prepare` 依次运行 `sample`、`tokenizer`、`encode` 三个阶段，各自接受 `--root`。手写 BPE 编码文档，`dataset/token_cache.py` 写分片。已有匹配的清单与分片时，训练直接读取。 | 数据根目录的 `tokens/manifest.json` 及 train、validation 分片 |
+| 预训练 | `dataset/language_model_loader.py` 取输入和下一 token 目标；`pretraining/model.py` 构造模型；`pretraining/execution.py` 调用 `kernels/attention.py`。`pretraining/train.py` 按 microbatch 前向、累积梯度、裁剪，再通过 `pretraining/optim.py` 更新一次参数。 | 终端每个 update 打印一行 JSON；输出目录保存 `metrics.jsonl`、`status.json`、checkpoint 和完成结果 |
+| 生成 | `inference/generate.py` 读取权重和 tokenizer，将 prompt 编码，逐 token 前向、选择下一 token，最后解码。408M 入口使用 SDPA；temperature 为 0 时取最高分 token。 | 终端打印 prompt 和续写 |
+| 对照实验 | 各条件用自己的配置和 run 目录；按协议用同一评价设置比较选定权重。切换 kernel 时，先对齐输出和梯度，再分别比较 kernel 耗时和完整训练步耗时。 | 每个条件的原始记录、配对结果和采用决定，按下文归档 |
+
+### 后续代码放在哪里
+
+- **GPU 架构与 kernel 工程**沿用 [kernels/](kernels/)。GPU 算子和对应的计时代码放在这里，模型选择 backend，组件正确性测试放在 [tests/components/](tests/components/)。当前 Triton attention 是待实现接口。接入 408M 时还需让预训练 backend 接受它，并处理该模型传入的未展开 GQA KV heads。
+- **Post-training** 的训练目标集中在 [posttraining/algorithms.py](posttraining/algorithms.py)。[posttraining/sft.py](posttraining/sft.py) 负责加载起始权重、执行训练循环和写 checkpoint。指令数据和复评分别由 [dataset/instructions.py](dataset/instructions.py) 和 [evaluation/instructions.py](evaluation/instructions.py) 处理。
+- **分布式训练**在首次实现时新增 `distributed/`，供 pretraining 和 post-training 调用。它负责进程组、按 rank 分配数据、跨卡同步及多卡 checkpoint 的保存和恢复。当前预训练入口只支持单设备；接入时需保持全局 token 预算、各 rank 的数据游标和 checkpoint 写入一致。
+
+## 数据与实验产物
+
+- 早期 TinyStories 实验在本地保留验证 token、tokenizer 与 [数据清单](data/tinystories-legacy-provenance.json)。训练 token 和原文 JSONL 已清理。408M 正式预训练使用 FineWeb-Edu。
+- 408M 的 FineWeb-Edu 验证分片、原始清单和数据来源记录已备份到本地 `data/fineweb-edu-408m/`。复评时使用 `--manifest data/fineweb-edu-408m/tokens/manifest.json --split validation`。训练分片所在的 AutoDL 目录记录为 `/root/autodl-tmp/pretraining-20261114/data/tokens/`。[预训练记录](reports/results/README.md)（本地归档 `pretraining_408m.records.zip`）
+- 408M 后训练的语料放在 AutoDL 数据盘。本地保留小型固定评估题、数据清单与哈希、训练配置、指标与生成样例、源码快照和归档回执。首轮 SFT 的终点权重也保存在 AutoDL，路径和哈希登记在 权重索引（本地 `weights/index.json`）。[后训练记录](reports/results/README.md)（本地归档 `posttraining_408m.records.zip`）
+
+- `python -m pretraining.prepare` 准备 FineWeb-Edu 语料。[`dataset/token_cache.py`](dataset/token_cache.py) 写入 uint16 分片并记录哈希；[`dataset/language_model_loader.py`](dataset/language_model_loader.py) 从内存或分片取训练窗口，返回输入 `[a, b, c]` 和对应目标 `[b, c, d]`。语料文件放在 `data/`。
+- 模型权重按 `weights/<研究>/<run>/` 保存。生成命令按权重索引（本地 `weights/index.json`）选模型和 tokenizer。逐次实验配置、指标和冻结源码见[原始结果索引](reports/results/README.md)。
+- 更新上表中的 Markdown 后，运行 `python reports/render.py` 生成 PDF。默认字体来自 macOS。
+
+## 实验怎么记
+
+一个研究问题对应一份证据归档，一个实际训练的配置和 seed 对应一个 run。同一 checkpoint 上的复评、生成、计时或干预都挂在原 run 下，注明 checkpoint 和设置。中断后原样续训沿用 run ID；从同一点改配方继续训练，另记分支 ID、共同起点和改动。
+
+新 run 在已有运行记录或研究协议中写明执行机器、工作目录，以及实际启动、续训和最终评分的命令；同组运行可以共用一条命令模板并列出每个 run 的真实参数。记录影响结果的环境设置，省略密钥和日常查看日志的命令。
+
+| 什么时候 | 记在哪里 | 最少记什么 |
+|---|---|---|
+| 开跑前 | 研究协议，同组 runs 共用一份，最终随研究归档 | 问题、对照组、唯一预期变化或共同改变的配方、固定条件、训练预算、seeds、开发集选择规则、主指标与实际 split。速度实验另记硬件、精度、计时范围、预热和重复次数。 |
+| 训练中 | 每个 run 自己的输出目录，预训练用 `--output` 指定 | run ID、smoke / pilot / 正式、实际配置、代码版本或源码哈希、数据 manifest 与 tokenizer 身份、起始权重。保留有 step 和累计 tokens 的训练曲线、各组 LR、周期 validation 及中断位置。 |
+| 收尾 | `reports/results/<研究>.records.zip`；入口见 [reports/results/README.md](reports/results/README.md) | 每个 run 的状态、实际预算、逐 seed 指标、选中了哪个 step 及理由。最终评分记录 split、评估 token 数或样本数、checkpoint 身份和评估设置。有独立 test 时在选定模型后评分；只有 validation 时就报告 validation。负结果、OOM 和中止条件保留能解释决定的记录。 |
+| 存权重 | `weights/<研究>/<run>/`，登记在 weights/index.json（本地 `weights/index.json`） | final、不同的 development-best、正式锁定项，以及加载所需的配置、tokenizer 和哈希。仅在远端时写明远端路径与核验状态。完整续训状态按下方保留规则处理。 |
+| 写结论 | 更新已有的三份报告中对应的一份 | 组件与训练配方进 ablations，规模、预算与生产预训练进 scaling_lab，自定义频率 RoPE、quarter-cosine 等进 innovative_experiments。写对照、效应大小、适用条件、采用决定及证据位置。 |
+
+`pretraining.train` 会在输出目录写实际配置、训练指标、周期 validation、完成结果，并在正常完成时调用权重归档器。独立 test、研究归档打包、更新结果目录和权重索引、写报告都要另行完成。更新证据包时保留旧成员，校验新增成员的大小和 SHA-256，更新包内 `CONTENTS.json`；新增归档或变更历史别名时同步更新 catalog.json（本地 `reports/results/catalog.json`），核对包内可读后再清理工作副本。
+
+**可以省掉什么？** 共用语料、tokenizer 和相同权重各存一份，其他位置引用路径与哈希。已完整写入指标的重复终端输出、可由留存数据和代码重画且未被报告引用的临时图、普通 smoke 的逐步调试打印，都可以省掉。smoke 留下配置、通过或失败和关键报错即可。备份不计入 run 数；多个 seed 的原始结果、未采用的对照和选模依据均要保留。
+
+## Experiment defaults
+
+新质量、组件与数据研究以 Muon + AdamW 为起点，分组 LR 的 AdamW 为强对照。内部矩阵用 Muon，embedding、输出头及 norm 用 AdamW。冻结各组学习率、衰减、裁剪、精度、更新预算、评价分区与 seed。换规模或数据时先在 development 上校准 LR，正式阶段执行既定协议。历史 medium/4C0 的 Muon 0.024、辅助 AdamW 0.009 只对应当时的训练设置。[优化器对照](reports/scaling_lab.md)
+
+## Checkpoint retention
+
+正在训练或中断时保留一份可完整恢复的 rolling latest（包括模型、优化器、调度、RNG 与数据游标）。每个完成的 run 保留 final、与 final 不同的 development-best，以及正式锁定的评估权重和匹配的模型配置、tokenizer、源码身份。明确续训或做 exact-resume 验证时，可在 run 内的 `checkpoint_retention.json` 指定 `keep_full_state`、`reason` 和 `release_when`。本次 LR A/B 的两份完整 endpoint 保存在原服务器，本地保留推理权重。
+
+开跑前分别预算远端和本地的峰值、归档后占用及原子写入所需的余量。新 run 要写带完成状态和步数预算的 manifest 或 result。归档须等训练与最终评估完成，核对预期 run 数、final 步数和锁定项，重新加载并逐项比较参数、buffers 与保留元数据，严格加载对应模型并比较固定输入输出。哈希和恢复映射核验完成后才释放旧状态；遇到未完成、未识别或核验失败的文件，保留原件与错误记录。
+
+`pretraining.train` 在完成时直接调用归档器。对其他前台训练程序可用下列入口。自定义模型通过 `--factory 模块名:函数名` 或 `--factory 文件路径:函数名` 提供匹配的验证工厂。预训练归档可用 `--factory pretraining.model:archive_factory` 单独重试。命令中的尖括号表示要替换的参数。
+
+```text
+python -m engines.checkpoints --results-root <run-root> --expected-runs <N> -- <foreground training command>
+python -m engines.checkpoints archive --results-root <run-root> --expected-runs <N>
 ```
 
-Run matching controls with identical seed/data/steps when changing these settings. Shared defaults: AdamW lr 0.0003, decay 0.01, batch 4, context 128, 3000 updates, evaluation every 250 updates plus step 1, 20 fixed validation batches. Treatment changes only its named setting. Seed 42 controls initialization; independent generators 43 and 44 control training and validation sampling. Validation resets to the same windows at each evaluation; evaluation never changes training order. No dropout or stochastic model layers are used.
-
-Checkpoints are written after the final update and contain model, optimizer, configuration, step, global CPU RNG, and training-sampler RNG. Automatic resume is deliberately unsupported in the controlled runner. Interrupted runs are incomplete and must be rerun under a new root. The manifest has status `completed` only after checkpoint writing. `train_legacy.py` is historical source retained for audit; it uses old resume behavior and should not be used for controlled comparisons.
-
-## Generation
-
-After training/rebuilding the tokenizer:
-
-```sh
-python sample_text.py \
-  --checkpoint results/reproduction_seed42/baseline_control_seed42/checkpoint.pt \
-  --prompt 'Once upon a time' --seed 42 --max-new-tokens 100 --device cpu
-```
-
-To sample the preserved historical baseline locally, select `--checkpoint checkpoints/baseline.pt`. Checkpoints are not supplied in a fresh Git clone. Generation samples from softmax with temperature 1, no top-k/top-p filtering, crops context to 128 tokens, and stops immediately when EOS is sampled. For generated incomplete UTF-8 sequences, display uses replacement characters. Changing the seed changes sampled text. Low loss alone does not establish coherent stories.
-
-## Verification and plots
-
-```sh
-python -m unittest discover -s tests -v
-python experiments.py --tiny --steps 2 --eval-batches 1 --output results/verification_new
-python verify_experiments.py --results-root results/reproduction_seed42
-python plot_results.py --logs-only
-python draw_architecture.py
-```
-
-`verify_experiments.py` recomputes final validation losses from local training checkpoints and compares them with CSVs. The preserved historical checkpoint is checked when available locally. `plot_results.py --logs-only` renders the committed published logs without requiring excluded checkpoints.
-
-The tests verify causal attention, RoPE norm preservation, finite gradients, matching initial weights across treatments, repeatable batch selection, and immediate EOS termination. Tiny runs are smoke tests, never experimental evidence. `tests/test_tokenizer.py` creates a disposable ignored local pickle. Historical `train_smoke.py` and the standalone `generate.py` demo target an old smoke checkpoint and are not required by this workflow.
-
-`plot_results.py` reads the preserved CSV plus the formal `results/controlled/*/loss.csv`, checks completed manifests, checkpoint hashes, step counts, parameter counts and matching data/source fingerprints, and writes PNG/SVG plots, `results/summary.csv`, and `docs/results.md`. To rerender without local checkpoints, use `--logs-only`; that explicitly skips checkpoint verification. Default verification requires the ignored local final checkpoints. No fabricated or interpolated loss records are added.
-
-## Files
-
-- `model.py`: custom attention, adjacent-pair RoPE, RMSNorm, FFN, decoder.
-- `tokenizer.py`, `prepare_data.py`, `build_tokens.py`, `batches.py`: data path.
-- `experiments.py`, `train_real.py`: safe fresh-run controls.
-- `sample_text.py`, `generate.py`: checkpoint sampling and EOS-aware loop.
-- `results/baseline.csv`: immutable historical logs; `results/controlled/`: formal paired runs.
-- `data/provenance.json`: original baseline/data hashes; per-run manifests: source/data/config metadata.
-- `docs/`: plots, architecture source/image, technical note, experiment report, verification record.
-
-Token data, checkpoint weights, credentials, and environments are excluded. Reports, logs, source snapshots, and bounded diagnostic arrays are included for inspection. Smoke and pilot results are labeled by their directory names and are not formal comparison evidence. Sources are educational research code; dataset terms remain those of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories).
-
-
-## Extended models and experiments
-
-The baseline above remains the historical reference; optional configurations have different parameter counts and training budgets.
-
-- `model.py`: configurable QK normalization, GQA, sliding-window attention, position-aware KV caching, tied embeddings, MoE, MTP, and component variants.
-- `modern_model.py`: independent implementation with RMSNorm, QK normalization before RoPE, SwiGLU, full causal attention, and KV caching; optional GQA, tying, MoE, and MTP. It does not import `model.py`. `modern.model.py` is a compatibility entry point.
-- `*_experiments.py`, `*_ablation.py`, `moe_study.py`, and `kv_cache_study.py`: controlled component studies. Consult each runner's `--help` for its own settings; do not assume the baseline budget applies to every suite.
-- `research/rope_study/`: isolated RoPE study, frozen training snapshots, corpus preparation, confirmation evaluation, and retrieval diagnostics. See its [workspace notes](research/rope_study/README.txt). Corpus and checkpoints must be supplied locally; historical manifests retain the original machine paths for provenance.
-- `tests/`: model, cache, generation, and experiment checks. Run `python -m unittest discover -s tests -v`. The VS Code configuration uses the same test directory.
-
-Research tests use their own working directory and local corpus fixtures:
-
-```sh
-cd research/rope_study
-../../.venv/bin/python -m unittest discover -s . -p 'test_*.py'
-```
-
-The corpus sampler tests require `corpus_build_smoke/`, which is excluded from Git. A fresh clone must prepare that fixture before running those integration checks.
-
-## Experiment reports
-
-| Study | Results |
-| --- | --- |
-| Original controlled baseline and FFN comparisons | [Results](docs/results.md) |
-| MTP baseline / combined comparison | [Report](results/mtp_combined_20261102_seed42/report.html) |
-| Bias, learnable RoPE, LayerNorm (MPS) | [Report](results/components_mps_20261102_seed42/report.html) |
-| Interrupted CPU component suite (partial) | [Report](results/components_20261102_seed42/report.html) |
-| RoPE long training, three paired seeds | [Report](results/rope_long_mps_20261102/report.html) |
-| RoPE initialization comparison | [Report](results/rope_random_mps_20261102/report.html) |
-| RoPE Week 4, 26 training experiments | [Markdown report](results/rope_week4_20261104/REPORT.md) · [Index](results/rope_week4_20261104/index.html) · [Attribution CSV](results/rope_week4_20261104/attribution.csv) |
-| Generated-text review | [Review](results/rope_week4_20261104/TEXT_REVIEW.md) |
-| Attention-distance diagnostic | [Supplement](results/rope_week4_20261104/attention_distance_20261104/REPORT_ADDENDUM.md) |
-| Single-fact retrieval versus distance | [English report](results/rope_week4_20261104/single_fact_distance_20261104/REPORT.md) |
-
-GitHub displays HTML files as source; download/open them locally for their rendered layout. Markdown reports can be read directly on GitHub. Protocols, CSVs, verification records, and source snapshots accompany the reports. Retrospectively added metadata is labeled as such; interrupted runs and smoke/pilot runs should not be pooled with completed formal comparisons.
-
-### What the retrieval experiment supports
-
-Nine existing final checkpoints (three recipes, seeds 43–45; training context 512) all passed a balanced single-fact continuation test at short distance: 16/16 each. Mean four-choice accuracy after inserting neutral filler was:
-
-| Filler tokens | Fixed RoPE | Shared-log learned RoPE | Random layer-specific learned RoPE |
-| --- | ---: | ---: | ---: |
-| 0 | 100% | 100% | 100% |
-| 512 | 55.73% | 83.85% | 86.98% |
-| 1,024 | 26.56% | 30.73% | 51.56% |
-| 2,048 | 25.00% | 24.48% | 26.56% |
-
-Chance is 25%. The random recipe improved over fixed RoPE in all three seeds at 512 and two of three at 1,024; variability was substantial and performance approached chance at 2,048. This supports a limited, task-specific retrieval benefit for the **complete recipe**, not a causal attribution to frequency learning alone or proof that it preserves correct attention-key rankings. Candidate likelihood ranking is not free generation. The earlier multi-fact probe failed even nearby and cannot establish a positional failure mechanism. See the English report for controls, per-seed values, and reproduction commands.
-
-Existing checkpoint weights and datasets are not distributed with this repository. Paths in archived manifests document the original execution environment, rather than portable download locations. Reproducing diagnostics requires the corresponding local artifacts; published tables and plots remain inspectable without them.
+第二条命令可在训练成功而归档失败时单独重试。以 `checkpoint_archives.json` 核对当前存储形式和 SHA-256，以 `archive_summary.json` 核对完成情况。完整恢复前调用 `require_resumable`。推理归档用于生成与评估。历史冻结源与负结果随相应研究记录保留。

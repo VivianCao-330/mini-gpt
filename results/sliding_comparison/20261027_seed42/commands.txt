@@ -1,7 +1,0 @@
-.venv/bin/python -B -m unittest test_sliding_experiments test_norm_experiments test_tied_experiments test_ffn_comparison test_experiments
-.venv/bin/python -B test_sliding_window
-.venv/bin/python -B test_model.py
-.venv/bin/python -B test_embedding.py
-.venv/bin/python -B -u sliding_experiments.py --output results/sliding_comparison/20261027_seed42 --seed 42 --steps 3000 --eval-interval 250 --eval-batches 20 --threads 4
-
-.venv/bin/python -B sample_text.py --checkpoint results/sliding_comparison/20261027_seed42/window_32_seed42/checkpoint.pt --seed 2026 --max-new-tokens 100

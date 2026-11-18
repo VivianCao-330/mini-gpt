@@ -1,7 +1,0 @@
-{
-  "qk_effect_with_ffn_norm": -0.050274413824081154,
-  "qk_effect_without_ffn_norm": -0.14537757635116577,
-  "ffn_norm_effect_with_qk": -0.0053195595741271084,
-  "ffn_norm_effect_without_qk": -0.10042272210121173,
-  "interaction": 0.09510316252708462
-}
