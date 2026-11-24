@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-gpt"
+version = "0.1.0"
+description = "From-scratch BPE, decoder-only GPT, 408M MoE pretraining, and controlled architecture experiments."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5",
+    "numpy>=2.0",
+    "regex>=2024.0",
+    "datasets>=3.0",
+    "pyarrow>=18.0",
+    "huggingface-hub>=0.26",
+    "tokenizers>=0.20",
+]
+
+[project.optional-dependencies]
+reports = [
+    "matplotlib>=3.9",
+    "reportlab>=4.2",
+]
+dev = [
+    "ruff>=0.8",
+]
+
+[tool.setuptools.packages.find]
+include = [
+    "dataset*",
+    "engines*",
+    "evaluation*",
+    "inference*",
+    "kernels*",
+    "models*",
+    "posttraining*",
+    "pretraining*",
+    "tokenization*",
+    "utils*",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+extend-exclude = [
+    "models/gpt_old.py",
+    "tokenization/tokenizer_legacy.py",
+    "data",
+    "weights",
+    "reports/results",
+    "work",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

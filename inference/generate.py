@@ -1,12 +1,13 @@
 """Autoregressive generation with configurable sampling temperature."""
 import argparse
-import inspect
 import json
 import math
-import warnings
 from pathlib import Path
 import torch
 from dataset.token_cache import digest
+from inference.loading import (
+    ROOT, load_adapter, load_model, verify_tokenizer_hash, weight_record,
+)
 from tokenization.tokenizer import load_tokenizer, encode, build_vocab
 
 
@@ -115,117 +116,33 @@ def _generate_cached(model, prompt_ids, max_new_tokens, eos_id, temperature):
     )
 
 
-def evict_kv(cache, window_size):
-    """
-    Keep the most recent W-1 K/V positions.
-    Intended for one-token-at-a-time decoding.
-    """
-    if window_size<1:
-        raise ValueError("window_size must be positive")
-    keep=window_size-1
-    if keep==0:
-        k=cache["k"][:,:,:0,:]
-        v=cache["v"][:,:,:0,:]
-    else:
-        k=cache["k"][:,:,-keep:,:]
-        v=cache["v"][:,:,-keep:,:]
-    next_position=cache["next_position"]
-    return{
-        "k":k,
-        "v":v,
-        "start_position":next_position - k.shape[2],
-        "next_position":next_position
-    }
+def load_text_tokenizer(tokenizer_path):
+    """Load either a Hugging Face JSON tokenizer or this repo's BPE merges pickle."""
+    if tokenizer_path.suffix == '.json':
+        from tokenizers import Tokenizer
 
+        tokenizer = Tokenizer.from_file(str(tokenizer_path))
+        return (
+            lambda text: tokenizer.encode(text).ids,
+            tokenizer.decode,
+            tokenizer.token_to_id('<|endoftext|>'),
+            tokenizer.get_vocab_size(),
+        )
+    merges = load_tokenizer(tokenizer_path)
+    vocab = build_vocab(merges)
+    eos = 256 + len(merges)
+    vocab_size = eos + 1
 
-ROOT = Path(__file__).resolve().parents[1]
+    def decode(tokens):
+        return b''.join(vocab[i] for i in tokens).decode('utf-8', errors='replace')
 
-
-def weight_record(path):
-    directory = ROOT / 'weights'
-    path = Path(path).resolve()
-    if not path.is_relative_to(directory):
-        return {}
-    index = directory / 'index.json'
-    if not index.exists():
-        return {}
-    registry = json.loads(index.read_text())
-    record = dict(registry['local'].get(str(path.relative_to(directory)), {}))
-    pinned = registry.get('tokenizer_sha256', {}).get(record.get('tokenizer'))
-    if pinned:
-        record.setdefault('tokenizer_sha256', pinned)
-    return record
-
-
-def verify_tokenizer_hash(expected, actual):
-    if expected is None:
-        warnings.warn('Checkpoint has no recorded tokenizer SHA-256; tokenizer identity is unverified.',
-                      stacklevel=2)
-    elif actual != expected:
-        raise ValueError('Tokenizer SHA-256 mismatch (missing or different tokenizer identity)')
-
-
-def load_model(path, *, architecture='auto', device='cpu', config=None):
-    """Load a trusted checkpoint, or a raw state dict with recorded model settings."""
-    state = torch.load(path, map_location='cpu', weights_only=True)
-    record = weight_record(path)
-    if record.get('role') == 'paired_initialization_part':
-        raise ValueError('This file is one part of the paired initialization used before training.')
-    settings = dict(state.get('config', {}))
-    if config is not None:
-        settings.update(config)
-    tokenizer_hash = (state.get('identity', {}).get('tokenizer_sha256')
-                      or record.get('tokenizer_sha256') or settings.get('tokenizer_sha256'))
-    settings['tokenizer_sha256'] = tokenizer_hash
-    if record.get('context_length'):
-        settings.setdefault('context_length', record['context_length'])
-    protocol = state.get('protocol', {})
-    model_config = settings.get('model', record.get('model_config', settings))
-    if architecture == 'auto':
-        architecture = record.get('architecture') or settings.get('architecture')
-        if architecture is None:
-            if 'factors' in protocol:
-                architecture = 'frequency'
-            elif 'expert_d_ff' in model_config:
-                architecture = 'pretraining'
-            else:
-                raise ValueError('Pass an explicit --architecture for this checkpoint.')
-        architecture = {'moderngpt': 'modern', 'original': 'gpt'}.get(architecture.lower(), architecture.lower())
-    if architecture == 'frequency':
-        from models.frequency_rope import make_study_model
-        model_config = protocol['model']
-        model = make_study_model(model_config, protocol['seed'], **protocol['factors'])
-        settings.setdefault('context_length', protocol['context'])
-    elif architecture == 'pretraining':
-        from pretraining.model import PretrainingGPT
-        model = PretrainingGPT(model_config, backend='sdpa',
-                              moe_backend=settings.get('moe_backend', 'reference'))
-    else:
-        from models.gpt import GPT, ModernGPT
-        from models.gpt_old import GPT as OldGPT
-        classes = {'gpt': GPT, 'modern': ModernGPT, 'research': OldGPT}
-        if architecture not in classes:
-            raise ValueError(f'Unknown architecture: {architecture}')
-        cls = classes[architecture]
-        if 'vocab_size' not in model_config:
-            raise ValueError('Pass --config with the model dimensions for these weights.')
-        fields = inspect.signature(cls).parameters
-        options = {k: v for k, v in model_config.items() if k in fields}
-        if architecture == 'research':
-            from models.frequency_rope import make_legacy_rope_model
-            for name in ('learnable_rope', 'rope_shared_log'):
-                if name in model_config:
-                    options[name] = model_config[name]
-            model = make_legacy_rope_model(options)
-        else:
-            model = cls(**options)
-    model.load_state_dict(state.get('model', state), strict=True)
-    return model.to(device).eval(), settings, model_config['vocab_size'], architecture
+    return lambda text: encode(text, merges), decode, eos, vocab_size
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint', type=Path, required=True)
+    p.add_argument('--adapter', type=Path, help='LoRA adapter archive for this checkpoint')
     p.add_argument('--config', type=Path, help='Model configuration for external raw weights')
     p.add_argument('--architecture', choices=['auto', 'gpt', 'modern', 'research', 'frequency', 'pretraining'], default='auto')
     p.add_argument('--tokenizer', type=Path, help='Matching BPE merges (.pkl) or historical ByteLevel tokenizer (.json)')
@@ -237,12 +154,15 @@ def main():
     p.add_argument('--temperature', type=float, default=1.)
     p.add_argument('--use-cache', action=argparse.BooleanOptionalAction, default=False)
     p.add_argument('--device', choices=['cpu', 'mps', 'cuda'], default='cpu')
+    p.add_argument('--threads', type=int, default=4, help='CPU thread count')
     a = p.parse_args()
     if not a.prompt or a.max_new_tokens < 0 or not math.isfinite(a.temperature) or a.temperature < 0:
         p.error('Require a nonempty prompt, nonnegative token count and finite nonnegative temperature')
     if a.context_window is not None and a.context_window < 1:
         p.error('context-window must be positive')
-    torch.set_num_threads(4)
+    if a.threads < 1:
+        p.error('threads must be positive')
+    torch.set_num_threads(a.threads)
     model, config, size, architecture = load_model(a.checkpoint, architecture=a.architecture, device=a.device,
                                                    config=json.loads(a.config.read_text()) if a.config else None)
     if a.use_cache and architecture == 'pretraining':
@@ -252,22 +172,13 @@ def main():
     if a.data_dir.resolve() == ROOT/'data':
         fallback = a.data_dir / 'tinystories-legacy-bpe-merges.pkl'
     tokenizer_path = a.tokenizer or (ROOT / recorded if recorded else fallback)
-    verify_tokenizer_hash(config['tokenizer_sha256'], digest(tokenizer_path))
-    if tokenizer_path.suffix == '.json':
-        from tokenizers import Tokenizer
-        tokenizer = Tokenizer.from_file(str(tokenizer_path))
-        ids = tokenizer.encode(a.prompt).ids
-        eos = tokenizer.token_to_id('<|endoftext|>')
-        vocab_size = tokenizer.get_vocab_size()
-        decode = tokenizer.decode
+    tokenizer_hash = digest(tokenizer_path)
+    if a.adapter:
+        load_adapter(model, a.adapter, a.checkpoint, tokenizer_hash)
     else:
-        merges = load_tokenizer(tokenizer_path)
-        vocab = build_vocab(merges)
-        eos = 256 + len(merges)
-        vocab_size = eos + 1
-        ids = encode(a.prompt, merges)
-        def decode(tokens):
-            return b''.join(vocab[i] for i in tokens).decode('utf-8', errors='replace')
+        verify_tokenizer_hash(config['tokenizer_sha256'], tokenizer_hash)
+    encode_text, decode, eos, vocab_size = load_text_tokenizer(tokenizer_path)
+    ids = encode_text(a.prompt)
     if size != vocab_size:
         raise ValueError('Tokenizer/checkpoint vocabulary mismatch')
     prompt = torch.tensor([ids], dtype=torch.long, device=a.device)

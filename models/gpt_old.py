@@ -204,19 +204,74 @@ class FeedForward(nn.Module):
             x=torch.nn.functional.silu(x)
         x=self.fc2(x)
         return x
+def build_ffn(d_model,d_ff,activation="relu",ffnbias=None):
+    if activation=="swiglu":
+        return SwiGLUFeedForward(d_model,d_ff,bias=False if ffnbias==None else ffnbias)
+    else:
+        return FeedForward(d_model,d_ff,activation=activation,bias=True if ffnbias==None else ffnbias)
+class MoEFeedForward(nn.Module):
+    def __init__(self, d_model, d_ff, num_selectable_experts=8, num_shared_experts=1, activation="relu", ffn_bias=None, top_k=2):
+        super().__init__()
+        self.num_selectable_experts=num_selectable_experts
+        self.num_shared_experts=num_shared_experts
+        self.top_k=top_k
+        self.selectable_experts=nn.ModuleList([build_ffn(d_model,d_ff,activation,ffn_bias) for _ in range(num_selectable_experts)])
+        self.shared_experts=nn.ModuleList([build_ffn(d_model,d_ff,activation,ffn_bias) for _ in range(num_shared_experts)])
+        self.router=nn.Linear(d_model,num_selectable_experts,bias=False)
+        self.router_stats=None
+    def forward(self,x):
+        B,T,C=x.shape
+        x_flat=x.reshape(B*T,C)
+        router_logits=self.router(x_flat)
+        _,top_k_indices=torch.topk(router_logits,self.top_k,dim=-1)
+        router_probs=torch.softmax(router_logits.float(),dim=-1)
+        top_k_probs=torch.gather(router_probs,dim=-1,index=top_k_indices)
+        expert_outputs=[]
+        for i in range(self.top_k):
+            expert_index=top_k_indices[:,i]
+            expert_prob=top_k_probs[:,i]
+            slot_output=torch.zeros_like(x_flat)
+            for j in range(self.num_selectable_experts):
+                token_indices=torch.where(expert_index==j)[0]
+                if token_indices.numel() == 0:
+                    continue
+                selected_x=x_flat[token_indices]
+                selected_output=self.selectable_experts[j](selected_x)
+                selected_prob=expert_prob[token_indices].unsqueeze(-1).to(dtype=selected_output.dtype)
+                weighted_output=selected_output*selected_prob
+                slot_output.index_add_(0,token_indices,weighted_output.to(dtype=slot_output.dtype))
+            expert_outputs.append(slot_output)#虽然变量叫 expert_outputs，列表里的每个元素实际对应一个选择槽位
+        output_flat=torch.stack(expert_outputs, dim=0).sum(dim=0)
+        for expert in self.shared_experts:
+            shared_output=expert(x_flat)
+            output_flat=output_flat+shared_output.to(dtype=output_flat.dtype)
+        importance=router_probs.mean(dim=0)
+        selected=nn.functional.one_hot(top_k_indices, num_classes=self.num_selectable_experts).float()
+        load=selected.mean(dim=(0,1))
+        aux_loss=self.num_selectable_experts*(importance*load.detach()).sum()
+        with torch.no_grad():
+            self.router_stats={
+                "num_tokens": B * T,
+                "top_k": self.top_k,
+                "expert_counts": selected.sum(dim=(0, 1)).detach(),
+                "expert_load": load.detach(),
+                "expert_importance": importance.detach()}
+        output=output_flat.reshape(B,T,C)
+        return output, aux_loss
 class TransformerBlock(nn.Module):
-    def __init__(self,d_model, n_heads,d_ff, use_rope=True, activation="relu", ffn_bias=None, qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=None):
+    def __init__(self,d_model, n_heads,d_ff, use_rope=True, activation="relu", ffn_bias=None, qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=None,use_moe=False,num_selectable_experts=8,num_shared_experts=1,top_k=2):
         super().__init__()
         self.norm1=RMSNorm(d_model)
         self.attention=CausalSelfAttention(d_model,n_heads,use_rope,qk_norm=qk_norm,sliding_window=sliding_window,n_kv_heads=n_kv_heads)
         self.use_ffn_norm=use_ffn_norm
         if use_ffn_norm:
             self.norm2=RMSNorm(d_model)
-        if activation == "swiglu":
-            self.ffn=SwiGLUFeedForward(d_model,d_ff,bias=False if ffn_bias is None else ffn_bias)
+        self.use_moe=use_moe
+        if use_moe:
+            self.ffn=MoEFeedForward(d_model,d_ff,num_selectable_experts,num_shared_experts,activation,ffn_bias,top_k)
         else:
-            self.ffn=FeedForward(d_model,d_ff,activation,bias=True if ffn_bias is None else ffn_bias)
-    def forward(self,x,past_kv=None,use_cache=False):
+            self.ffn=build_ffn(d_model,d_ff,activation,ffn_bias)
+    def forward(self,x,past_kv=None,use_cache=False,return_aux_loss=False):
         if use_cache:
             attention_output, new_cache=self.attention(
                 self.norm1(x), past_kv=past_kv, use_cache=True
@@ -225,15 +280,27 @@ class TransformerBlock(nn.Module):
             attention_output=self.attention(self.norm1(x))
             new_cache=None
         x=x+attention_output
-        x=x+self.ffn(self.norm2(x) if self.use_ffn_norm else x)
+        ffn_output=self.ffn(self.norm2(x) if self.use_ffn_norm else x)
+        if self.use_moe:
+            ffn_output,aux_loss=ffn_output
+        else:
+            aux_loss=x.new_zeros((),dtype=torch.float32)
+        x=x+ffn_output
         if use_cache:
+            if return_aux_loss:
+                return x,new_cache,aux_loss
             return x,new_cache
+        if return_aux_loss:
+            return x,aux_loss
         return x
 class GPT(nn.Module):
-    def __init__(self,vocab_size,d_model,n_heads,d_ff,n_layers,use_rope=True,activation="relu",ffn_bias=None,tied_embedding=False,qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=None,mtp_block_num=0,mtp_weight=0.3,use_checkpoint=False,attention_bias=False,head_bias=False,norm_type="rms",norm_bias=False):
+    def __init__(self,vocab_size,d_model,n_heads,d_ff,n_layers,use_rope=True,activation="relu",ffn_bias=None,tied_embedding=False,qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=None,mtp_block_num=0,mtp_weight=0.3,use_checkpoint=False,use_moe=False,num_selectable_experts=8,num_shared_experts=1,top_k=2,moe_aux_weight=0.01):
         super().__init__()
+        self.use_moe=use_moe
+        self.moe_aux_weight=moe_aux_weight
+        moe_options=dict(use_moe=use_moe,num_selectable_experts=num_selectable_experts,num_shared_experts=num_shared_experts,top_k=top_k)
         self.embedding=TokenEmbedding(vocab_size,d_model)
-        self.blocks=nn.ModuleList([TransformerBlock(d_model,n_heads,d_ff,use_rope,activation,ffn_bias,qk_norm=qk_norm,use_ffn_norm=use_ffn_norm,sliding_window=sliding_window,n_kv_heads=n_kv_heads) for _ in range(n_layers)])
+        self.blocks=nn.ModuleList([TransformerBlock(d_model,n_heads,d_ff,use_rope,activation,ffn_bias,qk_norm=qk_norm,use_ffn_norm=use_ffn_norm,sliding_window=sliding_window,n_kv_heads=n_kv_heads,**moe_options) for _ in range(n_layers)])
         self.final_norm=RMSNorm(d_model)
         self.lm_head=nn.Linear(d_model,vocab_size,bias=False)
         if tied_embedding:
@@ -275,30 +342,12 @@ class GPT(nn.Module):
                         use_ffn_norm=use_ffn_norm,
                         sliding_window=sliding_window,
                         n_kv_heads=n_kv_heads,
+                        **moe_options,
                     )
             )
             self.mtp_output_norms.append(RMSNorm(d_model))
 
-        # Apply optional component variants after constructing the legacy layout.
-        # Defaults leave parameter names, RNG consumption and behavior unchanged.
-        if norm_type not in ("rms", "layer"):
-            raise ValueError("norm_type must be rms or layer")
-        def configure(parent):
-            for name, child in list(parent.named_children()):
-                if isinstance(child, RMSNorm) and norm_type == "layer":
-                    setattr(parent, name, nn.LayerNorm(child.gamma.numel(), eps=child.eps,
-                                                     elementwise_affine=True, bias=norm_bias))
-                else:
-                    configure(child)
-            if isinstance(parent, CausalSelfAttention) and attention_bias:
-                for name in ("W_q", "W_k", "W_v", "W_o"):
-                    linear = getattr(parent, name)
-                    linear.bias = nn.Parameter(torch.zeros(linear.out_features))
-        configure(self)
-        if head_bias:
-            self.lm_head.bias = nn.Parameter(torch.zeros(vocab_size))
-
-    def forward(self,token_ids,past_key_values=None,use_cache=False,return_mtp=False,full_tokens=None):
+    def forward(self,token_ids,past_key_values=None,use_cache=False,return_mtp=False,full_tokens=None,return_aux_loss=False):
         x=self.embedding(token_ids)
         if past_key_values is not None and not use_cache:
             raise ValueError("past_key)values requires use_cache=True")
@@ -307,27 +356,43 @@ class GPT(nn.Module):
         if len(past_key_values) != len(self.blocks):
             raise ValueError("Incorrect number of layer caches")
         new_key_values=[]
+        aux_losses=[]
+        def mean_aux_loss():
+            if aux_losses:
+                return torch.stack(aux_losses).mean()
+            return x.new_zeros((),dtype=torch.float32)
+
         for block,layer_cache in zip(self.blocks, past_key_values):
-           if use_cache:
-            x, new_cache=block(
-                x,
-                past_kv=layer_cache,
-                use_cache=True
-            )
-            new_key_values.append(new_cache)
-           else:
-               x=block(x)
+            result=block(x,past_kv=layer_cache,use_cache=use_cache,return_aux_loss=return_aux_loss)
+            if use_cache:
+                if return_aux_loss:
+                    x,new_cache,aux=result
+                else:
+                    x,new_cache=result
+                new_key_values.append(new_cache)
+            elif return_aux_loss:
+                x,aux=result
+            else:
+                x=result
+            if return_aux_loss and block.use_moe:
+                aux_losses.append(aux)
         x=self.final_norm(x)
         main_logits=self.lm_head(x)
         if not return_mtp:
             if use_cache:
+                if return_aux_loss:
+                    return main_logits,new_key_values,mean_aux_loss()
                 return main_logits,new_key_values
+            if return_aux_loss:
+                return main_logits,mean_aux_loss()
             return main_logits
         if use_cache:
             raise NotImplementedError(
                 "Chunked cached MTP forward is not implemented."
             )
         if self.mtp_block_num == 0:
+            if return_aux_loss:
+                return main_logits,[],mean_aux_loss()
             return main_logits, []
         if full_tokens is None:
             raise ValueError(
@@ -366,15 +431,24 @@ class GPT(nn.Module):
             block=self.mtp_blocks[i]
             if self.use_checkpoint and self.training:
                 from torch.utils.checkpoint import checkpoint
-                h=checkpoint(
+                result=checkpoint(
                     block,
                     fused,
+                    return_aux_loss=return_aux_loss,
                     use_reentrant=False,
                 )
             else:
-                h=block(fused)
+                result=block(fused,return_aux_loss=return_aux_loss)
+            if return_aux_loss:
+                h,aux=result
+                if block.use_moe:
+                    aux_losses.append(aux)
+            else:
+                h=result
             depth_logits=self.lm_head(self.mtp_output_norms[i](h))
             mtp_logits.append(depth_logits)
+        if return_aux_loss:
+            return main_logits,mtp_logits,mean_aux_loss()
         return main_logits, mtp_logits
 
         

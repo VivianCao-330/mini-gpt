@@ -4,8 +4,8 @@
 
 | 持续更新的报告 | 主要问题 |
 |---|---|
-| [组件与训练配方](reports/ablations.md) | 架构和训练设置分别改变了什么？ |
-| [Scaling Lab](reports/scaling_lab.md) | 如何分配参数、tokens 和计算预算？408M 训练和 SFT 中采用了哪些变更？ |
+| [组件与训练配方](reports/ablations.md) | 架构、训练设置与执行方式的消融对照。 |
+| [TinyStories Scaling Lab](reports/scaling_lab.md) | 在 TinyStories 上如何分配参数、tokens 和计算预算？ |
 | [自定义实验](reports/innovative_experiments.md) | 随机可学习频率、quarter-cosine 和 QK 幅度门的收益能否复现？ |
 
 GitHub 提供源码、测试、报告和图表。权重、语料、PDF 阅读版及逐次运行归档在本地工作副本保存。[实验归档目录](reports/results/README.md)
@@ -35,26 +35,28 @@ python -m evaluation.periodic --run-dir "$RUN" --manifest "$MANIFEST" --interval
 python -m evaluation.final --checkpoint "$WEIGHT" --manifest "$TEST_MANIFEST" --split test --output "$RUN/eval/test.json"
 ```
 
-周期复评默认把结果写到本次训练目录的 `eval/`，也可用 `--output` 改位置。加 `--once` 只检查一次，否则等待下一个达到 token 阈值的 checkpoint。复现历史 screened 协议时，额外传入 `--original` 和 `--code`，并按该 checkpoint 的来源传入迁移凭证。
+周期复评默认把结果写到本次训练目录的 `eval/`，也可用 `--output` 改位置。加 `--once` 只检查一次，否则等待下一个达到 token 阈值的 checkpoint。
 
 | 操作 | 程序内发生什么 | 可查看的输出 |
 |---|---|---|
 | 准备新语料 | `pretraining.prepare` 依次运行 `sample`、`tokenizer`、`encode` 三个阶段，各自接受 `--root`。手写 BPE 编码文档，`dataset/token_cache.py` 写分片。已有匹配的清单与分片时，训练直接读取。 | 数据根目录的 `tokens/manifest.json` 及 train、validation 分片 |
-| 预训练 | `dataset/language_model_loader.py` 取输入和下一 token 目标；`pretraining/model.py` 构造模型；`pretraining/execution.py` 调用 `kernels/attention.py`。`pretraining/train.py` 按 microbatch 前向、累积梯度、裁剪，再通过 `pretraining/optim.py` 更新一次参数。 | 终端每个 update 打印一行 JSON；输出目录保存 `metrics.jsonl`、`status.json`、checkpoint 和完成结果 |
+| 预训练 | `dataset/language_model_loader.py` 取输入和目标；`pretraining/model.py` 组装模型，`models/execution.py` 选择执行实现并调用 `kernels/attention.py`。训练入口通过 `engines/training.py` 累积梯度，通过 `engines/optimizers.py` 更新参数，再调用 `engines/checkpoints.py` 保存和归档。 | 终端每个 update 打印一行 JSON；输出目录保存 `metrics.jsonl`、`status.json`、checkpoint 和完成结果 |
 | 生成 | `inference/generate.py` 读取权重和 tokenizer，将 prompt 编码，逐 token 前向、选择下一 token，最后解码。408M 入口使用 SDPA；temperature 为 0 时取最高分 token。 | 终端打印 prompt 和续写 |
 | 对照实验 | 各条件用自己的配置和 run 目录；按协议用同一评价设置比较选定权重。切换 kernel 时，先对齐输出和梯度，再分别比较 kernel 耗时和完整训练步耗时。 | 每个条件的原始记录、配对结果和采用决定，按下文归档 |
 
 ### 后续代码放在哪里
 
 - **GPU 架构与 kernel 工程**沿用 [kernels/](kernels/)。GPU 算子和对应的计时代码放在这里，模型选择 backend，组件正确性测试放在 [tests/components/](tests/components/)。当前 Triton attention 是待实现接口。接入 408M 时还需让预训练 backend 接受它，并处理该模型传入的未展开 GQA KV heads。
-- **Post-training** 的训练目标集中在 [posttraining/algorithms.py](posttraining/algorithms.py)。[posttraining/sft.py](posttraining/sft.py) 负责加载起始权重、执行训练循环和写 checkpoint。指令数据和复评分别由 [dataset/instructions.py](dataset/instructions.py) 和 [evaluation/instructions.py](evaluation/instructions.py) 处理。
+- **共享执行与优化器**在 [models/execution.py](models/execution.py) 和 [engines/optimizers.py](engines/optimizers.py)。前者保留现有专家合批、Attention 快速路径与 FFN 编译实现；后者统一单卡 Muon、AdamW 组合和可选 router 分组。CUDA Graph、排序分发和 grouped GEMM 尚未接入当前代码。
+- **历史 RoPE 与组件实验**通过 [models/frequency_rope.py](models/frequency_rope.py) 构造；其专用 norm/bias 和频率参数配置不进入通用 GPT 或优化器。历史运行仍使用归档中的冻结源码。
+- **Post-training** 的训练目标集中在 [posttraining/algorithms.py](posttraining/algorithms.py)。[posttraining/sft.py](posttraining/sft.py) 正在重写，集中处理问答读取、组批、训练调用和复评，训练循环复用 [engines/training.py](engines/training.py)。
 - **分布式训练**在首次实现时新增 `distributed/`，供 pretraining 和 post-training 调用。它负责进程组、按 rank 分配数据、跨卡同步及多卡 checkpoint 的保存和恢复。当前预训练入口只支持单设备；接入时需保持全局 token 预算、各 rank 的数据游标和 checkpoint 写入一致。
 
 ## 数据与实验产物
 
 - 早期 TinyStories 实验在本地保留验证 token、tokenizer 与 [数据清单](data/tinystories-legacy-provenance.json)。训练 token 和原文 JSONL 已清理。408M 正式预训练使用 FineWeb-Edu。
-- 408M 的 FineWeb-Edu 验证分片、原始清单和数据来源记录已备份到本地 `data/fineweb-edu-408m/`。复评时使用 `--manifest data/fineweb-edu-408m/tokens/manifest.json --split validation`。训练分片所在的 AutoDL 目录记录为 `/root/autodl-tmp/pretraining-20261114/data/tokens/`。[预训练记录](reports/results/README.md)（本地归档 `pretraining_408m.records.zip`）
-- 408M 后训练的语料放在 AutoDL 数据盘。本地保留小型固定评估题、数据清单与哈希、训练配置、指标与生成样例、源码快照和归档回执。首轮 SFT 的终点权重也保存在 AutoDL，路径和哈希登记在 权重索引（本地 `weights/index.json`）。[后训练记录](reports/results/README.md)（本地归档 `posttraining_408m.records.zip`）
+- 408M 的 FineWeb-Edu 验证分片、原始清单和数据来源记录已备份到本地 `data/fineweb-edu-408m/`。复评时使用 `--manifest data/fineweb-edu-408m/tokens/manifest.json --split validation`。2026-11-19 已从 AutoDL 清理 FineWeb-Edu 的训练分片和 tokenizer 训练文本。远端保留原 tokenizer、验证分片及原始清单，继续预训练前需要重新准备训练分片。[预训练记录](reports/results/README.md)（本地归档 `pretraining_408m.records.zip`）
+- 408M 后训练已暂停。Mac 留存 8K 最佳权重、10 份 LoRA adapter、小型固定复评题、指标与逐题输出。AutoDL 续存 final / best 权重，并用一份校验过的压缩包保留实际训练输入。加载路径、匹配的起点与 tokenizer 见 [权重索引](weights/index.json)。[实验与归档索引](reports/results/README.md#408m-后训练)
 
 - `python -m pretraining.prepare` 准备 FineWeb-Edu 语料。[`dataset/token_cache.py`](dataset/token_cache.py) 写入 uint16 分片并记录哈希；[`dataset/language_model_loader.py`](dataset/language_model_loader.py) 从内存或分片取训练窗口，返回输入 `[a, b, c]` 和对应目标 `[b, c, d]`。语料文件放在 `data/`。
 - 模型权重按 `weights/<研究>/<run>/` 保存。生成命令按权重索引（本地 `weights/index.json`）选模型和 tokenizer。逐次实验配置、指标和冻结源码见[原始结果索引](reports/results/README.md)。
@@ -71,8 +73,8 @@ python -m evaluation.final --checkpoint "$WEIGHT" --manifest "$TEST_MANIFEST" --
 | 开跑前 | 研究协议，同组 runs 共用一份，最终随研究归档 | 问题、对照组、唯一预期变化或共同改变的配方、固定条件、训练预算、seeds、开发集选择规则、主指标与实际 split。速度实验另记硬件、精度、计时范围、预热和重复次数。 |
 | 训练中 | 每个 run 自己的输出目录，预训练用 `--output` 指定 | run ID、smoke / pilot / 正式、实际配置、代码版本或源码哈希、数据 manifest 与 tokenizer 身份、起始权重。保留有 step 和累计 tokens 的训练曲线、各组 LR、周期 validation 及中断位置。 |
 | 收尾 | `reports/results/<研究>.records.zip`；入口见 [reports/results/README.md](reports/results/README.md) | 每个 run 的状态、实际预算、逐 seed 指标、选中了哪个 step 及理由。最终评分记录 split、评估 token 数或样本数、checkpoint 身份和评估设置。有独立 test 时在选定模型后评分；只有 validation 时就报告 validation。负结果、OOM 和中止条件保留能解释决定的记录。 |
-| 存权重 | `weights/<研究>/<run>/`，登记在 weights/index.json（本地 `weights/index.json`） | final、不同的 development-best、正式锁定项，以及加载所需的配置、tokenizer 和哈希。仅在远端时写明远端路径与核验状态。完整续训状态按下方保留规则处理。 |
-| 写结论 | 更新已有的三份报告中对应的一份 | 组件与训练配方进 ablations，规模、预算与生产预训练进 scaling_lab，自定义频率 RoPE、quarter-cosine 等进 innovative_experiments。写对照、效应大小、适用条件、采用决定及证据位置。 |
+| 存权重 | `weights/<研究>/<run>/`，登记在 weights/index.json（本地 `weights/index.json`） | 默认留 best 或 last 一份，以及加载所需的配置、tokenizer 和哈希。两份各有明确用途时才同时保留，并记录原因。其他评估点的步数、指标和输出留在证据归档。仅在远端时写明远端路径与核验状态。完整续训状态按下方保留规则处理。 |
+| 写结论 | 更新对应报告和实验归档 | 组件与训练配方进 ablations，TinyStories 规模与预算进 scaling_lab，自定义频率 RoPE、quarter-cosine 等进 innovative_experiments。408M 生产预训练与 Base 对照沿用其证据归档。SFT 详录放在本地独立复盘 PDF，原稿与证据随 408M 后训练归档保存。 |
 
 `pretraining.train` 会在输出目录写实际配置、训练指标、周期 validation、完成结果，并在正常完成时调用权重归档器。独立 test、研究归档打包、更新结果目录和权重索引、写报告都要另行完成。更新证据包时保留旧成员，校验新增成员的大小和 SHA-256，更新包内 `CONTENTS.json`；新增归档或变更历史别名时同步更新 catalog.json（本地 `reports/results/catalog.json`），核对包内可读后再清理工作副本。
 
@@ -84,9 +86,9 @@ python -m evaluation.final --checkpoint "$WEIGHT" --manifest "$TEST_MANIFEST" --
 
 ## Checkpoint retention
 
-正在训练或中断时保留一份可完整恢复的 rolling latest（包括模型、优化器、调度、RNG 与数据游标）。每个完成的 run 保留 final、与 final 不同的 development-best，以及正式锁定的评估权重和匹配的模型配置、tokenizer、源码身份。明确续训或做 exact-resume 验证时，可在 run 内的 `checkpoint_retention.json` 指定 `keep_full_state`、`reason` 和 `release_when`。本次 LR A/B 的两份完整 endpoint 保存在原服务器，本地保留推理权重。
+正在训练或中断时保留一份可完整恢复的 rolling latest（包括模型、优化器、调度、RNG 与数据游标）。完成的 run 默认归档一份模型权重及匹配的配置、tokenizer 和源码身份。按开发集选定模型的 run 留 best，固定终点对照或没有开发集选模的 run 留 last。仅在两份权重都有独立用途时同时留存，并记录用途。同一份权重兼作 best 和 last 时只保存一份，两个角色均登记。其他评估点留存步数、结果和逐题输出。明确续训或做 exact-resume 验证时，可在 run 内的 `checkpoint_retention.json` 指定 `keep_full_state`、`reason` 和 `release_when`。本次 LR A/B 的两份完整 endpoint 保存在原服务器，本地保留推理权重。
 
-开跑前分别预算远端和本地的峰值、归档后占用及原子写入所需的余量。新 run 要写带完成状态和步数预算的 manifest 或 result。归档须等训练与最终评估完成，核对预期 run 数、final 步数和锁定项，重新加载并逐项比较参数、buffers 与保留元数据，严格加载对应模型并比较固定输入输出。哈希和恢复映射核验完成后才释放旧状态；遇到未完成、未识别或核验失败的文件，保留原件与错误记录。
+开跑前分别预算远端和本地的峰值、归档后占用及原子写入所需的余量。新 run 要写带完成状态和步数预算的 manifest 或 result。归档须等训练与最终评估完成，核对预期 run 数、拟保留检查点的步数和对应结果，重新加载并逐项比较参数、buffers 与保留元数据，严格加载对应模型并比较固定输入输出。哈希和恢复映射核验完成后才释放旧状态；遇到未完成、未识别或核验失败的文件，保留原件与错误记录。
 
 `pretraining.train` 在完成时直接调用归档器。对其他前台训练程序可用下列入口。自定义模型通过 `--factory 模块名:函数名` 或 `--factory 文件路径:函数名` 提供匹配的验证工厂。预训练归档可用 `--factory pretraining.model:archive_factory` 单独重试。命令中的尖括号表示要替换的参数。
 

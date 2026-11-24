@@ -1,11 +1,10 @@
-"""Adopted execution implementations and selectable training backends."""
-from contextlib import contextmanager
+"""Shared model execution variants; tensor kernels live in kernels/."""
 import torch
 from torch.nn import functional as F
 from kernels.attention import attention as attention_core
 from models.gpt import CausalSelfAttention, MoEFeedForward, SwiGLUFeedForward, TransformerBlock
-
-
+from utils.profiling import region
+#MoE相关的一些小优化～
 class ExpertBatchedMoE(MoEFeedForward):
     def forward(self, x):
         flat = x.reshape(-1, x.shape[-1])
@@ -36,8 +35,13 @@ class ExpertBatchedMoE(MoEFeedForward):
         return output.reshape_as(x), aux
 
 
-def swiglu(x, gate_weight, up_weight, down_weight):
-    return F.linear(F.silu(F.linear(x, gate_weight)) * F.linear(x, up_weight), down_weight)
+def swiglu(x, gate_weight, up_weight, down_weight,
+           gate_bias=None, up_bias=None, down_bias=None):
+    return F.linear(
+        F.silu(F.linear(x, gate_weight, gate_bias)) * F.linear(x, up_weight, up_bias),
+        down_weight,
+        down_bias,
+    )
 
 
 _compiled_swiglu = None
@@ -50,36 +54,35 @@ class CompiledSwiGLU(SwiGLUFeedForward):
             # Compile the arithmetic, not data-dependent routing or logging.
             # A function wrapper preserves all state-dict/optimizer names.
             _compiled_swiglu = torch.compile(swiglu, fullgraph=True, dynamic=True)
-        return _compiled_swiglu(x, self.gate_proj.weight, self.up_proj.weight,
-                               self.down_proj.weight)
+        return _compiled_swiglu(
+            x,
+            self.gate_proj.weight,
+            self.up_proj.weight,
+            self.down_proj.weight,
+            self.gate_proj.bias,
+            self.up_proj.bias,
+            self.down_proj.bias,
+        )
 
 
 def build_compiled_swiglu(d_model, d_ff, *, activation, ffn_bias):
+    if activation != 'swiglu':
+        raise ValueError("CompiledSwiGLU requires activation='swiglu'")
     return CompiledSwiGLU(d_model, d_ff, bias=False if ffn_bias is None else ffn_bias)
 
 
-
-@contextmanager
-def model_region(name, tensor):
-    with torch.profiler.record_function(name):
-        if tensor.is_cuda:
-            torch.cuda.nvtx.range_push(name)
-        try:
-            yield
-        finally:
-            if tensor.is_cuda:
-                torch.cuda.nvtx.range_pop()
-
 class ProfiledBlock(TransformerBlock):
     def forward(self, x, past_kv=None, use_cache=False):
-        with model_region('attention_with_projections', x):
+        with region('attention_with_projections', x.is_cuda):
             value = self.attention(self.norm1(x), past_kv, use_cache)
         value, cache = value if use_cache else (value, None)
         x = x + value
-        with model_region('MoE_MLP' if self.use_moe else 'dense_MLP', x):
-            value = self.ffn(self.norm2(x))
-        value, aux = value if self.use_moe else (value, x.new_zeros((),dtype=torch.float32))
+        ffn_input = self.norm2(x) if self.use_ffn_norm else x
+        with region('MoE_MLP' if self.use_moe else 'dense_MLP', x.is_cuda):
+            value = self.ffn(ffn_input)
+        value, aux = value if self.use_moe else (value, x.new_zeros((), dtype=torch.float32))
         return x + value, cache, aux
+
 
 class Attention(CausalSelfAttention):
     def __init__(self, *args, backend, **kwargs):
@@ -87,16 +90,22 @@ class Attention(CausalSelfAttention):
         self.backend = backend
 
     def forward(self, x, past_kv=None, use_cache=False):
-        if past_kv is not None or use_cache:
-            # Generation keeps the original complete-prefix cache implementation.
+        if past_kv is not None or use_cache or self.sliding_window is not None:
+            # Generation and sliding windows keep the original attention path.
             return super().forward(x, past_kv, use_cache)
         B, T, C = x.shape
         q = self.W_q(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
         k = self.W_k(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
         v = self.W_v(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
-        q = self.rope(self.Q_norm(q)).to(v.dtype)
-        k = self.rope(self.K_norm(k)).to(v.dtype)
-        with model_region('attention_core', x):
+        if self.qk_norm:
+            q = self.Q_norm(q)
+            k = self.K_norm(k)
+        if self.use_rope:
+            q = self.rope(q)
+            k = self.rope(k)
+        q = q.to(v.dtype)
+        k = k.to(v.dtype)
+        with region('attention_core', x.is_cuda):
             out = attention_core(q, k, v, backend=self.backend,
                                  is_causal=True, enable_gqa=self.n_rep != 1)
         return self.W_o(out.transpose(1, 2).reshape(B, T, C))

@@ -120,8 +120,6 @@ class ModelTest(unittest.TestCase):
             assert logits.shape == (batch_size, 4, 271)
             assert torch.isfinite(logits).all()
 
-            print(f"Batch size {batch_size}: {logits.shape}")
-
         token_ids = torch.randint(0, 271, (2, 4))
         logits = model(token_ids)
 

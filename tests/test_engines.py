@@ -5,11 +5,38 @@ from unittest.mock import patch
 
 import torch
 
-from engines.training import training_steps, evaluate_batches
+from engines.training import (
+    clip_gradients,
+    evaluate_batches,
+    get_lr,
+    optimizer_step,
+    training_steps,
+)
 from inference.generate import generate, generate_cached
 
 
 class TrainingEngineTests(unittest.TestCase):
+    def test_optimizer_step_keeps_unequal_microbatch_token_weights(self):
+        torch.manual_seed(27)
+        reference = torch.nn.Linear(3, 2)
+        actual = copy.deepcopy(reference)
+        x = torch.randn(5, 3)
+        targets = torch.tensor([0, 1, 0, 1, -100])
+        expected_optimizer = torch.optim.SGD(reference.parameters(), lr=.1)
+        optimizer = torch.optim.SGD(actual.parameters(), lr=.1)
+        expected_optimizer.zero_grad()
+        torch.nn.functional.cross_entropy(reference(x), targets).backward()
+        expected_optimizer.step()
+
+        def losses():
+            for first, end in ((0, 3), (3, 5)):
+                yield torch.nn.functional.cross_entropy(actual(x[first:end]), targets[first:end],
+                                                        reduction='sum') / 4
+
+        optimizer_step(optimizer, losses())
+        for p, q in zip(reference.parameters(), actual.parameters()):
+            torch.testing.assert_close(p, q)
+
     def test_optimizer_groups_schedule_and_clipping_match_direct_updates(self):
         torch.manual_seed(7)
         reference = torch.nn.Linear(3, 2)
@@ -93,6 +120,30 @@ class TrainingEngineTests(unittest.TestCase):
         self.assertFalse(model.training)
         for key, value in original.items():
             torch.testing.assert_close(value, model.state_dict()[key], rtol=0, atol=0)
+
+    def test_optimizer_step_rejects_empty_losses(self):
+        model = torch.nn.Linear(2, 2)
+        optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+        with self.assertRaisesRegex(ValueError, "at least one loss"):
+            optimizer_step(optimizer, [])
+
+    def test_get_lr_handles_zero_warmup_and_clamped_tail(self):
+        self.assertAlmostEqual(get_lr(0, 0, 0.01, 10, min_lr=0.001), 0.01)
+        self.assertAlmostEqual(get_lr(10, 0, 0.01, 10, min_lr=0.001), 0.001)
+        self.assertAlmostEqual(get_lr(25, 2, 0.01, 10, min_lr=0.001), 0.001)
+        self.assertAlmostEqual(get_lr(5, 5, 0.01, 5, min_lr=0.001), 0.01)
+        self.assertAlmostEqual(get_lr(6, 5, 0.01, 5, min_lr=0.001), 0.001)
+
+    def test_clip_gradients_scales_and_rejects_nonfinite(self):
+        p = torch.nn.Parameter(torch.ones(2))
+        p.grad = torch.tensor([3.0, 4.0])
+        clip_gradients([p], max_norm=2.5)
+        self.assertAlmostEqual(p.grad.norm().item(), 2.5, places=5)
+        with self.assertRaisesRegex(ValueError, "positive"):
+            clip_gradients([p], max_norm=0)
+        p.grad = torch.tensor([float("nan"), 1.0])
+        with self.assertRaises(RuntimeError):
+            clip_gradients([p], max_norm=1.0)
 
 
 class InferenceEngineTests(unittest.TestCase):

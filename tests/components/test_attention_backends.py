@@ -5,6 +5,8 @@ from unittest.mock import patch
 import torch
 import torch.nn.functional as F
 
+import kernels.triton_attention as triton_attention_module
+from kernels.attention import attention as attention_core
 from models.gpt import CausalSelfAttention, GPT
 
 
@@ -101,6 +103,33 @@ class AttentionBackendTests(unittest.TestCase):
             with self.assertRaisesRegex(NotImplementedError, "kernels.triton_attention"):
                 attention(torch.randn(1, 3, 16))
             sdpa.assert_not_called()
+
+    def test_is_causal_and_attn_mask_are_mutually_exclusive(self):
+        q = torch.randn(1, 2, 4, 8)
+        k = torch.randn(1, 2, 4, 8)
+        v = torch.randn(1, 2, 4, 8)
+        mask = torch.ones(4, 4, dtype=torch.bool)
+        for backend in ("manual", "sdpa", "triton"):
+            with self.subTest(backend=backend):
+                with self.assertRaisesRegex(ValueError, "is_causal"):
+                    attention_core(q, k, v, backend=backend, attn_mask=mask, is_causal=True)
+
+    def test_triton_backend_expands_gqa_kv_heads_before_dispatch(self):
+        q = torch.randn(1, 4, 3, 8)
+        k = torch.randn(1, 2, 3, 8)
+        v = torch.randn(1, 2, 3, 8)
+        captured = {}
+
+        def fake_triton(q_arg, k_arg, v_arg, *, attn_mask=None, is_causal=False):
+            captured["shapes"] = (q_arg.shape, k_arg.shape, v_arg.shape)
+            captured["is_causal"] = is_causal
+            return torch.zeros_like(q_arg)
+
+        with patch.object(triton_attention_module, "attention", side_effect=fake_triton):
+            out = attention_core(q, k, v, backend="triton", is_causal=True, enable_gqa=True)
+        self.assertEqual(out.shape, q.shape)
+        self.assertEqual(captured["shapes"], ((1, 4, 3, 8), (1, 4, 3, 8), (1, 4, 3, 8)))
+        self.assertTrue(captured["is_causal"])
 
 
 if __name__ == "__main__":

@@ -63,6 +63,20 @@ class OptimizerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "partition"):
             resumed.load_state_dict(invalid)
 
+    def test_muon_skips_parameters_without_gradient(self):
+        from engines.optimizers import SingleDeviceMuon
+
+        active = torch.nn.Parameter(torch.randn(4, 4))
+        idle = torch.nn.Parameter(torch.randn(4, 4))
+        idle_before = idle.detach().clone()
+        active.grad = torch.randn_like(active)
+        opt = SingleDeviceMuon([active, idle], lr=0.02, weight_decay=0.01)
+        opt.step()
+        self.assertIsNone(idle.grad)
+        self.assertNotIn(idle, opt.state)
+        torch.testing.assert_close(idle, idle_before, rtol=0, atol=0)
+        self.assertIn(active, opt.state)
+
 
 
 if __name__ == "__main__":

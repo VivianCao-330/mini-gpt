@@ -36,6 +36,7 @@ class TokenStream:
     def __init__(self, manifest_path, split, context_length, seed=42, verify=True, *, sequential=False):
         self.path = Path(manifest_path)
         self.manifest = json.loads(self.path.read_text())
+        self.manifest_sha256 = digest(self.path)
         if self.manifest['status'] != 'completed':
             raise ValueError('Data manifest is incomplete')
         self.shards = self.manifest['splits'][split]
@@ -56,15 +57,32 @@ class TokenStream:
             if verify and digest(path) != shard['sha256']:
                 raise ValueError(f'Corrupt shard: {path}')
 
+    @staticmethod
+    def _close_memmap(mapped):
+        mmap_obj = getattr(mapped, '_mmap', None)
+        if mmap_obj is not None:
+            mmap_obj.close()
+
+    def close(self):
+        while self.maps:
+            _, mapped = self.maps.popitem(last=False)
+            self._close_memmap(mapped)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
     def read(self, start, count):
         parts = []
         while count:
             i = int(np.searchsorted(self.ends, start, side='right'))
-            offset = start - (int(self.ends[i-1]) if i else 0)
+            offset = start - (int(self.ends[i - 1]) if i else 0)
             if i not in self.maps:
                 if len(self.maps) >= 4:
                     _, old = self.maps.popitem(last=False)
-                    old._mmap.close()
+                    self._close_memmap(old)
                 self.maps[i] = np.memmap(self.path.parent / self.shards[i]['path'],
                                          mode='r', dtype='<u2')
             self.maps.move_to_end(i)
@@ -91,7 +109,7 @@ class TokenStream:
 
     def state_dict(self):
         return dict(cursor=self.cursor, seed=self.seed, context_length=self.length,
-                    manifest_sha256=digest(self.path))
+                    manifest_sha256=self.manifest_sha256)
 
     def load_state_dict(self, state):
         expected = self.state_dict()

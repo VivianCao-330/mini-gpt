@@ -1,24 +1,9 @@
 """Write immutable uint16 token shards and publish their integrity metadata."""
-import hashlib
-import json
 from pathlib import Path
 
 import numpy as np
 
-
-def digest(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as stream:
-        for block in iter(lambda: stream.read(8 * 1024 * 1024), b''):
-            h.update(block)
-    return h.hexdigest()
-
-
-def write_json(path, obj):
-    path = Path(path)
-    temporary = path.with_suffix(path.suffix + '.tmp')
-    temporary.write_text(json.dumps(obj, indent=2) + '\n')
-    temporary.replace(path)
+from utils.io import atomic_write_json as write_json, sha256_file as digest
 
 
 class ShardWriter:

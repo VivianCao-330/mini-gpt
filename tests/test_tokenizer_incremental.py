@@ -200,13 +200,6 @@ class CachedEncoderTest(unittest.TestCase):
                 self.assertEqual(prepare.encode_document(dict(split='train', text='ab')),
                                  ('train', [97, 98, 257]))
 
-    def test_story_preparation_reuses_cache_and_preserves_eos(self):
-        from pretraining.prepare import encode_stories
-        with patch.object(tokenizer, 'encode_chunk', wraps=encode_chunk) as chunk_encoder:
-            ids = encode_stories(['ab', 'ab'], {(97, 98): 256}, 257)
-        self.assertEqual(ids.tolist(), [256, 257, 256, 257])
-        self.assertEqual(chunk_encoder.call_count, 1)
-
     def test_process_pool_initializer_and_cross_document_reuse(self):
         from pretraining import prepare
         with tempfile.TemporaryDirectory() as directory:

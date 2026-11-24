@@ -74,8 +74,6 @@ class BoundedKvTest(unittest.TestCase):
                         == layer_cache["next_position"]
                     )
 
-            print(f"Window {window}: passed")
-
 
         test_window(1)
         test_window(3)
@@ -110,8 +108,6 @@ class BoundedKvTest(unittest.TestCase):
                 atol=1e-5,
                 rtol=1e-5
             )
-
-            print("Chunked KV-cache test passed!")
 
 
         test_chunks()

@@ -2,36 +2,44 @@
 import argparse
 import json
 import math
-import numpy as np
 from pathlib import Path
+
+import numpy as np
 import torch
 import torch.nn.functional as F
-from engines.checkpoints import sha256
-from inference.generate import load_model, verify_tokenizer_hash
+
+from inference.loading import load_model, verify_tokenizer_hash
+from utils.io import atomic_write_json, sha256_file as sha256
 
 
-def write(path,value):
-    p=Path(path);tmp=p.with_suffix(p.suffix+'.tmp')
-    tmp.write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n');tmp.replace(p)
+def write(path, value):
+    atomic_write_json(path, value, ensure_ascii=False)
+
 
 def clean_windows(rows, documents, token_count):
     """Reject a window when any input OR target token belongs to an excluded doc."""
-    excluded=np.zeros(token_count,dtype=bool)
+    excluded = np.zeros(token_count, dtype=bool)
     for doc in documents:
         if doc['exclude_from_screened_subset']:
-            excluded[doc['start']:doc['stop']]=True
-    prefix=np.concatenate(([0],np.cumsum(excluded,dtype=np.int64)))
-    return [r for r in rows if prefix[r['offset']+r['count']+1]==prefix[r['offset']]]
+            excluded[doc['start']:doc['stop']] = True
+    prefix = np.concatenate(([0], np.cumsum(excluded, dtype=np.int64)))
+    return [r for r in rows if prefix[r['offset'] + r['count'] + 1] == prefix[r['offset']]]
+
 
 def score(rows):
-    count=sum(r['count'] for r in rows)
-    ce=sum(r['nll_sum'] for r in rows)/count if count else None
-    return dict(tokens=count,windows=len(rows),ce=ce,
-                perplexity=math.exp(ce) if ce is not None else None)
+    count = sum(r['count'] for r in rows)
+    ce = sum(r['nll_sum'] for r in rows) / count if count else None
+    return dict(
+        tokens=count,
+        windows=len(rows),
+        ce=ce,
+        perplexity=math.exp(ce) if ce is not None else None,
+    )
+
 
 def evaluate(model, stream, context):
     total = int(stream.ends[-1])
-    nll, targets = 0., 0
+    nll, targets = 0.0, 0
     device = next(model.parameters()).device
     with torch.inference_mode():
         for start in range(0, total - 1, context):
@@ -50,7 +58,11 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--manifest', type=Path, required=True)
     p.add_argument('--split', choices=['validation', 'test'], required=True)
-    p.add_argument('--architecture', choices=['auto', 'gpt', 'modern', 'research', 'frequency', 'pretraining'], default='auto')
+    p.add_argument(
+        '--architecture',
+        choices=['auto', 'gpt', 'modern', 'research', 'frequency', 'pretraining'],
+        default='auto',
+    )
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--context-length', type=int)
     p.add_argument('--device', default='cpu', choices=['cpu', 'cuda', 'mps'])
@@ -69,11 +81,19 @@ def main():
     if context is None or context < 1:
         p.error('Supply a positive context-length')
     from dataset.language_model_loader import TokenStream
-    stream = TokenStream(a.manifest, a.split, context, 0, verify=True, sequential=True)
-    result = dict(evaluate(model, stream, context), split=a.split,
-                  checkpoint_sha256=sha256(a.checkpoint), data_sha256=sha256(a.manifest),
-                  architecture=architecture, context_length=context, precision='float32', device=a.device,
-                  tokenizer_sha256_verified=bool(config['tokenizer_sha256']))
+
+    with TokenStream(a.manifest, a.split, context, 0, verify=True, sequential=True) as stream:
+        result = dict(
+            evaluate(model, stream, context),
+            split=a.split,
+            checkpoint_sha256=sha256(a.checkpoint),
+            data_sha256=sha256(a.manifest),
+            architecture=architecture,
+            context_length=context,
+            precision='float32',
+            device=a.device,
+            tokenizer_sha256_verified=bool(config['tokenizer_sha256']),
+        )
     a.output.parent.mkdir(parents=True, exist_ok=True)
     with a.output.open('x') as f:
         json.dump(result, f, indent=2)

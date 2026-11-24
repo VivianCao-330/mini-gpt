@@ -17,6 +17,19 @@ from dataset.token_cache import ShardWriter, digest, write_json
 
 
 class ModelLoadingTests(unittest.TestCase):
+    def test_research_component_options_stay_in_research_factory(self):
+        from models.frequency_rope import make_legacy_rope_model
+        config = dict(vocab_size=23, d_model=16, n_heads=4, d_ff=24, n_layers=2,
+                      qk_norm=True, norm_type='layer', norm_bias=True,
+                      attention_bias=True, head_bias=True, learnable_rope=True)
+        model = make_legacy_rope_model(config).eval()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'research.pt'
+            torch.save(dict(config=config, model=model.state_dict()), path)
+            restored, _, _, _ = load_model(path, architecture='research')
+            tokens = torch.tensor([[1, 2, 3, 4]])
+            torch.testing.assert_close(restored(tokens), model(tokens), rtol=0, atol=0)
+
     def test_architectures_roundtrip_and_ambiguous_config_rejected(self):
         c = dict(vocab_size=257, d_model=16, n_heads=4, d_ff=24, n_layers=2)
         pre = dict(c, n_kv_heads=2, expert_d_ff=12, num_experts=4, top_k=2)
@@ -107,3 +120,23 @@ class ModelLoadingTests(unittest.TestCase):
                 else:
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(json.loads(output.read_text())['targets'], 4)
+
+    def test_gpt_config_validation_and_from_config_roundtrip(self):
+        from models.config import GPTConfig
+
+        cfg = GPTConfig(
+            vocab_size=32, d_model=16, n_heads=4, d_ff=32, n_layers=2,
+            activation='swiglu', qk_norm=True, n_kv_heads=2, use_moe=True,
+            num_selectable_experts=4, num_shared_experts=1, top_k=2,
+        )
+        self.assertEqual(GPTConfig.from_dict(cfg.to_dict(), strict=True), cfg)
+        torch.manual_seed(0)
+        from_cfg = GPT.from_config(cfg)
+        torch.manual_seed(0)
+        direct = GPT(**cfg.to_dict())
+        tokens = torch.tensor([[1, 2, 3, 4]])
+        torch.testing.assert_close(from_cfg(tokens), direct(tokens), rtol=0, atol=0)
+        with self.assertRaisesRegex(ValueError, 'Unknown GPTConfig'):
+            GPTConfig.from_dict(dict(cfg.to_dict(), bogus=1), strict=True)
+        with self.assertRaisesRegex(ValueError, 'divisible'):
+            GPTConfig(vocab_size=32, d_model=15, n_heads=4, d_ff=32, n_layers=1)

@@ -1,7 +1,14 @@
 import unittest
+from unittest.mock import patch
 import torch
-from models.gpt import MoEFeedForward
-from pretraining.execution import CompiledSwiGLU, ExpertBatchedMoE
+from models.gpt import CausalSelfAttention, MoEFeedForward, SwiGLUFeedForward, moe_model_kwargs
+from models.execution import (
+    Attention,
+    CompiledSwiGLU,
+    ExpertBatchedMoE,
+    ProfiledBlock,
+    build_compiled_swiglu,
+)
 from pretraining.model import PretrainingGPT
 
 
@@ -52,6 +59,41 @@ class FastMoETest(unittest.TestCase):
         for name, parameter in model.state_dict().items():
             torch.testing.assert_close(parameter, state[name], rtol=0, atol=0)
         model.load_state_dict(state, strict=True)
+
+    def test_compiled_swiglu_preserves_bias_and_rejects_other_activations(self):
+        with self.assertRaisesRegex(ValueError, "swiglu"):
+            build_compiled_swiglu(16, 24, activation='relu', ffn_bias=False)
+        torch.manual_seed(7)
+        reference = SwiGLUFeedForward(16, 24, bias=True)
+        compiled = build_compiled_swiglu(16, 24, activation='swiglu', ffn_bias=True)
+        compiled.load_state_dict(reference.state_dict(), strict=True)
+        x = torch.randn(2, 5, 16)
+        with patch('models.execution._compiled_swiglu', None), \
+             patch('models.execution.torch.compile', side_effect=lambda fn, **kw: fn):
+            actual = compiled(x)
+        torch.testing.assert_close(actual, reference(x))
+
+    def test_execution_attention_and_profiled_block_support_general_options(self):
+        torch.manual_seed(11)
+        x = torch.randn(2, 6, 16)
+        for kwargs in (
+            dict(use_rope=False, qk_norm=False, sliding_window=None),
+            dict(use_rope=True, qk_norm=False, sliding_window=3),
+        ):
+            with self.subTest(**kwargs):
+                ref = CausalSelfAttention(16, 4, n_kv_heads=2, **kwargs)
+                fast = Attention(16, 4, n_kv_heads=2, backend='sdpa', **kwargs)
+                fast.load_state_dict(ref.state_dict(), strict=True)
+                torch.testing.assert_close(fast(x), ref(x), rtol=2e-5, atol=2e-6)
+        block = ProfiledBlock(16, 4, 24, use_ffn_norm=False, activation='swiglu')
+        out, cache, aux = block(x)
+        self.assertEqual(out.shape, x.shape)
+        self.assertIsNone(cache)
+        self.assertEqual(aux.item(), 0.0)
+        self.assertEqual(moe_model_kwargs({'use_moe': True})['num_selectable_experts'], 8)
+        pre = dict(vocab_size=32, d_model=16, n_heads=4, n_kv_heads=2,
+                   d_ff=24, expert_d_ff=12, n_layers=2, num_experts=4, top_k=2)
+        self.assertEqual(PretrainingGPT(pre, backend='triton').blocks[0].attention.backend, 'triton')
 
 
 

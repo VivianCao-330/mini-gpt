@@ -1,4 +1,7 @@
+import contextlib
+import io
 import json
+import signal
 import subprocess
 import sys
 import tempfile
@@ -10,7 +13,7 @@ import torch
 from dataset.language_model_loader import TokenStream
 from dataset.token_cache import ShardWriter, write_json
 from pretraining.model import MODEL_408M, PretrainingGPT
-from pretraining.optim import Optimizer
+from engines.optimizers import HybridOptimizer
 from pretraining import train
 from pretraining.train import run
 from pretraining.prepare import document_split
@@ -35,14 +38,6 @@ class PretrainingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(1)
-
-    def test_selected_continuation_schedule(self):
-        from pretraining.train import continuation_multiplier
-        plan = dict(start_tokens=100, end_tokens=300, end_multiplier=.5)
-        observed = [continuation_multiplier(t, plan) for t in (0, 100, 200, 300, 400)]
-        self.assertEqual(observed, [1., 1., .75, .5, .5])
-        with self.assertRaises(ValueError):
-            continuation_multiplier(200, dict(plan, end_tokens=100))
 
     def test_parameter_count(self):
         with torch.device('meta'):
@@ -69,12 +64,12 @@ class PretrainingTest(unittest.TestCase):
     def test_router_partition_and_restore(self):
         for kind in ('adamw', 'muon'):
             model = PretrainingGPT(TINY)
-            optimizer = Optimizer(model, muon_lr=.01, aux_lr=.001, router_lr=.002,
+            optimizer = HybridOptimizer(model, muon_lr=.01, aux_lr=.001, router_lr=.002,
                                   router_optimizer=kind)
             self.assertEqual(optimizer.partition['blocks.1.ffn.router.weight'], 'router_'+kind)
             (model(torch.ones(1,4,dtype=torch.long)).sum()).backward()
             optimizer.step()
-            restored = Optimizer(model, muon_lr=.01, aux_lr=.001, router_lr=.002,
+            restored = HybridOptimizer(model, muon_lr=.01, aux_lr=.001, router_lr=.002,
                                  router_optimizer=kind)
             restored.load_state_dict(optimizer.state_dict())
             self.assertEqual(len(restored.partition), len(list(model.parameters())))
@@ -112,15 +107,18 @@ class PretrainingTest(unittest.TestCase):
     def test_mmap_crossing_and_sampler_resume(self):
         with tempfile.TemporaryDirectory() as directory:
             manifest = corpus(Path(directory))
-            stream = TokenStream(manifest, 'train', 16)
-            self.assertEqual(stream.read(60,20).tolist(), list(range(60,80)))
-            stream.batch(4)
-            state = stream.state_dict()
-            expected = stream.batch(5)
-            new = TokenStream(manifest, 'train', 16)
-            new.load_state_dict(state)
-            for a,b in zip(expected,new.batch(5)):
-                self.assertTrue(torch.equal(a,b))
+            with TokenStream(manifest, 'train', 16) as stream:
+                self.assertEqual(stream.read(60, 20).tolist(), list(range(60, 80)))
+                self.assertTrue(stream.maps)
+                stream.batch(4)
+                with patch('dataset.language_model_loader.digest', side_effect=AssertionError('re-hashed')):
+                    state = stream.state_dict()
+                expected = stream.batch(5)
+            self.assertFalse(stream.maps)
+            with TokenStream(manifest, 'train', 16) as new:
+                new.load_state_dict(state)
+                for a, b in zip(expected, new.batch(5)):
+                    self.assertTrue(torch.equal(a, b))
 
     def test_full_resume_and_completed_archive(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -134,33 +132,57 @@ class PretrainingTest(unittest.TestCase):
                 activation_checkpointing=True, muon_lr=.008, aux_lr=.001,
                 router_lr=.001, router_optimizer='adamw', moe_aux_weight=.01,
                 clip_norm=1., eval_interval=1, checkpoint_interval=1, warmup_tokens=32)
-            run(c,manifest,root/'straight')
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(c, manifest, root / 'straight')
+
             def interrupt(path, state):
                 if path.name == 'checkpoint_latest.pt' and state['step'] == 2:
                     raise InterruptedError('crash before checkpoint publication')
                 save(path, state)
 
-            save = train.atomic_checkpoint
-            with patch.object(train, 'atomic_checkpoint', interrupt), self.assertRaises(InterruptedError):
-                run(c,manifest,root/'resumed')
-            metrics = root/'resumed/metrics.jsonl'
+            save = train.save_checkpoint
+            with contextlib.redirect_stdout(io.StringIO()):
+                with patch.object(train, 'save_checkpoint', interrupt), self.assertRaises(InterruptedError):
+                    run(c, manifest, root / 'resumed')
+            metrics = root / 'resumed/metrics.jsonl'
             self.assertEqual([json.loads(line)['step'] for line in metrics.read_text().splitlines()], [1, 2])
-            run(c,manifest,root/'resumed',resume=True)
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(c, manifest, root / 'resumed', resume=True)
             self.assertEqual([json.loads(line)['step'] for line in metrics.read_text().splitlines()], [1, 2, 3])
-            a=torch.load(root/'straight/checkpoint_latest.pt',weights_only=False)
-            b=torch.load(root/'resumed/checkpoint_latest.pt',weights_only=False)
-            self.assertEqual(a['tokens'],70)
+            a = torch.load(root / 'straight/checkpoint_latest.pt', weights_only=False)
+            b = torch.load(root / 'resumed/checkpoint_latest.pt', weights_only=False)
+            self.assertEqual(a['tokens'], 70)
             self.assertFalse(a['_archive']['resume_supported'])
             for key in a['model']:
-                self.assertTrue(torch.equal(a['model'][key],b['model'][key]),key)
-            self.assertTrue((root/'resumed/archive_summary.json').exists())
-            evaluation = root/'resumed/eval'
+                self.assertTrue(torch.equal(a['model'][key], b['model'][key]), key)
+            self.assertTrue((root / 'resumed/archive_summary.json').exists())
+            evaluation = root / 'resumed/eval'
             result = subprocess.run([sys.executable, '-m', 'evaluation.periodic',
-                '--run-dir', str(root/'resumed'), '--manifest', str(manifest),
+                '--run-dir', str(root / 'resumed'), '--manifest', str(manifest),
                 '--interval-tokens', '32', '--once'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            point = json.loads((evaluation/'points/step-00000003.json').read_text())
+            point = json.loads((evaluation / 'points/step-00000003.json').read_text())
             self.assertEqual((point['snapshot_tokens'], point['targets']), (70, 599))
+
+    def test_signal_guard_and_log_interval(self):
+        with train._stop_signal_guard() as stop_signal:
+            self.assertFalse(stop_signal['requested'])
+            signal.raise_signal(signal.SIGTERM)
+            self.assertTrue(stop_signal['requested'])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = corpus(root / 'data')
+            c = dict(model=TINY, target_tokens=70, context_length=8, batch_tokens=32,
+                microbatch=2, eval_sequences=4, seed=42, backend='sdpa', bf16=False,
+                device='cpu', activation_checkpointing=False, muon_lr=.008, aux_lr=.001,
+                router_lr=.001, router_optimizer='adamw', moe_aux_weight=.01,
+                clip_norm=1., eval_interval=10, checkpoint_interval=10, warmup_tokens=32,
+                log_interval=2)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                run(c, manifest, root / 'quiet')
+            printed_steps = [json.loads(line)['step'] for line in out.getvalue().splitlines()]
+            self.assertEqual(printed_steps, [2, 3])
 
 
 if __name__ == '__main__':

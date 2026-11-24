@@ -2,7 +2,8 @@
 from functools import partial
 import torch
 from torch import nn
-from .execution import Attention, ExpertBatchedMoE, ProfiledBlock, build_compiled_swiglu
+from kernels.attention import ATTENTION_BACKENDS
+from models.execution import Attention, ExpertBatchedMoE, ProfiledBlock, build_compiled_swiglu
 from torch.utils.checkpoint import checkpoint
 from models.gpt import MoEFeedForward, TokenEmbedding, RMSNorm, build_ffn
 
@@ -17,7 +18,7 @@ class PretrainingGPT(nn.Module):
         super().__init__()
         self.config = dict(config)
         self.activation_checkpointing = activation_checkpointing
-        if backend not in ('sdpa', 'flash', 'manual'):
+        if backend not in ATTENTION_BACKENDS:
             raise ValueError('Unknown attention backend')
         if moe_backend not in ('reference', 'expert_batched'):
             raise ValueError('Unknown MoE execution backend')

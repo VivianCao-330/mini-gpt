@@ -2,7 +2,6 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
-import hashlib
 import importlib
 import importlib.util
 import inspect
@@ -10,11 +9,19 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import tempfile
 import time
 
 import torch
+
+from utils.io import (
+    atomic_write_json,
+    publish_file,
+    sha256_file as sha256,
+    sync_dir as _sync_dir,
+)
 
 
 FORMAT = 'mini_gpt_weights_v1'
@@ -28,35 +35,14 @@ class ArchiveError(RuntimeError):
     pass
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with Path(path).open('rb') as stream:
-        for block in iter(lambda: stream.read(4 * 1024 * 1024), b''):
-            h.update(block)
-    return h.hexdigest()
-
-
-def _sync_dir(path):
-    fd = os.open(path, os.O_RDONLY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+@contextmanager
+def _publish_file(path, mode):
+    with publish_file(path, mode, sync=True) as pair:
+        yield pair
 
 
 def _json_write(path, value):
-    path = Path(path)
-    fd, name = tempfile.mkstemp(prefix='.' + path.name, suffix='.tmp', dir=path.parent)
-    try:
-        with os.fdopen(fd, 'w') as stream:
-            json.dump(value, stream, indent=2, allow_nan=False)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(name, path)
-        _sync_dir(path.parent)
-    finally:
-        if os.path.exists(name):
-            os.unlink(name)
+    atomic_write_json(path, value, allow_nan=False, sync=True)
 
 
 @contextmanager
@@ -75,49 +61,64 @@ def study_lock(root):
 
 
 def _load(path):
+    # weights_only=True limits archival inputs to tensors and basic Python types.
     return torch.load(path, map_location='cpu', weights_only=True, mmap=True)
 
 
+def _read_json(path, default=None):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
 def _equal(a, b, label='checkpoint'):
-    if type(a) is not type(b):
-        raise ArchiveError(f'{label}: type changed')
-    if isinstance(a, torch.Tensor):
-        if a.layout != torch.strided or b.layout != torch.strided:
-            raise ArchiveError(f'{label}: unsupported tensor layout; retaining original')
-        if a.dtype != b.dtype or a.shape != b.shape or a.stride() != b.stride():
-            raise ArchiveError(f'{label}: dtype/shape/stride changed')
-        # Includes BF16, signed zero and NaN payloads; no numeric rounding.
-        raw = lambda x: x.detach().cpu().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes()
-        if raw(a) != raw(b):
-            raise ArchiveError(f'{label}: tensor bytes changed')
-    elif isinstance(a, dict):
-        if list(a) != list(b):
-            raise ArchiveError(f'{label}: keys changed')
-        for key in a:
-            _equal(a[key], b[key], f'{label}.{key}')
-        if hasattr(a, '_metadata') or hasattr(b, '_metadata'):
+    equal = type(a) is type(b)
+    if equal and isinstance(a, torch.Tensor):
+        def raw(x):
+            return x.detach().cpu().contiguous().reshape(-1).view(torch.uint8)
+
+        equal = (a.layout == b.layout == torch.strided and a.dtype == b.dtype
+                 and a.shape == b.shape and a.stride() == b.stride()
+                 and torch.equal(raw(a), raw(b)))
+    elif equal and isinstance(a, dict):
+        equal = list(a) == list(b)
+        if equal:
+            for key in a:
+                _equal(a[key], b[key], f'{label}.{key}')
             _equal(getattr(a, '_metadata', None), getattr(b, '_metadata', None), label + '._metadata')
-    elif isinstance(a, (list, tuple)):
-        if len(a) != len(b):
-            raise ArchiveError(f'{label}: length changed')
-        for i, (x, y) in enumerate(zip(a, b)):
-            _equal(x, y, f'{label}[{i}]')
-    elif isinstance(a, float):
-        import struct
-        if struct.pack('!d', a) != struct.pack('!d', b):
-            raise ArchiveError(f'{label}: float changed')
-    elif a != b:
-        raise ArchiveError(f'{label}: metadata changed')
+    elif equal and isinstance(a, (list, tuple)):
+        equal = len(a) == len(b)
+        if equal:
+            for i, (x, y) in enumerate(zip(a, b)):
+                _equal(x, y, f'{label}[{i}]')
+    elif equal:
+        equal = struct.pack('!d', a) == struct.pack('!d', b) if isinstance(a, float) else a == b
+    if not equal:
+        raise ArchiveError(f'{label}: content changed')
+
+
+def _write_verified(stream, state, path, *, fsync=True):
+    torch.save(state, stream)
+    stream.flush()
+    if fsync:
+        os.fsync(stream.fileno())
+    restored = torch.load(path, map_location='cpu', weights_only=False, mmap=True)
+    _equal(state, restored)
+    return restored
+
+
+def save_checkpoint(path, state, *, verify=True):
+    """Write and optionally reload-verify a checkpoint before atomically publishing it."""
+    with _publish_file(path, 'wb') as (temporary, stream):
+        if verify:
+            _write_verified(stream, state, temporary, fsync=False)
+        else:
+            torch.save(state, stream)
 
 
 def _optimizer_keys(state):
-    keys = set(state) & OPTIMIZER_KEYS
-    for key, value in state.items():
-        # Support separately named optimizer state_dicts; never touch config/model.
-        if key not in {'model', 'config', 'protocol'} and isinstance(value, dict):
-            if {'state', 'param_groups'} <= set(value):
-                keys.add(key)
-    return sorted(keys)
+    named = {key for key, value in state.items()
+             if key not in {'model', 'config', 'protocol'} and isinstance(value, dict)
+             and {'state', 'param_groups'} <= value.keys()}
+    return sorted((state.keys() & OPTIMIZER_KEYS) | named)
 
 
 def require_resumable(state):
@@ -128,24 +129,22 @@ def require_resumable(state):
 
 
 def default_factory(state):
-    """Current root GPT/ModernGPT only; frozen/custom models need --factory."""
+    """Build current GPT variants; research checkpoints supply their own factory."""
     config = state.get('config', {})
     model_config = config.get('model', config)
     architecture = str(config.get('architecture', 'GPT')).lower()
-    if architecture in {'modern', 'moderngpt'}:
-        from models.gpt import ModernGPT as Model
-    elif architecture in {'gpt', 'original'}:
-        from models.gpt import GPT as Model
-    else:
-        raise ArchiveError(f'Unsupported architecture {architecture}; supply an explicit factory')
+    from models.gpt import GPT, ModernGPT
+
+    model_cls = dict(modern=ModernGPT, moderngpt=ModernGPT, gpt=GPT, original=GPT).get(architecture)
+    if model_cls is None:
+        raise ArchiveError(f'Unsupported default architecture: {architecture}; pass --factory')
     if 'protocol' in state and 'factors' in state['protocol']:
         raise ArchiveError('RoPE study requires its frozen model factory')
-    parameters = inspect.signature(Model).parameters
-    # Do not silently discard known architecture options unsupported by this class.
+    parameters = inspect.signature(model_cls).parameters
     for key in ('attention_bias', 'head_bias', 'learnable_rope', 'norm_type', 'norm_bias', 'rope_shared_log'):
         if key in model_config and key not in parameters:
             raise ArchiveError(f'{key} requires the matching model factory')
-    model = Model(**{key: value for key, value in model_config.items() if key in parameters})
+    model = model_cls(**{key: value for key, value in model_config.items() if key in parameters})
     vocab = model_config['vocab_size']
     length = min(8, config.get('context_length', 8))
     inputs = (torch.arange(length, dtype=torch.long).reshape(1, -1) % vocab,)
@@ -168,7 +167,6 @@ def load_factory(spec):
 
 @torch.inference_mode()
 def _verify_model(before, after, factory):
-    # Preserve the caller's RNG stream; fixed eval inputs, no training updates.
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(0)
         model, args, kwargs = factory(before)
@@ -242,27 +240,38 @@ def _preflight_file(path, steps, completion):
     return state
 
 
+def _reconcile_previous_receipt(path, ledger_path, ledger, old_hash):
+    previous = ledger['files'].get(path.name)
+    if not previous:
+        return None
+    if old_hash == previous['sha256']:
+        previous['status'] = 'committed'
+        _json_write(ledger_path, ledger)
+        return previous
+    if previous['status'] != 'verified_pending' or old_hash != previous['source_sha256']:
+        raise ArchiveError(f'{path}: current hash differs from archive receipt')
+    temp_name = previous['temporary_name']
+    if (
+        Path(temp_name).name != temp_name
+        or not temp_name.startswith('.' + path.name)
+        or not temp_name.endswith('.archive.tmp')
+    ):
+        raise ArchiveError('Unsafe pending temporary path in receipt')
+    temp = path.parent / temp_name
+    if temp.exists():
+        if temp.is_symlink() or sha256(temp) != previous['sha256']:
+            raise ArchiveError(f'{temp}: unexpected pending archive; manual inspection required')
+        temp.unlink()
+    return None
+
+
 def _archive_file(path, steps, evidence, factory, completion):
     ledger_path = path.parent / 'checkpoint_archives.json'
-    ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {'schema': 1, 'files': {}}
+    ledger = _read_json(ledger_path, {'schema': 1, 'files': {}})
     old_hash = sha256(path)
-    previous = ledger['files'].get(path.name)
-    if previous:
-        if old_hash == previous['sha256']:
-            # A crash after atomic replace is recoverable from the durable receipt.
-            previous['status'] = 'committed'
-            _json_write(ledger_path, ledger)
-            return previous
-        if previous['status'] != 'verified_pending' or old_hash != previous['source_sha256']:
-            raise ArchiveError(f'{path}: current hash differs from archive receipt')
-        temp_name = previous['temporary_name']
-        if Path(temp_name).name != temp_name or not temp_name.startswith('.' + path.name) or not temp_name.endswith('.archive.tmp'):
-            raise ArchiveError('Unsafe pending temporary path in receipt')
-        temp = path.parent / temp_name
-        if temp.exists():
-            if temp.is_symlink() or sha256(temp) != previous['sha256']:
-                raise ArchiveError(f'{temp}: unexpected pending archive; manual inspection required')
-            temp.unlink()  # Original full checkpoint is still intact; safely reverify.
+    committed = _reconcile_previous_receipt(path, ledger_path, ledger, old_hash)
+    if committed is not None:
+        return committed
     before = _preflight_file(path, steps, completion)
     removed = _optimizer_keys(before)
     if not removed:
@@ -281,13 +290,7 @@ def _archive_file(path, steps, evidence, factory, completion):
     pending_written = False
     try:
         with os.fdopen(fd, 'wb') as stream:
-            torch.save(archived, stream)
-            stream.flush()
-            os.fsync(stream.fileno())
-        reloaded = _load(temp)
-        _equal({k: v for k, v in before.items() if k not in removed},
-               {k: v for k, v in reloaded.items() if k != '_archive'})
-        _equal(archived['_archive'], reloaded['_archive'])
+            reloaded = _write_verified(stream, archived, temp)
         verification = _verify_model(before, reloaded, factory)
         _unchanged(evidence)
         if path.is_symlink() or path.stat().st_nlink != 1 or sha256(path) != old_hash:
@@ -327,19 +330,17 @@ def _verify_original_identity(path, completion):
     if expected is None:
         return
     ledger_path = path.parent / 'checkpoint_archives.json'
-    previous = json.loads(ledger_path.read_text()).get('files', {}).get(path.name) if ledger_path.exists() else None
+    previous = _read_json(ledger_path, {'files': {}})['files'].get(path.name)
     current = sha256(path)
-    if previous:
-        if previous.get('source_sha256') != expected or current not in {expected, previous.get('sha256')}:
-            raise ArchiveError(f'{path}: original/current artifact identity mismatch')
-    elif current != expected:
-        raise ArchiveError(f'{path}: checkpoint differs from completion artifact hash')
+    valid = (previous.get('source_sha256') == expected and current in {expected, previous.get('sha256')}
+             if previous else current == expected)
+    if not valid:
+        raise ArchiveError(f'{path}: original/current artifact identity mismatch')
 
 
 def _archive_study(root, expected_runs, factory):
     if type(expected_runs) is not int or expected_runs < 1:
         raise ArchiveError('expected_runs must be a positive integer')
-    # Explicit study root only; never crawl the whole repository by default.
     folders = set()
     for dp, dirs, names in os.walk(root):
         dirs[:] = [d for d in dirs if not (Path(dp) / d).is_symlink()]
@@ -401,22 +402,7 @@ def verify_current_checkpoint(path):
     return receipt
 
 
-def archive_main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--results-root', type=Path, required=True)
-    parser.add_argument('--expected-runs', type=int, required=True)
-    parser.add_argument('--factory', help='Trusted module:function or file.py:function returning (model, args, kwargs)')
-    args = parser.parse_args()
-    try:
-        report = archive_completed(args.results_root, expected_runs=args.expected_runs, factory=load_factory(args.factory))
-    except Exception as error:
-        parser.exit(1, f'Archive failed; inspect archive_summary.json: {error}\n')
-    print(json.dumps({'status': report['status'], 'checkpoint_records': len(report['records'])}))
-
-
 def run(command, root, expected_runs, factory=None):
-    if not command:
-        raise ValueError('Missing foreground training command')
     with study_lock(root) as root:
         status = root / 'managed_execution.json'
         _json_write(status, {'status': 'training', 'command': command, 'time_unix': time.time()})
@@ -441,29 +427,34 @@ def run(command, root, expected_runs, factory=None):
 
 
 def main():
+    argv = sys.argv[1:]
+    archive_only = argv[:1] == ['archive']
+    if archive_only:
+        argv = argv[1:]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results-root', type=Path, required=True)
     parser.add_argument('--expected-runs', type=int, required=True)
     parser.add_argument('--factory')
     parser.add_argument('command', nargs=argparse.REMAINDER)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.expected_runs < 1:
         parser.error('--expected-runs must be positive')
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
-    if not command:
+    if not archive_only and not command:
         parser.error('Pass the foreground training command after --')
+    if archive_only and command:
+        parser.error('archive does not take a training command')
     try:
-        code = run(command, args.results_root, args.expected_runs, load_factory(args.factory))
+        factory = load_factory(args.factory)
+        if archive_only:
+            report = archive_completed(args.results_root, expected_runs=args.expected_runs, factory=factory)
+            print(json.dumps(dict(status=report['status'], checkpoint_records=len(report['records']))))
+            return
+        code = run(command, args.results_root, args.expected_runs, factory)
     except Exception as error:
-        parser.exit(1, f'Managed experiment failed: {error}\n')
-    if code:
-        print('Training/archive did not complete; inspect managed_execution.json. No failed run is reported as archived.')
+        parser.exit(1, f'Checkpoint operation failed: {error}\n')
     raise SystemExit(code)
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == 'archive':
-        del sys.argv[1]
-        archive_main()
-    else:
-        main()
+    main()

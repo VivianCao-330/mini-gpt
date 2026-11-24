@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import json
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -49,6 +50,41 @@ class Archival(unittest.TestCase):
         return path, state
     def call(self, n=1, factory_fn=factory):
         return archive.archive_completed(self.root, expected_runs=n, factory=factory_fn)
+    def test_save_checkpoint_verifies_before_replacing_and_cleans_temporary(self):
+        path, state = self.run_fixture()
+        archive.save_checkpoint(path, state)
+        archive._equal(state, archive._load(path))
+        original = archive.sha256(path)
+        save = torch.save
+
+        def corrupt(value, stream):
+            save(dict(value, step=2), stream)
+
+        with mock.patch.object(archive.torch, 'save', side_effect=corrupt):
+            with self.assertRaises(archive.ArchiveError):
+                archive.save_checkpoint(path, state)
+        self.assertEqual(archive.sha256(path), original)
+        self.assertFalse(list(path.parent.glob('.*.tmp')))
+        with mock.patch.object(archive.os, 'replace', side_effect=OSError('disk error')):
+            with self.assertRaises(OSError):
+                archive.save_checkpoint(path, dict(state, step=2))
+        self.assertEqual(archive.sha256(path), original)
+        self.assertFalse(list(path.parent.glob('.*.tmp')))
+
+    def test_both_cli_modes_use_the_same_archive_workflow(self):
+        path, _ = self.run_fixture()
+        options = ['--results-root', str(self.root), '--expected-runs', '1',
+                   '--factory', 'tests.test_checkpoint_archive:factory']
+        managed = subprocess.run([sys.executable, '-m', 'engines.checkpoints', *options,
+                                  '--', sys.executable, '-c', 'pass'], capture_output=True, text=True)
+        self.assertEqual(managed.returncode, 0, managed.stderr)
+        receipt = archive.verify_current_checkpoint(path)
+        standalone = subprocess.run([sys.executable, '-m', 'engines.checkpoints', 'archive', *options],
+                                     capture_output=True, text=True)
+        self.assertEqual(standalone.returncode, 0, standalone.stderr)
+        self.assertEqual(json.loads(standalone.stdout)['status'], 'completed')
+        self.assertEqual(archive.verify_current_checkpoint(path)['sha256'], receipt['sha256'])
+
     def test_roundtrip_all_fields_buffers_multiple_optimizers_idempotence(self):
         path, original = self.run_fixture(multiple=True)
         result_before = (path.parent/'result.json').read_bytes()
@@ -193,6 +229,13 @@ class Archival(unittest.TestCase):
         self.run_fixture()
         with archive.study_lock(self.root):
             with self.assertRaises(archive.ArchiveError): self.call()
+
+    def test_save_checkpoint_unverified_mode_and_unknown_default_architecture(self):
+        path, state = self.run_fixture()
+        archive.save_checkpoint(path, state, verify=False)
+        archive._equal(state, archive._load(path))
+        with self.assertRaisesRegex(archive.ArchiveError, 'Unsupported default architecture'):
+            archive.default_factory(dict(config=dict(architecture='unknown_arch')))
 
 
 if __name__=='__main__': unittest.main()

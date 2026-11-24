@@ -4,6 +4,25 @@ import math
 import torch
 
 from dataset.language_model_loader import batch  # Public training API.
+from utils.profiling import region  # Public profiling API.
+
+
+def optimizer_step(optimizer, losses, *, after_backward=None):
+    """One update from loss contributions already normalized by the caller."""
+    optimizer.zero_grad(set_to_none=True)
+    count = 0
+    is_cuda = False
+    for value in losses:
+        count += 1
+        is_cuda = value.is_cuda
+        with region('backward', is_cuda):
+            value.backward()
+    if count == 0:
+        raise ValueError("losses must yield at least one loss")
+    with region('optimizer', is_cuda):
+        if after_backward is not None:
+            after_backward()
+        optimizer.step()
 
 # Compatibility for callers of the initial engine module.
 def evaluate_batches(model, next_batch, loss_fn, count):
@@ -25,32 +44,26 @@ def synchronize(device):
 
 
 def get_lr(step, warmup_steps, peak_lr, total_steps, min_lr=0.0):
-    if step<=warmup_steps:
-        fraction=step/warmup_steps
-        return peak_lr*fraction
-    else:
-        progress=(step-warmup_steps)/(total_steps-warmup_steps)
-        cosine_decay=0.5*(1+math.cos(math.pi*progress))
-        return min_lr+(peak_lr-min_lr)*cosine_decay
+    if warmup_steps < 0 or total_steps < 1:
+        raise ValueError("warmup_steps must be nonnegative and total_steps positive")
+    if warmup_steps > 0 and step <= warmup_steps:
+        fraction = step / warmup_steps
+        return peak_lr * fraction
+    if total_steps <= warmup_steps:
+        return min_lr
+    progress = min(1.0, max(0.0, (step - warmup_steps) / (total_steps - warmup_steps)))
+    cosine_decay = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return min_lr + (peak_lr - min_lr) * cosine_decay
 
 
 @torch.no_grad()
 def clip_gradients(parameters, max_norm):
-    parameters=list(parameters)
     if max_norm <= 0:
         raise ValueError("max_norm must be positive")
-    squared_norm=0.0
-    for p in parameters:
-        if p.grad is not None:
-            squared_norm += (p.grad ** 2).sum().item()
-    total_norm=math.sqrt(squared_norm)
-    if not math.isfinite(total_norm):
-        raise RuntimeError("Non-finite gradient norm")
-    if total_norm>max_norm:
-        clip_coef=max_norm/(total_norm+1e-6)
-        for p in parameters:
-            if p.grad is not None:
-                p.grad.mul_(clip_coef)
+    parameters = [p for p in parameters if p.grad is not None]
+    if not parameters:
+        return
+    torch.nn.utils.clip_grad_norm_(parameters, max_norm, error_if_nonfinite=True)
 
 
 def accumulate_report(total, result, weight):
@@ -91,19 +104,20 @@ def training_steps(model, optimizer, steps, next_batch, loss_fn, *,
         model.train()
         if before_step is not None:
             before_step(step)
-        optimizer.zero_grad(set_to_none=True)
         report = None
-        for _ in range(accumulation_steps):
-            inputs = next_batch()
-            with torch.autocast(device_type="cuda",dtype=torch.bfloat16,enabled=use_bf16):
-                result = loss_fn(model, *inputs)
-            value = result[0] if isinstance(result, tuple) else result
-            if not torch.isfinite(value):
-                optimizer.zero_grad(set_to_none=True)
-                raise nonfinite_error(step)
-            (value / accumulation_steps).backward()
-            report = accumulate_report(report, result, 1.0 / accumulation_steps)
-        if after_backward is not None:
-            after_backward()
-        optimizer.step()
+
+        def losses():
+            nonlocal report
+            for _ in range(accumulation_steps):
+                inputs = next_batch()
+                with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_bf16):
+                    result = loss_fn(model, *inputs)
+                value = result[0] if isinstance(result, tuple) else result
+                if not torch.isfinite(value):
+                    optimizer.zero_grad(set_to_none=True)
+                    raise nonfinite_error(step)
+                yield value / accumulation_steps
+                report = accumulate_report(report, result, 1.0 / accumulation_steps)
+
+        optimizer_step(optimizer, losses(), after_backward=after_backward)
         yield step, report

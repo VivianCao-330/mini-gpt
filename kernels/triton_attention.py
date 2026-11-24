@@ -1,4 +1,12 @@
 """Learner-owned kernel entry point, independent of GPT architecture."""
+import torch
+
+try:
+    import triton
+    import triton.language as tl
+except ImportError:
+    triton = None
+    tl = None
 
 
 def attention(q, k, v, *, attn_mask=None, is_causal=False):

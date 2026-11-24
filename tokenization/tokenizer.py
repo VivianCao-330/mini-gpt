@@ -86,28 +86,26 @@ class _TrainingPairIndex:
         """先快照编号，更新时可以安全修改位置索引。"""
         return list(self.pair_positions[pair])
 
-    def replace_chunk(self, chunk_id, old_tokens, new_tokens, frequency):
-        """仅更新这个片段贡献的差额，返回需要刷新候选的 pairs。"""
-        old_counts, _ = _pair_statistics(old_tokens)
+    def replace_chunk(self, chunk_id, old_tokens, new_tokens, frequency, changed_pairs):
+        """更新片段贡献的差额，把需要刷新的 pair 加入本轮集合。"""
+        old_counts, old_positions = _pair_statistics(old_tokens)
         new_counts, new_positions = _pair_statistics(new_tokens)
-        changed_pairs = set()
         for pair in old_counts.keys() | new_counts.keys():
             count_delta = new_counts[pair] - old_counts[pair]
-            positions = self.pair_positions[pair]
-            old_position = positions.get(chunk_id)
+            old_position = old_positions.get(pair)
             new_position = new_positions.get(pair)
             # 计数和首次位置都没变，就保留原索引和堆记录。
             if count_delta == 0 and old_position == new_position:
                 continue
             self.pair_counts[pair] += count_delta * frequency
             if old_position != new_position:
+                positions = self.pair_positions[pair]
                 if new_position is None:
                     del positions[chunk_id]
                 else:
                     positions[chunk_id] = new_position
                     heapq.heappush(self.position_heaps[pair], (chunk_id, new_position))
             changed_pairs.add(pair)
-        return changed_pairs
 
     def _publish(self, pair):
         """把某个 pair 更新后的频次和最早位置发布到全局堆。"""
@@ -186,10 +184,10 @@ def train_bpe_from_iterator(documents, vocab_size=300, *, progress=None):
         changed_pairs = set()
         for chunk_id in pair_index.affected_chunks(best_pair):
             old_tokens = chunks[chunk_id]
-            new_tokens = tuple(merge_pair(old_tokens, best_pair, new_id))
-            changed_pairs.update(pair_index.replace_chunk(
-                chunk_id, old_tokens, new_tokens, chunk_frequencies[chunk_id],
-            ))
+            new_tokens = tuple(merge_pair(old_tokens, best_pair, new_id))#用tuple主要为了1.保证不变 2.和以前的格式align
+            pair_index.replace_chunk(
+                chunk_id, old_tokens, new_tokens, chunk_frequencies[chunk_id], changed_pairs,
+            )
             chunks[chunk_id] = new_tokens
 
         merges[best_pair] = new_id
