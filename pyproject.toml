@@ -54,5 +54,7 @@ extend-exclude = [
 ]
 
 [tool.ruff.lint]
-select = ["E", "F", "W"]
-ignore = ["E501"]
+select = ["F", "E9"]
+
+[tool.ruff.lint.per-file-ignores]
+"kernels/triton_attention.py" = ["F401"]

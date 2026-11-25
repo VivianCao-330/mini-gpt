@@ -1,15 +1,11 @@
 """Coverage, resume and runner integration for the standard Muon recipe."""
-import contextlib
 import copy
-import io
 from pathlib import Path
 import tempfile
-from types import SimpleNamespace
 import unittest
 
 import torch
 
-import engines.losses as experiments
 from engines.optimizers import HybridOptimizer
 from models.gpt import GPT
 

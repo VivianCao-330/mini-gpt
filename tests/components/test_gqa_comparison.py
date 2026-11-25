@@ -73,7 +73,7 @@ class GQAComparison(unittest.TestCase):
             with self.subTest(window=window),self.assertRaises(ValueError):CausalSelfAttention(12,6,sliding_window=window)
     def test_propagation_causality_and_shared_initialization(self):
         hashes=[];ffn=[]
-        for name,(kv,dff) in CONDITIONS.items():
+        for _,(kv,dff) in CONDITIONS.items():
             c=dict(BASE,d_ff=dff,ffn_bias=True,tied_embedding=False,qk_norm=False,use_ffn_norm=True,sliding_window=None,n_kv_heads=kv,seed=42)
             m=build_model(c);hashes.append(fingerprint_common(m));ffn.append(fingerprint_common(m,ffn_only=True))
             self.assertTrue(all(b.attention.n_kv_heads==kv for b in m.blocks))

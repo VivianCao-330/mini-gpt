@@ -3,8 +3,8 @@ import math
 
 import torch
 
-from dataset.language_model_loader import batch  # Public training API.
-from utils.profiling import region  # Public profiling API.
+from dataset.language_model_loader import batch as batch  # Public training API.
+from utils.profiling import region as region  # Public profiling API.
 
 
 def optimizer_step(optimizer, losses, *, after_backward=None):

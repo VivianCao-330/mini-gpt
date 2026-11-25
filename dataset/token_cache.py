@@ -5,6 +5,8 @@ import numpy as np
 
 from utils.io import atomic_write_json as write_json, sha256_file as digest
 
+__all__ = ['ShardWriter', 'digest', 'write_json']
+
 
 class ShardWriter:
     def __init__(self, root, split, shard_tokens=50_000_000):

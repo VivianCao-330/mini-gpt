@@ -52,7 +52,6 @@ class ModelLoadingTests(unittest.TestCase):
         from tokenization.tokenizer import save_tokenizer
         c = dict(vocab_size=257, d_model=16, n_heads=4, d_ff=24, n_layers=2)
         pre = dict(c, n_kv_heads=2, expert_d_ff=12, num_experts=4, top_k=2)
-        root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)/'weights.pt'
             tokenizer = Path(d)/'merges.pkl'
