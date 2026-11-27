@@ -325,10 +325,10 @@ def run(config, manifest, output, *, resume=False, stop_after_steps=None,
         committed_sampler = data.state_dict()
         log_interval = c.get('log_interval', 1)
 
-        def save_latest():
+        def save_latest(current_model, current_optimizer):
             state = build_checkpoint_state(
-                model,
-                optimizer,
+                current_model,
+                current_optimizer,
                 c,
                 identity,
                 step=step,
@@ -451,7 +451,7 @@ def run(config, manifest, output, *, resume=False, stop_after_steps=None,
                             flush=True,
                         )
                     if should_checkpoint:
-                        save_latest()
+                        save_latest(model, optimizer)
                     if profile:
                         prof.step()
                     if stop:
@@ -465,7 +465,7 @@ def run(config, manifest, output, *, resume=False, stop_after_steps=None,
                 )
             )
         if tokens < c['target_tokens']:
-            save_latest()
+            save_latest(model, optimizer)
             write_json(output / 'status.json', dict(status='paused_at_update_boundary', step=step, tokens=tokens))
             return dict(status='paused', step=step, tokens=tokens)
         if not row:
