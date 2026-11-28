@@ -199,13 +199,15 @@ class Archival(unittest.TestCase):
             with self.assertRaises(OSError): self.call()
         self.call(); archive.verify_current_checkpoint(path)
     def test_changed_source_during_verification_not_overwritten(self):
-        path,_=self.run_fixture()
+        path, initial = self.run_fixture()
         def changed(state):
-            source=archive._load(path); source['step']=2; torch.save(source,path)
+            tmp = path.with_suffix('.new')
+            torch.save(dict(initial, step=2), tmp)
+            tmp.replace(path)
             return factory(state)
         with self.assertRaises(archive.ArchiveError): self.call(factory_fn=changed)
-        self.assertEqual(archive._load(path)['step'],2)
-        self.assertIn('optimizer',archive._load(path))
+        self.assertEqual(archive._load(path)['step'], 2)
+        self.assertIn('optimizer', archive._load(path))
     def test_archive_tampering_detected(self):
         path,_=self.run_fixture(); self.call()
         with path.open('ab') as stream: stream.write(b'changed')
