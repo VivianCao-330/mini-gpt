@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
-from torch.nn.utils.rnn import pad_sequence
+from functools import partial
 from torch.utils.data import DataLoader
 from engines.losses import loss
-from engines.training import training_steps
-from posttraining.algorithms import IGNORE_LABEL, sft_example
+from engines.training import training_steps, make_next_batch
+from posttraining.algorithms import sft_example, collate_next_token
 
 
 def run(model, optimizer, path, encoder, eos, *, batch_size=2):
@@ -15,21 +15,11 @@ def run(model, optimizer, path, encoder, eos, *, batch_size=2):
         prompt = encoder.encode(f"User: {row['question'].strip()}\nAssistant: ")
         answer = encoder.encode(f"{row['answer'].strip()}\n")
         examples.append(sft_example(prompt, answer, eos))
-
-    def collate(batch):
-        inputs, targets = zip(*batch)
-        return (
-            pad_sequence(inputs, batch_first=True, padding_value=eos),
-            pad_sequence(targets, batch_first=True, padding_value=IGNORE_LABEL),
-        )
-
-    loader = DataLoader(examples, batch_size=batch_size, shuffle=True, collate_fn=collate)
-    batches = iter(loader)
-
-    def next_batch():
-        inputs, targets = next(batches)
-        return inputs.to(device), targets.to(device)
-
+    loader = DataLoader(examples, batch_size=batch_size, shuffle=True, collate_fn=partial(collate_next_token, eos=eos))
+    #partial could be replaced by:
+    #def collate_fn(batch):
+    #   return collate_next_token(batch,eos=eos)
+    next_batch=make_next_batch(loader,device)
     return training_steps(
         model,
         optimizer,

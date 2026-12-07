@@ -3,12 +3,13 @@ import torch
 import torch.nn.functional as F
 
 
-def main_loss_from_logits(logits, targets):
+def main_loss_from_logits(logits, targets,*,reduction="mean"):
     """Cross-entropy over batch and token-position axes."""
 
     return F.cross_entropy(
         logits.flatten(0, 1),
         targets.flatten(),
+        reduction=reduction,
     )
 
 

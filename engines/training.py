@@ -80,6 +80,12 @@ def accumulate_report(total, result, weight):
         return tuple(values) if isinstance(result, tuple) else values
     raise TypeError("Loss reports must contain tensors, dicts, lists or tuples")
 
+def make_next_batch(loader, device):
+    batches=iter(loader)
+    def next_batch():
+        return tuple(tensor.to(device) for tensor in next(batches))
+    return next_batch
+
 
 def training_steps(model, optimizer, steps, next_batch, loss_fn, *,
                    nonfinite_error, before_step=None, after_backward=None,
