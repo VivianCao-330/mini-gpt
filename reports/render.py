@@ -1,4 +1,4 @@
-"""Render the three Markdown research reports. Requires reportlab and a CJK TrueType font."""
+"""Render the Markdown research reports. Requires reportlab and a CJK TrueType font."""
 import os
 from pathlib import Path
 import re
@@ -63,7 +63,7 @@ def para(text, fmt=body):
     def link(match):
         label, target = match.groups()
         if not target.startswith(('https://', 'http://')):
-            target = 'file:' + target
+            target = 'file:' + target.partition('#')[0]
         return '<a color="' + BLUE + '" href=' + quoteattr(target) + '>' + label + '</a>'
 
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, text)
@@ -180,5 +180,5 @@ def render(path):
 
 if __name__ == '__main__':
     register_fonts()
-    for name in ('ablations', 'scaling_lab', 'innovative_experiments'):
+    for name in ('ablations', 'scaling_lab', 'innovative_experiments', 'sft_retrospective'):
         render(ROOT / (name + '.md'))

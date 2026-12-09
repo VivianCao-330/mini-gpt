@@ -42,8 +42,3 @@ def atomic_write_json(path, value, *, ensure_ascii=True, allow_nan=True, sync=Fa
     with publish_file(path, 'w', sync=sync) as (_, stream):
         json.dump(value, stream, indent=2, ensure_ascii=ensure_ascii, allow_nan=allow_nan)
         stream.write('\n')
-
-
-def atomic_write_text(path, text, *, sync=False):
-    with publish_file(path, 'w', sync=sync) as (_, stream):
-        stream.write(text)

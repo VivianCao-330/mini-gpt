@@ -1,5 +1,6 @@
 """Unit tests for posttraining SFT helpers, LoRA state handling, and SFT runner."""
 import json
+from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
@@ -14,7 +15,6 @@ from posttraining.algorithms import (
     load_lora_state,
     lora_state_dict,
     sft_example,
-    sft_loss,
 )
 from posttraining.sft import run as run_sft
 
@@ -31,19 +31,6 @@ class PosttrainingTests(unittest.TestCase):
         self.assertEqual(targets.tolist(), [IGNORE_LABEL, 20, 21, 99])
         with self.assertRaisesRegex(ValueError, "nonempty"):
             sft_example([], [20, 21], eos=99)
-
-    def test_sft_loss_handles_normal_and_all_ignored_targets(self):
-        logits = torch.randn(2, 3, 7, requires_grad=True)
-        targets = torch.tensor([[IGNORE_LABEL, 1, 2], [IGNORE_LABEL, IGNORE_LABEL, 4]])
-        loss_sum, count = sft_loss(logits, targets)
-        self.assertEqual(count, 3)
-        self.assertTrue(torch.isfinite(loss_sum))
-
-        empty_targets = torch.full((2, 3), IGNORE_LABEL, dtype=torch.long)
-        zero_loss, zero_count = sft_loss(logits, empty_targets)
-        self.assertEqual(zero_count, 0)
-        self.assertEqual(zero_loss.item(), 0.0)
-        self.assertTrue(torch.isfinite(zero_loss))
 
     def test_lora_attach_export_and_strict_load_roundtrip(self):
         torch.manual_seed(0)
@@ -108,6 +95,27 @@ class PosttrainingTests(unittest.TestCase):
         for index, (step, report) in enumerate(steps, start=1):
             self.assertEqual(step, index)
             self.assertTrue(torch.isfinite(report))
+
+    def test_sft_accumulation_matches_full_batches_with_unequal_answer_lengths(self):
+        torch.manual_seed(2)
+        full = GPT(vocab_size=257, d_model=16, n_heads=2, d_ff=32, n_layers=1).double()
+        split = deepcopy(full)
+        full_optimizer = torch.optim.SGD(full.parameters(), lr=0.1)
+        split_optimizer = torch.optim.SGD(split.parameters(), lr=0.1)
+        rows = [{"question": "Q", "answer": answer} for answer in ("a", "bb", "ccc", "ddddd", "eeeeeeee")]
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sft.jsonl"
+            path.write_text("\n".join(json.dumps(row) for row in rows))
+            torch.manual_seed(3)
+            full_steps = list(run_sft(full, full_optimizer, path, _ByteEncoder(), eos=256, batch_size=3))
+            torch.manual_seed(3)
+            split_steps = list(run_sft(split, split_optimizer, path, _ByteEncoder(), eos=256,
+                                       batch_size=1, accumulation_steps=3))
+
+        self.assertEqual([step for step, _ in split_steps], [1, 2])
+        torch.testing.assert_close(full_steps, split_steps)
+        torch.testing.assert_close(full.state_dict(), split.state_dict())
 
 
 if __name__ == "__main__":

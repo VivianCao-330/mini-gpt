@@ -89,17 +89,24 @@ def make_next_batch(loader, device):
 
 def training_steps(model, optimizer, steps, next_batch, loss_fn, *,
                    nonfinite_error, before_step=None, after_backward=None,
-                   use_bf16=False, accumulation_steps=1):
+                   use_bf16=False, accumulation_steps=1, next_update=None):
     """Yield (update number, detached mean loss report) after each update.
 
     The caller owns the recipe: optimizer, batching, loss, schedule, clipping,
     evaluation cadence and checkpoint policy. loss_fn may return a scalar loss
-    or (loss, diagnostics). Microbatches must have equally weighted mean losses
-    (as with our fixed-size, fixed-length token windows). Clipping and scheduling
-    run once per optimizer update, not once per microbatch.
+    or (loss, diagnostics). By default, next_batch supplies accumulation_steps
+    equally weighted microbatches per update. Alternatively, set next_batch
+    to None and supply next_update, which yields (inputs, weight) pairs for
+    one update with weights summing to one. Clipping and scheduling run once per update.
     """
     if type(accumulation_steps) is not int or accumulation_steps < 1:
         raise ValueError("accumulation_steps must be a positive integer")
+    if next_update is None:
+        def next_update():
+            for _ in range(accumulation_steps):
+                yield next_batch(), 1.0 / accumulation_steps
+    elif next_batch is not None or accumulation_steps != 1:
+        raise ValueError("next_update supplies its own batches and weights")
     if use_bf16:
         device=next(model.parameters()).device
         if device.type!="cuda":
@@ -114,16 +121,15 @@ def training_steps(model, optimizer, steps, next_batch, loss_fn, *,
 
         def losses():
             nonlocal report
-            for _ in range(accumulation_steps):
-                inputs = next_batch()
+            for inputs, weight in next_update():
                 with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_bf16):
                     result = loss_fn(model, *inputs)
                 value = result[0] if isinstance(result, tuple) else result
                 if not torch.isfinite(value):
                     optimizer.zero_grad(set_to_none=True)
                     raise nonfinite_error(step)
-                yield value / accumulation_steps
-                report = accumulate_report(report, result, 1.0 / accumulation_steps)
+                yield value * weight
+                report = accumulate_report(report, result, weight)
 
         optimizer_step(optimizer, losses(), after_backward=after_backward)
         yield step, report

@@ -3,9 +3,11 @@ import torch
 import torch.nn.functional as F
 
 
-def main_loss_from_logits(logits, targets,*,reduction="mean"):
+def main_loss_from_logits(logits, targets, *, reduction="mean", fp32=False):
     """Cross-entropy over batch and token-position axes."""
 
+    if fp32 and logits.dtype in (torch.float16, torch.bfloat16):
+        logits = logits.float()
     return F.cross_entropy(
         logits.flatten(0, 1),
         targets.flatten(),
@@ -13,7 +15,7 @@ def main_loss_from_logits(logits, targets,*,reduction="mean"):
     )
 
 
-def loss(model, x, y, use_mtp=False, return_parts=False):
+def loss(model, x, y, use_mtp=False, return_parts=False, *, fp32_ce=False):
     """
     When use_mtp=False:
         ordinary main-model next-token loss.
@@ -23,6 +25,7 @@ def loss(model, x, y, use_mtp=False, return_parts=False):
 
     In training mode, enabled MoE adds its weighted load-balancing loss.
     Evaluation excludes this term. return_parts=True returns detached diagnostics.
+    fp32_ce computes cross entropy in FP32 when logits use lower precision.
     """
 
     mtp_enabled = (
@@ -40,9 +43,7 @@ def loss(model, x, y, use_mtp=False, return_parts=False):
         else:
             main_logits = model(x)
 
-        main_loss = main_loss_from_logits(
-            main_logits, y
-        )
+        main_loss = main_loss_from_logits(main_logits, y, fp32=fp32_ce)
 
         total_loss = main_loss
 
@@ -66,9 +67,7 @@ def loss(model, x, y, use_mtp=False, return_parts=False):
         else:
             main_logits, mtp_logits = model(x, **kwargs)
 
-        main_loss = main_loss_from_logits(
-            main_logits, y
-        )
+        main_loss = main_loss_from_logits(main_logits, y, fp32=fp32_ce)
 
         depth_losses = []
 
@@ -86,9 +85,7 @@ def loss(model, x, y, use_mtp=False, return_parts=False):
                     f"does not match targets {targets.shape}"
                 )
 
-            depth_loss = main_loss_from_logits(
-                logits, targets
-            )
+            depth_loss = main_loss_from_logits(logits, targets, fp32=fp32_ce)
 
             depth_losses.append(depth_loss)
 

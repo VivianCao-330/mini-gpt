@@ -24,9 +24,9 @@ Maintain exactly three long-lived Markdown reports: `reports/ablations.md`,
 `reports/scaling_lab.md`, and `reports/innovative_experiments.md`.
 Keep `reports/scaling_lab.md` and its PDF focused on TinyStories scaling.
 Keep 408M pretraining and Base evaluations in their study archive and
-retrospective. Put SFT and other post-training comparisons in
-`reports/base_evaluation_retrospective.pdf`, with the editable source and
-evidence in the post-training archive.
+archived full retrospective. Use `reports/sft_retrospective.md` and its PDF
+for the concise SFT retrospective. Keep detailed evidence and frozen sources
+in the post-training archive.
 Record material changes in the research decisions in the relevant report.
 Capture the previous expectation, the evidence that changed it, the current
 decision, and what remains open. Mark proposals as untested until evaluated.

@@ -454,7 +454,7 @@ def _integer(name, value, minimum=1):
 
 class ModernGPT(GPT):
     """Historical fixed SwiGLU/QK-normalized recipe, using the shared GPT."""
-
+#其实就是一个我曾经比较喜欢的配置
     def __init__(self, vocab_size, d_model, n_heads, d_ff, n_layers, *, n_kv_heads=None, tied_embedding=False, use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2, moe_aux_weight=0.01, mtp_block_num=0, mtp_weight=0.3, use_checkpoint=False):
         for name, value in dict(vocab_size=vocab_size, d_model=d_model, n_heads=n_heads, d_ff=d_ff, n_layers=n_layers).items():
             _integer(name, value)

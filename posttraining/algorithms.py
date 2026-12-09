@@ -24,16 +24,6 @@ def sft_example(prompt_ids, answer_ids, eos):
     targets[:len(prompt_ids) - 1] = IGNORE_LABEL
     return inputs, targets
 
-def sft_loss(logits, targets):
-    token_count = (targets != IGNORE_LABEL).sum().item()  # .sum() 返回的是一个装着数字的 PyTorch 张量，`.item()` 把里面的数字取成普通 Python 数字,Python 的 json.dumps() 能直接保存整数，碰到 tensor(3) 会报错
-    loss_sum = F.cross_entropy(
-        logits.flatten(0, 1),
-        targets.flatten(),
-        ignore_index=IGNORE_LABEL,
-        reduction="sum",
-    )
-    return loss_sum, token_count  # 用 reduction="sum" 是因为不同问题/样本的回答数量不同，最后全部加起来再 average，且 token_count=0 时不会出现 NaN
-
 # Low Rank Adaptation
 class LoRALinear(torch.nn.Module):
     def __init__(self, base, rank, alpha):
