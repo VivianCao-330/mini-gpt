@@ -1,4 +1,5 @@
 import math
+from contextlib import nullcontext
 
 if __name__ == "__main__" and __package__ is None:
     import sys
@@ -11,6 +12,7 @@ import torch.nn as nn
 from torch.utils.checkpoint import checkpoint
 
 from kernels.attention import ATTENTION_BACKENDS, attention as attention_core
+from utils.profiling import region
 
 
 class TokenEmbedding(nn.Module):
@@ -36,11 +38,17 @@ class RMSNorm(nn.Module):
 
 
 class CausalSelfAttention(nn.Module):
-    def __init__(self, d_model, n_heads, use_rope=True, qk_norm=False, sliding_window=None, n_kv_heads=None, attention_backend="manual"):
+    """An optional full-sequence backend receives grouped K/V heads directly."""
+
+    def __init__(self, d_model, n_heads, use_rope=True, qk_norm=False, sliding_window=None, n_kv_heads=None, attention_backend="manual", *, full_sequence_backend=None, profile=False):
         super().__init__()
         if attention_backend not in ATTENTION_BACKENDS:
             raise ValueError(f"attention_backend must be one of {ATTENTION_BACKENDS}")
+        if full_sequence_backend is not None and full_sequence_backend not in ATTENTION_BACKENDS:
+            raise ValueError(f"full_sequence_backend must be one of {ATTENTION_BACKENDS}")
         self.attention_backend = attention_backend
+        self.full_sequence_backend = full_sequence_backend
+        self.profile = profile
         assert d_model % n_heads == 0
         self.d_model = d_model
         self.n_heads = n_heads
@@ -123,21 +131,27 @@ class CausalSelfAttention(nn.Module):
                     cache_k = K[:, :, -keep:, :].clone()
                     cache_v = V[:, :, -keep:, :].clone()
             new_cache = {"k": cache_k, "v": cache_v, "start_position": next_position - cache_k.shape[2], "next_position": next_position}
-        K_attn = K.repeat_interleave(self.n_rep, dim=1)
-        V_attn = V.repeat_interleave(self.n_rep, dim=1)
-        # Ordinary full-sequence attention can use SDPA's causal fast path.
-        # Cached queries have offset positions; sliding windows add a local mask.
         is_causal = past_k is None and self.sliding_window is None
+        use_full_sequence_backend = is_causal and not use_cache and self.full_sequence_backend is not None
+        backend = self.full_sequence_backend if use_full_sequence_backend else self.attention_backend
         blocked = None
-        if self.attention_backend == "manual" or not is_causal:
-            query_positions = torch.arange(T, device=x.device) + query_start
-            key_positions = torch.arange(key_len, device=x.device) + key_start
-            distance = query_positions[:, None] - key_positions[None, :]
-            blocked = distance < 0
-            if self.sliding_window is not None:
-                blocked = blocked | (distance >= self.sliding_window)
+        if use_full_sequence_backend:
+            # Normalization and RoPE can promote Q and K under autocast.
+            Q, K = Q.to(V.dtype), K.to(V.dtype)
+        else:
+            K = K.repeat_interleave(self.n_rep, dim=1)
+            V = V.repeat_interleave(self.n_rep, dim=1)
+            # Cached queries have offset positions; sliding windows add a local mask.
+            if backend == "manual" or not is_causal:
+                query_positions = torch.arange(T, device=x.device) + query_start
+                key_positions = torch.arange(key_len, device=x.device) + key_start
+                distance = query_positions[:, None] - key_positions[None, :]
+                blocked = distance < 0
+                if self.sliding_window is not None:
+                    blocked = blocked | (distance >= self.sliding_window)
 
-        attention_output = attention_core(Q, K_attn, V_attn, backend=self.attention_backend, attn_mask=None if blocked is None else ~blocked, is_causal=is_causal and self.attention_backend != "manual")
+        with region('attention_core', x.is_cuda) if self.profile else nullcontext():
+            attention_output = attention_core(Q, K, V, backend=backend, attn_mask=None if blocked is None else ~blocked, is_causal=is_causal and blocked is None, enable_gqa=use_full_sequence_backend and self.n_rep != 1)
         attention_output = attention_output.transpose(1, 2).reshape(B, T, C)
         output = self.W_o(attention_output)
 
@@ -281,10 +295,11 @@ class MoEFeedForward(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    def __init__(self, d_model, n_heads, d_ff, use_rope=True, activation="relu", ffn_bias=None, qk_norm=False, use_ffn_norm=True, sliding_window=None, n_kv_heads=None, use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2, attention_backend="manual", *, attention_factory=CausalSelfAttention, moe_factory=MoEFeedForward, ffn_factory=build_ffn):
+    def __init__(self, d_model, n_heads, d_ff, use_rope=True, activation="relu", ffn_bias=None, qk_norm=False, use_ffn_norm=True, sliding_window=None, n_kv_heads=None, use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2, attention_backend="manual", *, full_sequence_backend=None, profile=False, moe_factory=MoEFeedForward, ffn_factory=build_ffn):
         super().__init__()
         self.norm1 = RMSNorm(d_model)
-        self.attention = attention_factory(d_model, n_heads, use_rope, qk_norm=qk_norm, sliding_window=sliding_window, n_kv_heads=n_kv_heads, attention_backend=attention_backend)
+        self.attention = CausalSelfAttention(d_model, n_heads, use_rope, qk_norm=qk_norm, sliding_window=sliding_window, n_kv_heads=n_kv_heads, attention_backend=attention_backend, full_sequence_backend=full_sequence_backend, profile=profile)
+        self.profile = profile
         self.use_ffn_norm = use_ffn_norm
         self.use_moe = use_moe
         if use_ffn_norm:
@@ -295,17 +310,21 @@ class TransformerBlock(nn.Module):
             self.ffn = ffn_factory(d_model, d_ff, activation=activation, ffn_bias=ffn_bias)
 
     def forward(self, x, past_kv=None, use_cache=False, return_aux_loss=False):
-        if use_cache:
-            attention_output, new_cache = self.attention(self.norm1(x), past_kv=past_kv, use_cache=True)
-        else:
-            attention_output = self.attention(self.norm1(x))
-            new_cache = None
+        with region('attention_with_projections', x.is_cuda) if self.profile else nullcontext():
+            if use_cache:
+                attention_output, new_cache = self.attention(self.norm1(x), past_kv=past_kv, use_cache=True)
+            else:
+                attention_output = self.attention(self.norm1(x))
+                new_cache = None
         x = x + attention_output
         ffn_input = self.norm2(x) if self.use_ffn_norm else x
+        ffn_name = 'MoE_MLP' if self.use_moe else 'dense_MLP'
+        with region(ffn_name, x.is_cuda) if self.profile else nullcontext():
+            ffn_result = self.ffn(ffn_input)
         if self.use_moe:
-            ffn_output, aux_loss = self.ffn(ffn_input)
+            ffn_output, aux_loss = ffn_result
         else:
-            ffn_output = self.ffn(ffn_input)
+            ffn_output = ffn_result
             aux_loss = x.new_zeros((), dtype=torch.float32)
         x = x + ffn_output
         if use_cache:

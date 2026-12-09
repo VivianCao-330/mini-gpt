@@ -1,14 +1,9 @@
 import unittest
 from unittest.mock import patch
 import torch
-from models.gpt import CausalSelfAttention, MoEFeedForward, SwiGLUFeedForward
-from models.execution import (
-    Attention,
-    CompiledSwiGLU,
-    ExpertBatchedMoE,
-    ProfiledBlock,
-    build_compiled_swiglu,
-)
+from kernels.attention import attention
+from models.execution import CompiledSwiGLU, ExpertBatchedMoE, build_compiled_swiglu
+from models.gpt import CausalSelfAttention, MoEFeedForward, SwiGLUFeedForward, TransformerBlock
 from pretraining.model import PretrainingGPT
 
 
@@ -73,26 +68,34 @@ class FastMoETest(unittest.TestCase):
             actual = compiled(x)
         torch.testing.assert_close(actual, reference(x))
 
-    def test_execution_attention_and_profiled_block_support_general_options(self):
+    def test_shared_attention_uses_full_sequence_backend_only_without_cache_or_window(self):
         torch.manual_seed(11)
         x = torch.randn(2, 6, 16)
-        for kwargs in (
-            dict(use_rope=False, qk_norm=False, sliding_window=None),
-            dict(use_rope=True, qk_norm=False, sliding_window=3),
-        ):
-            with self.subTest(**kwargs):
+        for window, use_cache in ((None, False), (None, True), (3, False), (3, True)):
+            with self.subTest(window=window, use_cache=use_cache):
+                kwargs = dict(use_rope=window is not None, sliding_window=window)
                 ref = CausalSelfAttention(16, 4, n_kv_heads=2, **kwargs)
-                fast = Attention(16, 4, n_kv_heads=2, backend='sdpa', **kwargs)
+                fast = CausalSelfAttention(16, 4, n_kv_heads=2, full_sequence_backend='sdpa', **kwargs)
                 fast.load_state_dict(ref.state_dict(), strict=True)
-                torch.testing.assert_close(fast(x), ref(x), rtol=2e-5, atol=2e-6)
-        block = ProfiledBlock(16, 4, 24, use_ffn_norm=False, activation='swiglu')
-        out, cache, aux = block(x)
-        self.assertEqual(out.shape, x.shape)
-        self.assertIsNone(cache)
-        self.assertEqual(aux.item(), 0.0)
+                with patch('models.gpt.attention_core', wraps=attention) as core:
+                    actual = fast(x, use_cache=use_cache)
+                full_sequence = window is None and not use_cache
+                self.assertEqual(core.call_args.kwargs['backend'], 'sdpa' if full_sequence else 'manual')
+                self.assertEqual(core.call_args.kwargs['enable_gqa'], full_sequence)
+                self.assertEqual(core.call_args.args[1].shape[1], 2 if full_sequence else 4)
+                torch.testing.assert_close(actual, ref(x, use_cache=use_cache), rtol=2e-5, atol=2e-6)
+
+    def test_pretraining_profiles_the_shared_blocks(self):
         pre = dict(vocab_size=32, d_model=16, n_heads=4, n_kv_heads=2,
                    d_ff=24, expert_d_ff=12, n_layers=2, num_experts=4, top_k=2)
-        self.assertEqual(PretrainingGPT(pre, backend='triton').blocks[0].attention.backend, 'triton')
+        model = PretrainingGPT(pre, backend='sdpa')
+        self.assertIs(type(model.blocks[0]), TransformerBlock)
+        self.assertIs(type(model.blocks[0].attention), CausalSelfAttention)
+        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as trace:
+            model(torch.tensor([[1, 2, 3]]))
+        events = {event.key: event.count for event in trace.key_averages()}
+        for name, count in dict(attention_with_projections=2, attention_core=2, dense_MLP=1, MoE_MLP=1).items():
+            self.assertEqual(events[name], count)
 
 
 
