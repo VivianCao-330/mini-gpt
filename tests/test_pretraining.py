@@ -53,7 +53,8 @@ class PretrainingTest(unittest.TestCase):
         for model in (reference, candidate):
             logits, aux = model(x, return_aux_loss=True)
             (logits.square().mean() + .01 * aux).backward()
-        torch.testing.assert_close(reference(x), candidate(x), atol=1e-6, rtol=1e-5)
+        # CPU SDPA and manual attention can differ by a few millionths in FP32 logits.
+        torch.testing.assert_close(reference(x), candidate(x), atol=3e-6, rtol=1e-5)
         for a, b in zip(reference.parameters(), candidate.parameters()):
             if a.grad is not None:
                 torch.testing.assert_close(a.grad, b.grad, atol=1e-6, rtol=1e-4)
