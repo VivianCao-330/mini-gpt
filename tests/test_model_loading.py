@@ -119,23 +119,3 @@ class ModelLoadingTests(unittest.TestCase):
                 else:
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(json.loads(output.read_text())['targets'], 4)
-
-    def test_gpt_config_validation_and_from_config_roundtrip(self):
-        from models.config import GPTConfig
-
-        cfg = GPTConfig(
-            vocab_size=32, d_model=16, n_heads=4, d_ff=32, n_layers=2,
-            activation='swiglu', qk_norm=True, n_kv_heads=2, use_moe=True,
-            num_selectable_experts=4, num_shared_experts=1, top_k=2,
-        )
-        self.assertEqual(GPTConfig.from_dict(cfg.to_dict(), strict=True), cfg)
-        torch.manual_seed(0)
-        from_cfg = GPT.from_config(cfg)
-        torch.manual_seed(0)
-        direct = GPT(**cfg.to_dict())
-        tokens = torch.tensor([[1, 2, 3, 4]])
-        torch.testing.assert_close(from_cfg(tokens), direct(tokens), rtol=0, atol=0)
-        with self.assertRaisesRegex(ValueError, 'Unknown GPTConfig'):
-            GPTConfig.from_dict(dict(cfg.to_dict(), bogus=1), strict=True)
-        with self.assertRaisesRegex(ValueError, 'divisible'):
-            GPTConfig(vocab_size=32, d_model=15, n_heads=4, d_ff=32, n_layers=1)

@@ -7,7 +7,6 @@ import torch
 import torch.nn.functional as F
 from models.gpt import GPT, MoEFeedForward, build_ffn
 from engines.losses import loss
-from models.gpt import moe_model_kwargs
 
 
 def make_model(**kwargs):
@@ -92,7 +91,6 @@ class TestMoE(unittest.TestCase):
         logits, aux = m(x, return_aux_loss=True)
         torch.testing.assert_close(plain, logits)
         self.assertEqual(aux.item(), 0)
-        self.assertEqual(moe_model_kwargs({}), {})
 
     def test_cached_decode_matches_full(self):
         m = make_model().eval()

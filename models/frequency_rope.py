@@ -1,10 +1,20 @@
-"""Document-masked GPT and shared or layer-specific RoPE frequencies."""
+"""Research models with shared or layer-specific RoPE frequencies."""
 import hashlib
 
 import torch
 from torch import nn
 
 from .gpt_old import CausalSelfAttention, GPT, RMSNorm, RoPE, TokenEmbedding
+
+
+def apply_rope(x, frequency, position_offset):
+    B, H, T, D = x.shape
+    positions = torch.arange(T, device=x.device) + position_offset
+    angles = positions[:, None] * frequency[None, :]
+    cos, sin = angles.cos(), angles.sin()
+    pairs = x.reshape(B, H, T, D // 2, 2)
+    a, b = pairs[..., 0], pairs[..., 1]
+    return torch.stack((a * cos - b * sin, a * sin + b * cos), dim=-1).reshape(B, H, T, D)
 
 
 class SharedLogRoPE(RoPE):
@@ -18,8 +28,11 @@ class SharedLogRoPE(RoPE):
     def frequency(self):
         return self.inv_freq * self.log_scale.exp()
 
+    def forward(self, x, position_offset=0):
+        return apply_rope(x, self.frequency(), position_offset)
 
-def make_legacy_rope_model(config, *, model_class=GPT):
+
+def make_legacy_rope_model(config):
     """Build the parameter layout expected by earlier research checkpoints."""
     options = dict(config)
     learn_direct = options.pop('learnable_rope', False)
@@ -31,7 +44,7 @@ def make_legacy_rope_model(config, *, model_class=GPT):
     if learn_direct and share_log:
         raise ValueError('shared log RoPE and direct frequency learning are mutually exclusive')
 
-    model = model_class(**options)
+    model = GPT(**options)
     if layer_norm or attention_bias:
         for parent in list(model.modules()):
             if layer_norm:
@@ -88,31 +101,7 @@ class StudyRoPE(nn.Module):
         return self.frequency_parameter
 
     def forward(self, x, position_offset=0):
-        B, H, T, D = x.shape
-        angles = (torch.arange(T, device=x.device) + position_offset)[:, None] * self.frequency()[None, :]
-        pairs = x.reshape(B, H, T, D // 2, 2)
-        a, b = pairs[..., 0], pairs[..., 1]
-        return torch.stack(
-            (a * angles.cos() - b * angles.sin(), a * angles.sin() + b * angles.cos()),
-            dim=-1,
-        ).reshape(B, H, T, D)
-
-
-class DocumentGPT(GPT):
-    def forward(self, token_ids, *args, document_ids=None, **kwargs):
-        attentions = [b.attention for b in self.blocks]
-        if document_ids is not None:
-            if document_ids.shape != token_ids.shape:
-                raise ValueError("document_ids must match token_ids")
-            if self.use_checkpoint:
-                raise ValueError("Packed masking checkpoint recomputation is not supported")
-        for attention in attentions:
-            attention._study_document_ids = document_ids
-        try:
-            return super().forward(token_ids, *args, **kwargs)
-        finally:
-            for attention in attentions:
-                attention._study_document_ids = None
+        return apply_rope(x, self.frequency(), position_offset)
 
 
 def make_study_model(
@@ -132,7 +121,7 @@ def make_study_model(
         raise ValueError('Invalid study factor')
     if independent_layer_initialization and (initialization != 'random' or sharing != 'layer'):
         raise ValueError('Independent layer initialization requires random, layer-specific frequencies')
-    model = make_legacy_rope_model(config, model_class=DocumentGPT)
+    model = make_legacy_rope_model(config)
     initialize(model, seed)
     modules = [m for m in model.modules() if hasattr(m, 'rope') and isinstance(m.rope, RoPE)]
     standard = modules[0].rope.inv_freq.detach().clone()

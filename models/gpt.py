@@ -1,5 +1,11 @@
 import math
 
+if __name__ == "__main__" and __package__ is None:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import torch
 import torch.nn as nn
 from torch.utils.checkpoint import checkpoint
@@ -30,16 +36,7 @@ class RMSNorm(nn.Module):
 
 
 class CausalSelfAttention(nn.Module):
-    def __init__(
-        self,
-        d_model,
-        n_heads,
-        use_rope=True,
-        qk_norm=False,
-        sliding_window=None,
-        n_kv_heads=None,
-        attention_backend="manual",
-    ):
+    def __init__(self, d_model, n_heads, use_rope=True, qk_norm=False, sliding_window=None, n_kv_heads=None, attention_backend="manual"):
         super().__init__()
         if attention_backend not in ATTENTION_BACKENDS:
             raise ValueError(f"attention_backend must be one of {ATTENTION_BACKENDS}")
@@ -66,9 +63,7 @@ class CausalSelfAttention(nn.Module):
             self.Q_norm = RMSNorm(self.head_dim)
             self.K_norm = RMSNorm(self.head_dim)
         self.use_rope = use_rope
-        if sliding_window is not None and (
-            isinstance(sliding_window, bool) or not isinstance(sliding_window, int) or sliding_window < 1
-        ):
+        if sliding_window is not None and (isinstance(sliding_window, bool) or not isinstance(sliding_window, int) or sliding_window < 1):
             raise ValueError("sliding_window must be None or a positive integer")
         self.sliding_window = sliding_window
 
@@ -127,12 +122,7 @@ class CausalSelfAttention(nn.Module):
                 else:
                     cache_k = K[:, :, -keep:, :].clone()
                     cache_v = V[:, :, -keep:, :].clone()
-            new_cache = {
-                "k": cache_k,
-                "v": cache_v,
-                "start_position": next_position - cache_k.shape[2],
-                "next_position": next_position,
-            }
+            new_cache = {"k": cache_k, "v": cache_v, "start_position": next_position - cache_k.shape[2], "next_position": next_position}
         K_attn = K.repeat_interleave(self.n_rep, dim=1)
         V_attn = V.repeat_interleave(self.n_rep, dim=1)
         # Ordinary full-sequence attention can use SDPA's causal fast path.
@@ -147,14 +137,7 @@ class CausalSelfAttention(nn.Module):
             if self.sliding_window is not None:
                 blocked = blocked | (distance >= self.sliding_window)
 
-        attention_output = attention_core(
-            Q,
-            K_attn,
-            V_attn,
-            backend=self.attention_backend,
-            attn_mask=None if blocked is None else ~blocked,
-            is_causal=is_causal and self.attention_backend != "manual",
-        )
+        attention_output = attention_core(Q, K_attn, V_attn, backend=self.attention_backend, attn_mask=None if blocked is None else ~blocked, is_causal=is_causal and self.attention_backend != "manual")
         attention_output = attention_output.transpose(1, 2).reshape(B, T, C)
         output = self.W_o(attention_output)
 
@@ -229,18 +212,7 @@ def build_ffn(d_model, d_ff, activation="relu", ffn_bias=None):
 
 
 class MoEFeedForward(nn.Module):
-    def __init__(
-        self,
-        d_model,
-        d_ff,
-        num_selectable_experts=8,
-        num_shared_experts=1,
-        activation="relu",
-        ffn_bias=None,
-        top_k=2,
-        *,
-        ffn_factory=build_ffn,
-    ):
+    def __init__(self, d_model, d_ff, num_selectable_experts=8, num_shared_experts=1, activation="relu", ffn_bias=None, top_k=2, *, ffn_factory=build_ffn):
         super().__init__()
         if type(num_selectable_experts) is not int or num_selectable_experts < 1:
             raise ValueError("num_selectable_experts must be a positive integer")
@@ -250,12 +222,8 @@ class MoEFeedForward(nn.Module):
             raise ValueError("top_k must be between 1 and num_selectable_experts")
         self.num_selectable_experts = num_selectable_experts
         self.num_shared_experts = num_shared_experts
-        self.experts = nn.ModuleList(
-            [ffn_factory(d_model, d_ff, activation=activation, ffn_bias=ffn_bias) for _ in range(num_selectable_experts)]
-        )
-        self.shared_experts = nn.ModuleList(
-            [ffn_factory(d_model, d_ff, activation=activation, ffn_bias=ffn_bias) for _ in range(num_shared_experts)]
-        )
+        self.experts = nn.ModuleList([ffn_factory(d_model, d_ff, activation=activation, ffn_bias=ffn_bias) for _ in range(num_selectable_experts)])
+        self.shared_experts = nn.ModuleList([ffn_factory(d_model, d_ff, activation=activation, ffn_bias=ffn_bias) for _ in range(num_shared_experts)])
         self.top_k = top_k
         self.router = nn.Linear(d_model, num_selectable_experts, bias=False)
         self.router_stats = None
@@ -291,10 +259,7 @@ class MoEFeedForward(nn.Module):
         # 每个专家获得的平均概率：[E]
         importance = router_probs.mean(dim=0)
         # 每个 token 的每个选择槽位，选中了哪个专家：[B*T, K, E]
-        selected = nn.functional.one_hot(
-            top_k_indices,
-            num_classes=self.num_selectable_experts,
-        ).float()
+        selected = nn.functional.one_hot(top_k_indices, num_classes=self.num_selectable_experts).float()
         # 在所有 token、所有选择槽位中，各专家占的比例：[E]
         load = selected.mean(dim=(0, 1))
         aux_loss = self.num_selectable_experts * (importance * load.detach()).sum()
@@ -316,62 +281,22 @@ class MoEFeedForward(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    def __init__(
-        self,
-        d_model,
-        n_heads,
-        d_ff,
-        use_rope=True,
-        activation="relu",
-        ffn_bias=None,
-        qk_norm=False,
-        use_ffn_norm=True,
-        sliding_window=None,
-        n_kv_heads=None,
-        use_moe=False,
-        num_selectable_experts=8,
-        num_shared_experts=1,
-        top_k=2,
-        attention_backend="manual",
-        *,
-        attention_factory=CausalSelfAttention,
-        moe_factory=MoEFeedForward,
-        ffn_factory=build_ffn,
-    ):
+    def __init__(self, d_model, n_heads, d_ff, use_rope=True, activation="relu", ffn_bias=None, qk_norm=False, use_ffn_norm=True, sliding_window=None, n_kv_heads=None, use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2, attention_backend="manual", *, attention_factory=CausalSelfAttention, moe_factory=MoEFeedForward, ffn_factory=build_ffn):
         super().__init__()
         self.norm1 = RMSNorm(d_model)
-        self.attention = attention_factory(
-            d_model,
-            n_heads,
-            use_rope,
-            qk_norm=qk_norm,
-            sliding_window=sliding_window,
-            n_kv_heads=n_kv_heads,
-            attention_backend=attention_backend,
-        )
+        self.attention = attention_factory(d_model, n_heads, use_rope, qk_norm=qk_norm, sliding_window=sliding_window, n_kv_heads=n_kv_heads, attention_backend=attention_backend)
         self.use_ffn_norm = use_ffn_norm
         self.use_moe = use_moe
         if use_ffn_norm:
             self.norm2 = RMSNorm(d_model)
         if use_moe:
-            self.ffn = moe_factory(
-                d_model,
-                d_ff,
-                num_selectable_experts=num_selectable_experts,
-                num_shared_experts=num_shared_experts,
-                activation=activation,
-                ffn_bias=ffn_bias,
-                top_k=top_k,
-                ffn_factory=ffn_factory,
-            )
+            self.ffn = moe_factory(d_model, d_ff, num_selectable_experts=num_selectable_experts, num_shared_experts=num_shared_experts, activation=activation, ffn_bias=ffn_bias, top_k=top_k, ffn_factory=ffn_factory)
         else:
             self.ffn = ffn_factory(d_model, d_ff, activation=activation, ffn_bias=ffn_bias)
 
     def forward(self, x, past_kv=None, use_cache=False, return_aux_loss=False):
         if use_cache:
-            attention_output, new_cache = self.attention(
-                self.norm1(x), past_kv=past_kv, use_cache=True
-            )
+            attention_output, new_cache = self.attention(self.norm1(x), past_kv=past_kv, use_cache=True)
         else:
             attention_output = self.attention(self.norm1(x))
             new_cache = None
@@ -393,31 +318,7 @@ class TransformerBlock(nn.Module):
 
 
 class GPT(nn.Module):
-    def __init__(
-        self,
-        vocab_size,
-        d_model,
-        n_heads,
-        d_ff,
-        n_layers,
-        use_rope=True,
-        activation="relu",
-        ffn_bias=None,
-        tied_embedding=False,
-        qk_norm=False,
-        use_ffn_norm=True,
-        sliding_window=None,
-        n_kv_heads=None,
-        mtp_block_num=0,
-        mtp_weight=0.3,
-        use_checkpoint=False,
-        use_moe=False,
-        num_selectable_experts=8,
-        num_shared_experts=1,
-        top_k=2,
-        moe_aux_weight=0.01,
-        attention_backend="manual",
-    ):
+    def __init__(self, vocab_size, d_model, n_heads, d_ff, n_layers, use_rope=True, activation="relu", ffn_bias=None, tied_embedding=False, qk_norm=False, use_ffn_norm=True, sliding_window=None, n_kv_heads=None, mtp_block_num=0, mtp_weight=0.3, use_checkpoint=False, use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2, moe_aux_weight=0.01, attention_backend="manual"):
         super().__init__()
         if attention_backend not in ATTENTION_BACKENDS:
             raise ValueError(f"attention_backend must be one of {ATTENTION_BACKENDS}")
@@ -426,32 +327,9 @@ class GPT(nn.Module):
             raise ValueError("moe_aux_weight must be between 0 and infinity!")
         self.use_moe = use_moe
         self.moe_aux_weight = moe_aux_weight
-        moe_options = dict(
-            use_moe=use_moe,
-            num_selectable_experts=num_selectable_experts,
-            num_shared_experts=num_shared_experts,
-            top_k=top_k,
-        )
+        moe_options = dict(use_moe=use_moe, num_selectable_experts=num_selectable_experts, num_shared_experts=num_shared_experts, top_k=top_k)
         self.embedding = TokenEmbedding(vocab_size, d_model)
-        self.blocks = nn.ModuleList(
-            [
-                TransformerBlock(
-                    d_model,
-                    n_heads,
-                    d_ff,
-                    use_rope,
-                    activation,
-                    ffn_bias,
-                    qk_norm=qk_norm,
-                    use_ffn_norm=use_ffn_norm,
-                    sliding_window=sliding_window,
-                    n_kv_heads=n_kv_heads,
-                    attention_backend=attention_backend,
-                    **moe_options,
-                )
-                for _ in range(n_layers)
-            ]
-        )
+        self.blocks = nn.ModuleList([TransformerBlock(d_model, n_heads, d_ff, use_rope, activation, ffn_bias, qk_norm=qk_norm, use_ffn_norm=use_ffn_norm, sliding_window=sliding_window, n_kv_heads=n_kv_heads, attention_backend=attention_backend, **moe_options) for _ in range(n_layers)])
         self.final_norm = RMSNorm(d_model)
         self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
         if tied_embedding:
@@ -476,33 +354,10 @@ class GPT(nn.Module):
             self.mtp_token_norms.append(RMSNorm(d_model))
             self.mtp_hidden_proj.append(nn.Linear(d_model, d_model, bias=False))
             self.mtp_token_proj.append(nn.Linear(d_model, d_model, bias=False))
-            self.mtp_blocks.append(
-                TransformerBlock(
-                    d_model=d_model,
-                    n_heads=n_heads,
-                    d_ff=d_ff,
-                    use_rope=use_rope,
-                    activation=activation,
-                    ffn_bias=ffn_bias,
-                    qk_norm=qk_norm,
-                    use_ffn_norm=use_ffn_norm,
-                    sliding_window=sliding_window,
-                    n_kv_heads=n_kv_heads,
-                    attention_backend=attention_backend,
-                    **moe_options,
-                )
-            )
+            self.mtp_blocks.append(TransformerBlock(d_model=d_model, n_heads=n_heads, d_ff=d_ff, use_rope=use_rope, activation=activation, ffn_bias=ffn_bias, qk_norm=qk_norm, use_ffn_norm=use_ffn_norm, sliding_window=sliding_window, n_kv_heads=n_kv_heads, attention_backend=attention_backend, **moe_options))
             self.mtp_output_norms.append(RMSNorm(d_model))
 
-    def forward(
-        self,
-        token_ids,
-        past_key_values=None,
-        use_cache=False,
-        return_mtp=False,
-        full_tokens=None,
-        return_aux_loss=False,
-    ):
+    def forward(self, token_ids, past_key_values=None, use_cache=False, return_mtp=False, full_tokens=None, return_aux_loss=False):
         x = self.embedding(token_ids)
         if use_cache and return_mtp:
             raise NotImplementedError("Chunked cached MTP forward is not implemented.")
@@ -573,10 +428,7 @@ class GPT(nn.Module):
             next_ids = full_tokens[:, depth:-1]
             token_embedding = self.embedding(next_ids)
             assert h.shape == token_embedding.shape
-            fused = (
-                self.mtp_hidden_proj[i](self.mtp_hidden_norms[i](h))
-                + self.mtp_token_proj[i](self.mtp_token_norms[i](token_embedding))
-            )
+            fused = self.mtp_hidden_proj[i](self.mtp_hidden_norms[i](h)) + self.mtp_token_proj[i](self.mtp_token_norms[i](token_embedding))
             block = self.mtp_blocks[i]
             if self.use_checkpoint and self.training and torch.is_grad_enabled():
                 result = checkpoint(block, fused, return_aux_loss=return_aux_loss, use_reentrant=False)
@@ -594,29 +446,6 @@ class GPT(nn.Module):
             return main_logits, mtp_logits, mean_aux_loss()
         return main_logits, mtp_logits
 
-    @classmethod
-    def from_config(cls, config):
-        from models.config import GPTConfig
-
-        resolved = config if isinstance(config, GPTConfig) else GPTConfig.from_dict(config)
-        return cls(**resolved.to_dict())
-
-
-MOE_DEFAULTS = dict(
-    use_moe=False,
-    num_selectable_experts=8,
-    num_shared_experts=1,
-    top_k=2,
-    moe_aux_weight=0.01,
-)
-
-
-def moe_model_kwargs(config):
-    """Old dense checkpoints need no additional model arguments."""
-    if not config.get("use_moe", False):
-        return {}
-    return {k: config.get(k, default) for k, default in MOE_DEFAULTS.items()}
-
 
 def _integer(name, value, minimum=1):
     if type(value) is not int or value < minimum:
@@ -626,54 +455,11 @@ def _integer(name, value, minimum=1):
 class ModernGPT(GPT):
     """Historical fixed SwiGLU/QK-normalized recipe, using the shared GPT."""
 
-    def __init__(
-        self,
-        vocab_size,
-        d_model,
-        n_heads,
-        d_ff,
-        n_layers,
-        *,
-        n_kv_heads=None,
-        tied_embedding=False,
-        use_moe=False,
-        num_selectable_experts=8,
-        num_shared_experts=1,
-        top_k=2,
-        moe_aux_weight=0.01,
-        mtp_block_num=0,
-        mtp_weight=0.3,
-        use_checkpoint=False,
-    ):
-        for name, value in dict(
-            vocab_size=vocab_size,
-            d_model=d_model,
-            n_heads=n_heads,
-            d_ff=d_ff,
-            n_layers=n_layers,
-        ).items():
+    def __init__(self, vocab_size, d_model, n_heads, d_ff, n_layers, *, n_kv_heads=None, tied_embedding=False, use_moe=False, num_selectable_experts=8, num_shared_experts=1, top_k=2, moe_aux_weight=0.01, mtp_block_num=0, mtp_weight=0.3, use_checkpoint=False):
+        for name, value in dict(vocab_size=vocab_size, d_model=d_model, n_heads=n_heads, d_ff=d_ff, n_layers=n_layers).items():
             _integer(name, value)
         _integer('mtp_block_num', mtp_block_num, 0)
         for name, value in dict(moe_aux_weight=moe_aux_weight, mtp_weight=mtp_weight).items():
             if not math.isfinite(value) or value < 0:
                 raise ValueError(f'{name} must be finite and nonnegative')
-        super().__init__(
-            vocab_size,
-            d_model,
-            n_heads,
-            d_ff,
-            n_layers,
-            activation='swiglu',
-            ffn_bias=False,
-            qk_norm=True,
-            n_kv_heads=n_kv_heads,
-            tied_embedding=tied_embedding,
-            use_moe=use_moe,
-            num_selectable_experts=num_selectable_experts,
-            num_shared_experts=num_shared_experts,
-            top_k=top_k,
-            moe_aux_weight=moe_aux_weight,
-            mtp_block_num=mtp_block_num,
-            mtp_weight=mtp_weight,
-            use_checkpoint=use_checkpoint,
-        )
+        super().__init__(vocab_size, d_model, n_heads, d_ff, n_layers, activation='swiglu', ffn_bias=False, qk_norm=True, n_kv_heads=n_kv_heads, tied_embedding=tied_embedding, use_moe=use_moe, num_selectable_experts=num_selectable_experts, num_shared_experts=num_shared_experts, top_k=top_k, moe_aux_weight=moe_aux_weight, mtp_block_num=mtp_block_num, mtp_weight=mtp_weight, use_checkpoint=use_checkpoint)

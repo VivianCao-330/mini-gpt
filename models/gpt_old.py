@@ -1,3 +1,5 @@
+#implementations are incomplete such that activation checkpoints don't apply to the main block, or attention backend is not supported and so on;
+#it's kept since it means a lot to me, and realistically speaking, I need a comparison baseline at times.
 import torch
 import torch.nn as nn
 class TokenEmbedding(nn.Module):
@@ -127,12 +129,6 @@ class CausalSelfAttention(nn.Module):
             blocked = blocked | (
             distance >= self.sliding_window
         )
-        document_ids = getattr(self, "_study_document_ids", None)
-        if document_ids is not None:
-            if use_cache:
-                raise ValueError("Packed document masking is training-only; cached inference uses ordinary path")
-            separated = document_ids[:, :, None] != document_ids[:, None, :]
-            blocked = (blocked[None, :, :] | separated)[:, None, :, :]
         scores = scores.masked_fill(
             blocked,
             float("-inf")
@@ -159,12 +155,10 @@ class RoPE(nn.Module):
         indices=torch.arange(0,head_dim, 2).float()
         inv_freq=1.0/(base ** (indices/head_dim))
         self.register_buffer("inv_freq", inv_freq)
-    def frequency(self):
-        return self.inv_freq
     def forward(self, x, position_offset=0):
         B, H, T, D=x.shape
         positions=torch.arange(T, device=x.device)+position_offset
-        angles = positions.reshape(T, 1) * self.frequency().reshape(1, D // 2)
+        angles = positions.reshape(T, 1) * self.inv_freq.reshape(1, D // 2)
         cos=torch.cos(angles)
         sin=torch.sin(angles)
         x_pairs=x.reshape(B,H,T,D//2,2)

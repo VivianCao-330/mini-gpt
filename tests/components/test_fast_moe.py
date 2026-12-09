@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 import torch
-from models.gpt import CausalSelfAttention, MoEFeedForward, SwiGLUFeedForward, moe_model_kwargs
+from models.gpt import CausalSelfAttention, MoEFeedForward, SwiGLUFeedForward
 from models.execution import (
     Attention,
     CompiledSwiGLU,
@@ -90,7 +90,6 @@ class FastMoETest(unittest.TestCase):
         self.assertEqual(out.shape, x.shape)
         self.assertIsNone(cache)
         self.assertEqual(aux.item(), 0.0)
-        self.assertEqual(moe_model_kwargs({'use_moe': True})['num_selectable_experts'], 8)
         pre = dict(vocab_size=32, d_model=16, n_heads=4, n_kv_heads=2,
                    d_ff=24, expert_d_ff=12, n_layers=2, num_experts=4, top_k=2)
         self.assertEqual(PretrainingGPT(pre, backend='triton').blocks[0].attention.backend, 'triton')
