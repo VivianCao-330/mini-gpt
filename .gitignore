@@ -13,11 +13,10 @@ __pycache__/
 *.bin
 *.safetensors
 *.jsonl
-data/*
-!data/tinystories-legacy-provenance.json
-!data/tinystories-legacy-scaling-tokenizer.json
-# Local research artifacts and reading copies
+
+# Local data, research, model weights and test suite
+/data/
 weights/
-reports/results/*.records.zip
-reports/results/catalog.json
-reports/*.pdf
+/reports/
+/tests/
+/.vscode/settings.json

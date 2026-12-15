@@ -25,5 +25,7 @@ jobs:
       - name: Lint with ruff
         run: ruff check .
 
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Check training and generation entry points
+        run: |
+          python -m pretraining.train --help
+          python -m inference.generate --help

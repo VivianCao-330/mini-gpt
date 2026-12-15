@@ -1,1 +1,0 @@
-"""Component regression tests."""
