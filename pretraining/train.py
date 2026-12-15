@@ -51,15 +51,31 @@ def lr_factor(tokens, total, warmup, minimum=0.1):
     return minimum + (1.0 - minimum) * 0.5 * (1.0 + math.cos(math.pi * progress))
 
 
-def validate_config(config):
+def resolve_seeds(config):
+    """Expand the legacy shared seed and record the effective seeds for each run."""
     c = dict(config)
+    shared = c.pop('seed', 42)
+    c.setdefault('init_seed', shared)
+    c.setdefault('data_seed', shared)
+    c.setdefault('eval_seed', 123456)
+    for key in ('init_seed', 'data_seed', 'eval_seed'):
+        if type(c[key]) is not int:
+            raise ValueError(f'{key} must be an integer')
+    if not -(2 ** 63) <= c['init_seed'] < 2 ** 64:
+        raise ValueError('init_seed is outside the PyTorch seed range')
+    for key in ('data_seed', 'eval_seed'):
+        if c[key] < 0:
+            raise ValueError(f'{key} must be nonnegative')
+    return c
+
+
+def validate_config(config):
+    c = resolve_seeds(config)
     for key in ('target_tokens', 'context_length', 'batch_tokens', 'microbatch', 'eval_sequences'):
         if type(c[key]) is not int or c[key] <= 0:
             raise ValueError(f'{key} must be positive integer')
     if 'log_interval' in c and (type(c['log_interval']) is not int or c['log_interval'] <= 0):
         raise ValueError('log_interval must be positive integer')
-    if 'eval_seed' in c and type(c['eval_seed']) is not int:
-        raise ValueError('eval_seed must be integer')
     if 'min_lr_ratio' in c:
         ratio = c['min_lr_ratio']
         if isinstance(ratio, bool) or not isinstance(ratio, (int, float)) or not 0.0 <= ratio <= 1.0:
@@ -76,10 +92,10 @@ def configure_runtime(config):
     if config.get('bf16', True) and (not cuda or not torch.cuda.is_bf16_supported()):
         raise ValueError('BF16 run requires a supported CUDA device')
     torch.set_num_threads(config.get('cpu_threads', 4))
-    torch.manual_seed(config['seed'])
-    random.seed(config['seed'])
+    torch.manual_seed(config['init_seed'])
+    random.seed(config['init_seed'])
     if cuda:
-        torch.cuda.manual_seed_all(config['seed'])
+        torch.cuda.manual_seed_all(config['init_seed'])
         torch.backends.cuda.matmul.allow_tf32 = True
     return device, cuda
 
@@ -105,7 +121,7 @@ def restore_checkpoint(output, model, optimizer, data, config, identity, cuda):
     best_path = output / 'best.pt'
     saved = torch.load(output / 'checkpoint_latest.pt', map_location='cpu', weights_only=False)
     require_resumable(saved)
-    if saved['config'] != config or saved['identity'] != identity:
+    if resolve_seeds(saved['config']) != config or saved['identity'] != identity:
         raise ValueError('Resume config/source/data/runtime differs from checkpoint')
     model.load_state_dict(saved['model'], strict=True)
     optimizer.load_state_dict(saved['optimizer'])
@@ -267,12 +283,11 @@ def run(config, manifest, output, *, resume=False, stop_after_steps=None,
     output = Path(output)
     output.mkdir(parents=True, exist_ok=resume)
     device, cuda = configure_runtime(c)
-    eval_seed = c.get('eval_seed', 123456)
     min_lr_ratio = c.get('min_lr_ratio', 0.1)
 
     with (
-        TokenStream(manifest, 'train', c['context_length'], c['seed']) as data,
-        TokenStream(manifest, 'validation', c['context_length'], eval_seed) as validation,
+        TokenStream(manifest, 'train', c['context_length'], c['data_seed']) as data,
+        TokenStream(manifest, 'validation', c['context_length'], c['eval_seed']) as validation,
     ):
         if data.manifest['tokenizer']['vocab_size'] != c['model']['vocab_size']:
             raise ValueError('Model/tokenizer vocabulary mismatch')
