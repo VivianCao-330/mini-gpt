@@ -8,7 +8,7 @@ except ImportError:
     triton = None
     tl = None
 
-
+#HI this is just a placeholder since I haven't completed it, sorry!
 def attention(q, k, v, *, attn_mask=None, is_causal=False):
     """Q/K/V [B,H,T,D], including noncontiguous views; return [B,H,T_query,D].
 
