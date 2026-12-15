@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mini-gpt"
 version = "0.1.0"
-description = "A GPT implementation in PyTorch with byte-level BPE, dense and MoE Transformers, pretraining, supervised fine-tuning, and KV-cached generation."
+description = "GPT from scratch in PyTorch with byte-level BPE, 408M MoE pretraining, post-training (SFT, LoRA, DPO, GRPO, PPO, on-policy distillation), and KV-cached generation."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

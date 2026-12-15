@@ -1,6 +1,8 @@
 # mini-GPT
 
-我用 PyTorch 从头写了一个 decoder-only GPT，从字节级 BPE 分词、预测下一个 token，到监督微调和带 KV cache 的文本生成。最初用 TinyStories 训练小模型，后来用同一套 Transformer 组件搭了一个 408M 参数的模型，在 FineWeb-Edu 上训练了 6B 个 token。
+我用 PyTorch 从头写了一个 decoder-only GPT，从字节级 BPE 分词开始，最初用 TinyStories 训练小模型，后来用同一套 Transformer 组件搭了一个 408M 参数的模型，在 FineWeb-Edu 上训练了 6B 个 token。
+
+[后训练](#后训练)部分实现了监督微调、偏好优化、强化学习和模型蒸馏。以同一道题为例，SFT 让模型学习示范答案，DPO 给它一对有偏好顺序的答案，GRPO 则让模型自己答几次，再比较这些回答的得分。
 
 想看模型本身，可以从 [GPT.forward](models/gpt.py) 开始。想看一次参数更新怎么完成，可以直接读 [训练循环](engines/training.py) 和 [Muon、AdamW 的参数分组](engines/optimizers.py)。
 
@@ -43,8 +45,20 @@ print(logits.shape, loss.item())
 | Transformer | [gpt.py](models/gpt.py) · [attention.py](kernels/attention.py) | 在 Q 和 K 上应用 RoPE，支持 GQA、滑动窗口和 KV cache。前馈层可以选 dense 或 MoE。 |
 | 预训练 | [model.py](pretraining/model.py) · [train.py](pretraining/train.py) | 408M 模型交替使用 dense 和 MoE 层。每个 MoE 层为每个 token 从 4 个专家中选 2 个。 |
 | 参数更新 | [training.py](engines/training.py) · [optimizers.py](engines/optimizers.py) | 累积多个小批次的梯度。预训练用 Muon 更新块内的主要权重矩阵，AdamW 更新词嵌入、输出层、归一化参数和路由器。 |
-| 监督微调 | [sft.py](posttraining/sft.py) · [algorithms.py](posttraining/algorithms.py) | 从 JSONL 读取 `question` 和 `answer`，屏蔽提示词的损失，按有效目标 token 数合并小批次。 |
+| 后训练 | [sft.py](posttraining/sft.py) · [posttrainer.py](posttraining/posttrainer.py) · [algorithms.py](posttraining/algorithms.py) | 训练器负责组批、生成回答和调用评分函数，各算法分别计算训练目标。 |
 | 评估与生成 | [periodic.py](evaluation/periodic.py) · [final.py](evaluation/final.py) · [generate.py](inference/generate.py) | 在训练期间复评检查点，选定权重后对指定分区评分，或从提示词开始逐个生成 token。 |
+
+## 后训练
+
+| 手里有什么 | 方法与代码入口 | 一次更新用到什么信息 |
+| --- | --- | --- |
+| 问题和示范答案 | [SFT](posttraining/sft.py) | 从 JSONL 读取 `question` 和 `answer`，只对答案和结束符计算损失。累积梯度时按有效目标 token 数给小批次加权。 |
+| 同一问题的两份答案，已标出偏好 | [DPOTrainer](posttraining/posttrainer.py#L45) | 对比当前模型和冻结的参考模型分别给两份答案的打分，提高偏好答案的相对概率。 |
+| 提示词和奖励函数 | [GRPO](posttraining/posttrainer.py#L135) · [Dr. GRPO](posttraining/posttrainer.py#L174) · [SAPO](posttraining/posttrainer.py#L182) · [RLOO](posttraining/posttrainer.py#L194) | 每道题采样多份回答，用同组回答的奖励作比较。各方法计算相对得分或调整更新幅度的方式不同。 |
+| 提示词、奖励函数和带价值头的模型 | [PPOTrainer](posttraining/posttrainer.py#L235) | 价值头估计从每个位置继续生成能得到多少回报。训练器结合实际奖励和估计值，更新策略与价值头。 |
+| 提示词和教师模型 | [On-policy distillation（OPD）](posttraining/posttrainer.py#L213) | 学生先生成回答，教师和学生再沿着这份回答逐个位置预测下一个 token，比较两者在整个词表上的概率分布。 |
+
+如果只想训练少量参数，可以在创建优化器前调用 [`attach_attention_lora`](posttraining/algorithms.py#L44)。它冻结原模型，在每层 attention 的 `W_q` 和 `W_v` 上加可训练的低秩矩阵。生成时用 `--adapter` 加载与基础权重配套的 LoRA 适配器。
 
 ## 用已有权重续写
 
